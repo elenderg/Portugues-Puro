@@ -13565,17 +13565,6 @@ Rotina para que se escreva um byte:
   Atribua o byte para uma string.
   \Escreva a string.
 
-Rotina para que se escreva uma string;
-Rotina para que se pinte uma string:
-  Preserve a string.
-  Itere.
-    Se a string estiver em branco, retorne.
-    Obtenha um byte dessa string.
-    Pinte o byte.
-    Se a string não estiver em branco, 
-      Providencie espaçamento adequado entre caracteres.
-  Reitere.
-
 Rotina para que se escreva um número para StdOut:
   Converta o número para uma string.
   Escreva a string para StdOut.
