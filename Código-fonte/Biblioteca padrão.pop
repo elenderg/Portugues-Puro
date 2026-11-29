@@ -19405,7 +19405,7 @@ Rotina para que se pinte uma linha reta com uma cor:
 Rotina para que se pinte um gpBitmap sob uma localização (modo pdf):
   Se o gpBitmap for inexistente, retorne.
   \ adicione xobject
-  Adicione um xobject objeto pdf usando "image object".
+  Adicione um objeto pdf denominado xobject usando "image object".
   Atribua "I" junto com o número deste xobject para um nome.
   \ adicione para image resources em página atual
   Atribua "/" junto com o nome seguido de " " junto com o número deste xobject seguido de " 0 R" para uma string.
