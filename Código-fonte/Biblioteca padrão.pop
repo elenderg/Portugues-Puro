@@ -18961,7 +18961,7 @@ Rotina para que se end uma folha (modo pdf - finalização da página atual - fonte
   Acrescente ">>" para a página.
 
 Rotina para que se end uma folha (modo pdf - finalização da página atual - recursos):
-  Atribua a página atual deste pdf state para uma página objeto pdf
+  Atribua a página atual deste pdf state para uma página objeto pdf.
   Se as textos de imagem desta página estiverem vazias, retorne.
   Acrescente "/XObject <<" para a página sem passar pra próxima linha.
   Itere.
