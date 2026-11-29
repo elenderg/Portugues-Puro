@@ -7791,7 +7791,7 @@ Rotina para que se finalize um sintetizador de voz:
   Processe a release desta VTable deste sintetizador de voz com o sintetizador de voz.
   Atribua nil ao sintetizador de voz.
 
-Rotina para que se finalize o janela do programa:
+Rotina para que se finalize a janela do programa:
   Processe "user32.dll" "DestroyWindow" com
   \ Destrói a janela especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-destroywindow
@@ -13308,7 +13308,7 @@ Rotina para que se vire uns degraus para o lado direito:
 Rotina para que se vire uns degraus:
   Atribua os degraus vezes 10 e 3600 para uma fração.
   \Se os degraus forem negativos,
-    Vire a fração para a esquerda ;
+    \Vire a fração para a esquerda ;
     Retorne.
   Vire para a fração.
 
@@ -18946,7 +18946,7 @@ Rotina para que se end uma folha (modo pdf - finalização do conteúdo atual):
   Desative a sinalizador de páginas deste pdf state.
 
 Rotina para que se end uma folha (modo pdf - finalização da página atual - fontes):
-  Atribua a página atual deste pdf state para uma página objeto pdf
+  Atribua a página atual deste pdf state para uma página objeto pdf.
   Se as textos de fonte desta página estiverem vazias, retorne.
   Acrescente "/Font <<" para a página sem passar pra próxima linha.
   Itere.
@@ -20534,14 +20534,14 @@ Rotina para que se escolha aleatoriamente uma cor vívida:
   Atribua o cor vívida à cor deste contexto.
 
 Rotina para que se escolha aleatoriamente uma cor clara:
-  Escolha aleatoriamente a matiz desta claro cor entre 0 e 3599.
-  Atribua 1000 à saturação desta claro cor.
-  Atribua 625 à luminosidade desta claro cor.
-  Atribua o claro cor à cor deste contexto.
+  Escolha aleatoriamente a matiz desta cor clara entre 0 e 3599.
+  Atribua 1000 à saturação desta cor clara.
+  Atribua 625 à luminosidade desta cor clara.
+  Atribua o cor clara à cor deste contexto.
 
 Rotina para que se escolha aleatoriamente um brilho entre um percentual e um segundo percentual;
 Rotina para que se varie uma luminosidade entre um percentual e um segundo percentual;
-Rotina para que se escolha aleatoriamente uam luminosidade entre um percentual e um segundo percentual:
+Rotina para que se escolha aleatoriamente uma luminosidade entre um percentual e um segundo percentual:
   Escolha aleatoriamente um número entre o percentual e o segundo percentual.
   Atribua o número vezes 10 à luminosidade.
   Atribua a luminosidade à luminosidade deste contexto.
