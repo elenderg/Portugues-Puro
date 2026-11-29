@@ -4098,7 +4098,7 @@ Rotina para que se converta uma parte da cifra binária para uma string;
 Rotina para que se converta uma cifra hexadecimal para um texto hexadecimal:
   Preserve a cifra hexadecimal.
   Limpe o texto hexadecimal.
-  Se a quantidade de caracteres deste cifra hexadecimal for ímpar, 
+  Se a quantidade de caracteres desta cifra hexadecimal for ímpar, 
     Anteponha o número zero para a cifra hexadecimal.
   Lance um subtexto sobre a cifra hexadecimal.
   Itere.
@@ -18869,7 +18869,7 @@ Rotina para que se include uma fonte no current pdf:
   Acrescente o número deste stream seguido de " 0 obj" para o stream.
   Acrescente "<<" para o stream sem passar pra próxima linha.
   Acrescente "/Filter /ASCIIHexDecode" para o stream sem passar pra próxima linha.
-  Acrescente " /Length " junto com a quantidade de caracteres deste cifra hexadecimal para o stream sem passar pra próxima linha.
+  Acrescente " /Length " junto com a quantidade de caracteres desta cifra hexadecimal para o stream sem passar pra próxima linha.
   Acrescente " /Length1 " junto com a quantidade de caracteres deste trecho para o stream sem passar pra próxima linha.
   Acrescente ">>" para o stream.
   Acrescente "stream" para o stream.
@@ -19423,7 +19423,7 @@ Rotina para que se pinte um gpBitmap sob uma localização (modo pdf):
   Converta o gpBitmap para um trecho (modo pdf).
   Converta o trecho para uma cifra hexadecimal.
   Acrescente "/Filter /ASCIIHexDecode" para o xobject.
-  Acrescente "/Length " junto com a quantidade de caracteres deste cifra hexadecimal para o xobject.
+  Acrescente "/Length " junto com a quantidade de caracteres desta cifra hexadecimal para o xobject.
   Acrescente ">>" para o xobject.
   Acrescente "stream" para o xobject.
   Acrescente a cifra hexadecimal para o xobject.
