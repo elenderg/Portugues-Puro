@@ -18947,7 +18947,7 @@ Rotina para que se end uma folha (modo pdf - finalização do conteúdo atual):
   Desative a sinalizador de páginas deste pdf state.
 
 Rotina para que se end uma folha (modo pdf - finalização da página atual - fontes):
-  Atribua a página atual deste pdf state para uma página objeto pdf.
+  Atribua a página atual deste pdf state para um objeto pdf denominado página.
   Se as textos de fonte desta página estiverem vazias, retorne.
   Acrescente "/Font <<" para a página sem passar pra próxima linha.
   Itere.
@@ -18961,7 +18961,7 @@ Rotina para que se end uma folha (modo pdf - finalização da página atual - fonte
   Acrescente ">>" para a página.
 
 Rotina para que se end uma folha (modo pdf - finalização da página atual - recursos):
-  Atribua a página atual deste pdf state para uma página objeto pdf.
+  Atribua a página atual deste pdf state para um objeto pdf denominado página.
   Se as textos de imagem desta página estiverem vazias, retorne.
   Acrescente "/XObject <<" para a página sem passar pra próxima linha.
   Itere.
@@ -18975,7 +18975,7 @@ Rotina para que se end uma folha (modo pdf - finalização da página atual - recur
   Acrescente ">>" para a página.
 
 Rotina para que se end uma folha (modo pdf - finalização da página atual):
-  Atribua a página atual deste pdf state para uma página objeto pdf denominada página.
+  Atribua a página atual deste pdf state para um objeto pdf denominada página.
   Acrescente "/Resources" para a página.
   Acrescente "<<" para a página.
   Acrescente "/ProcSet [/PDF /Text /ImageC]" para a página.
