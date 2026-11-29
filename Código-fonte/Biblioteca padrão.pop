@@ -20545,10 +20545,10 @@ Rotina para que se escolha aleatoriamente uma cor vívida:
   Atribua o cor vívida à cor deste contexto.
 
 Rotina para que se escolha aleatoriamente uma cor clara:
-  Escolha aleatoriamente a matiz desta claro cor entre 0 e 3599.
-  Atribua 1000 à saturação desta claro cor.
-  Atribua 625 à luminosidade desta claro cor.
-  Atribua o claro cor à cor deste contexto.
+  Escolha aleatoriamente a matiz desta cor clara entre 0 e 3599.
+  Atribua 1000 à saturação desta cor clara.
+  Atribua 625 à luminosidade desta cor clara.
+  Atribua o cor clara à cor deste contexto.
 
 Rotina para que se escolha aleatoriamente um brilho entre um percentual e um segundo percentual;
 Rotina para que se varie uma luminosidade entre um percentual e um segundo percentual;
