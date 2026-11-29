@@ -4620,16 +4620,16 @@ Rotina para que se crie umas larguras de fonte usando uma fonte:
   Atribua 256 à contagem destas larguras de fonte.
   Associe o data destas larguras de fonte usando a contagem destas larguras de fonte vezes a magnitude dum número.
   Crie o número da fonte desse contexto de dispositivo de memória usando a fonte.
-  Associe um original endereço do ABC usando 256 vezes a magnitude dum ABC.
+  Associe um endereço do ABC usando 256 vezes a magnitude dum ABC.
   Processe "gdi32.dll" "GetCharABCWidthsA" com
   \ Recupera as larguras de caracteres de uma fonte
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getcharabcwidthsa
     O contexto de dispositivo de memória [hDC]
     e 0 [wFirst]
     e 255 [wLast]
-    e o original endereço do ABC. [lpABC] \ Consulte https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/ns-wingdi-ABC
+    e o endereço do ABC. [lpABC] \ Consulte https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/ns-wingdi-ABC
   Destrua o número da fonte desse contexto de dispositivo de memória.
-  Atribua o original endereço do ABC para um endereço do ABC.
+  Atribua o endereço do ABC para um endereço do ABC.
   Atribua o data destas larguras de fonte para um endereço numérico.
   Atribua 0 para um contador.
   Itere.
@@ -4641,7 +4641,7 @@ Rotina para que se crie umas larguras de fonte usando uma fonte:
     Adicione a magnitude deste ABC para o endereço do ABC.
     Adicione a magnitude deste número para o endereço numérico.
   Reitere.
-  Desassocie o original endereço do ABC.
+  Desassocie o endereço do ABC.
 
 Rotina para que se crie umas larguras de fonte usando uma fonte e uma string:
   Aloque memória para a larguras de fonte.
