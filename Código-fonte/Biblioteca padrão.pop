@@ -3311,7 +3311,7 @@ Rotina para que se acrescente zeros para uma string até chegar em um número:
     Acrescente "0" para a string.
   Reitere.
 
-Rotina para que se associe um ponteiro usando uma quantidade de bytes:\ Aloque memória RAM para um ponteiro
+Rotina para que se associe um ponteiro usando uma quantidade de bytes: \ Aloca memória RAM para um ponteiro
   Se a quantidade de bytes for 0,
     Esvazie o ponteiro;
     Retorne.
@@ -6806,7 +6806,7 @@ Rotina para que se destrua uma requisição WinHTTP:
   \Para mais detalhes, consulte https://learn.microsoft.com/pt-br/windows/win32/winhttp/hinternet-handles-in-winhttp
     O número identificador de requisição [hInternet] desta requisição WinHTTP.
   Processe "winhttp.dll" "WinHttpCloseHandle" com o número identificador de conexão [hInternet] desta requisição WinHTTP.
-  Processe "winhttp.dll" "WinHttpCloseHandle" com o número identificador de sessão [hInternet] deste número identificador de requisição desta requisição WinHTTP.
+  Processe "winhttp.dll" "WinHttpCloseHandle" com o número identificador de sessão [hInternet] desta requisição WinHTTP.
   Desaloque a requisição WinHTTP.
 
 Rotina para que se divida uma fração por uma segunda fração:
@@ -13293,6 +13293,7 @@ Rotina para que se vire para a esquerda uma fração:
   Inverta o sinal dessa fração.
   Vire a fração.
 
+Rotina para que se vire para a esquerda uns números;
 Rotina para que se vire pra esquerda uns pontos osmosianos;
 Rotina para que se vire para a esquerda uns pontos osmosianos;
 Rotina para que se vire uns pontos osmosianos para a esquerda:
@@ -13309,7 +13310,7 @@ Rotina para que se vire uns degraus para o lado direito:
 Rotina para que se vire uns degraus:
   Atribua os degraus vezes 10 e 3600 para uma fração.
   \Se os degraus forem negativos,
-    \Vire a fração para a esquerda ;
+    \Vire a fração para a esquerda;
     Retorne.
   Vire para a fração.
 
