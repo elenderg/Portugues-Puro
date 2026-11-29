@@ -7791,7 +7791,7 @@ Rotina para que se finalize um sintetizador de voz:
   Processe a release desta VTable deste sintetizador de voz com o sintetizador de voz.
   Atribua nil ao sintetizador de voz.
 
-Rotina para que se finalize o janela do programa:
+Rotina para que se finalize a janela do programa:
   Processe "user32.dll" "DestroyWindow" com
   \ Destrói a janela especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-destroywindow
