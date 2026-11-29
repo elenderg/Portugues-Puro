@@ -13308,7 +13308,7 @@ Rotina para que se vire uns degraus para o lado direito:
 Rotina para que se vire uns degraus:
   Atribua os degraus vezes 10 e 3600 para uma fração.
   \Se os degraus forem negativos,
-    Vire a fração para a esquerda ;
+    \Vire a fração para a esquerda ;
     Retorne.
   Vire para a fração.
 
@@ -18946,7 +18946,7 @@ Rotina para que se end uma folha (modo pdf - finalização do conteúdo atual):
   Desative a sinalizador de páginas deste pdf state.
 
 Rotina para que se end uma folha (modo pdf - finalização da página atual - fontes):
-  Atribua a página atual deste pdf state para uma página objeto pdf
+  Atribua a página atual deste pdf state para uma página objeto pdf.
   Se as textos de fonte desta página estiverem vazias, retorne.
   Acrescente "/Font <<" para a página sem passar pra próxima linha.
   Itere.
