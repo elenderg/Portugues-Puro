@@ -3860,7 +3860,8 @@ Rotina para que se converta uma caixa para uma string:
   Acrescente a coordenada Y2 desta caixa para a string.
 
 Rotina para que se converta um byte para uma cifra binária:
-  Atribua o byte à cifra binária tal como um byte denominado novo byte.
+  Atribua o byte para um novo byte.
+  Atribua o novo byte à cifra binária tal como um byte.
   Uppercase a cifra binária.
   Se a cifra binária for maior do que o número nove, \ 57
     Subtraia 7 desde a cifra binária.
@@ -10020,7 +10021,7 @@ Rotina para que se inicialize a janela do programa:
   Atribua a magnitude [tamanho em bytes] duma WNDCLASS [estrutura] ao cbSize desta classe da janela.
   Atribua 40 [CS_OWNDC + CS_DBLCLKS] ao style desta classe da janela.
   \ Consulte https://learn.microsoft.com/pt-br/windows/win32/winmsg/window-class-styles
-  Redirecione o lpfnWndProc desta classe da janela para a rotina gerencie as mensagens do Windows usando uma janela do programa e um número denominado mensagem e um wParam e um lParam.
+  Redirecione o lpfnWndProc desta classe da janela para a rotina gerencie as mensagens do Windows usando uma janela do programa e um número e um wParam e um lParam.
   \ Define o procedimento da classe da janela como sendo WndProc
   Atribua o número identificador deste módulo ao hInstance desta classe da janela.
   Atribua o caractere inicial deste nome deste módulo ao lpszClassName desta classe da janela.
