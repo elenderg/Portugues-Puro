@@ -19471,7 +19471,7 @@ Rotina para que se pinte uma elipse com uma cor denominada cor da borda e uma co
   Destrua o hBrush desse contexto do dispositivo atual.
   Destrua o hPen desse contexto do dispositivo atual.
 
-Rotina para que se pinte uma caixa com uma cor da borda e uma cor de preenchimento (modo pdf):
+Rotina para que se pinte uma caixa com uma cor denominada cor da borda e uma cor denominada cor de preenchimento (modo pdf):
   Se a cor da borda e a cor de preenchimento são clear, retorne.
   Transcreva setcolor usando a cor da borda e a cor de preenchimento.
   Transcreva o canto inferior esquerdo desta caixa sem passar pra próxima linha.
