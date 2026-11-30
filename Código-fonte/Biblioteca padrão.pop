@@ -10224,10 +10224,10 @@ Rotina para que se clareie uma cor por um quantia:
   Adicione o quantia para a luminosidade desta cor.
   Delimite a luminosidade desta cor para 0 e 1000.
 
-Rotina para que se clareie uma cor por uns percentual;
-Rotina para que se clareie uma cor aproximadamente uns percentual;
-Rotina para que se clareie uma cor por aproximadamente uns percentual;
-Rotina para que se clareie uma cor uns percentual:
+Rotina para que se clareie uma cor por um percentual;
+Rotina para que se clareie uma cor aproximadamente um percentual;
+Rotina para que se clareie uma cor por aproximadamente um percentual;
+Rotina para que se clareie uma cor um percentual:
   Atribua a luminosidade desta cor mais o percentual à luminosidade desta cor.
   Delimite a luminosidade desta cor para 0 e 1000.
 
