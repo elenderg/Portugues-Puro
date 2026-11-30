@@ -18938,7 +18938,7 @@ Rotina para que se encontre um objeto pdf usando um categoria:
 
 Rotina para que se end uma folha (modo pdf - finalização do conteúdo atual):
   Atribua os conteúdos atuais deste pdf state para um objeto pdf denominado content objeto pdf.
-  Atribua os data deste content objeto pdf para um trecho.
+  Atribua os data trecho deste content objeto pdf para um trecho.
   Limpe os data trecho deste content objeto pdf.
   Acrescente o número deste content objeto pdf seguido de " 0 obj" para o content objeto pdf.
   Acrescente "<</Length " junto com a quantidade de caracteres deste trecho seguido de " >>" para o content objeto pdf.
