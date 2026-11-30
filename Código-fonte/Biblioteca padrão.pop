@@ -9585,11 +9585,11 @@ Rotina para que se faça uma elipse uns twips por uns outros twips:
 
 Rotina para que se imagine uma elipse com uma coordenada X1 e uma coordenada Y1 e uma coordenada X2 e uma coordenada Y2;
 Rotina para que se faça uma elipse com uma coordenada X1 e uma coordenada Y1 e uma coordenada X2 e uma coordenada Y2:
-  Atribua a coordenada X1 e a coordenada Y1 e a coordenada X2 e a coordenada Y2 ao elipse.
+  Atribua a coordenada X1 e a coordenada Y1 e a coordenada X2 e a coordenada Y2 para a elipse.
 
 Rotina para que se imagine uma elipse com uma localização e uma segunda localização;
 Rotina para que se faça uma elipse com uma localização e uma segunda localização:
-  Atribua a localização e a segunda localização ao elipse.
+  Atribua a localização e a segunda localização para a elipse.
 
 Rotina para que se imagine uma figura geométrica usando uma string e uma localização;
 Rotina para que se faça uma figura geométrica usando uma string e uma localização;
@@ -19208,15 +19208,15 @@ Rotina para que se pinte uma caixa arredondada com uma cor da borda e uma cor de
   Transcreva o arco dessa elipse usando "canto superior esquerdo".
   Transcreva lineto usando a coordenada X2 desta caixa menos o raio e a coordenada Y1 desta caixa.
   \ canto superior direito
-  Atribua a coordenada X2 desta caixa menos o offset e a coordenada Y1 desta caixa e a coordenada X2 desta caixa e a coordenada Y1 desta caixa mais o offset ao elipse.
+  Atribua a coordenada X2 desta caixa menos o offset e a coordenada Y1 desta caixa e a coordenada X2 desta caixa e a coordenada Y1 desta caixa mais o offset para a elipse.
   Transcreva o arco dessa elipse usando "canto superior direito".
   Transcreva lineto usando a coordenada X2 desta caixa e a coordenada Y2 desta caixa menos o raio.
   \ canto inferior direito
-  Atribua a coordenada X2 desta caixa menos o offset e a coordenada Y2 desta caixa menos o offset e a coordenada X2 desta caixa e a coordenada Y2 desta caixa ao elipse.
+  Atribua a coordenada X2 desta caixa menos o offset e a coordenada Y2 desta caixa menos o offset e a coordenada X2 desta caixa e a coordenada Y2 desta caixa para a elipse.
   Transcreva o arco dessa elipse usando "canto inferior direito".
   Transcreva lineto usando a coordenada X1 desta caixa mais o raio e a coordenada Y2 desta caixa.
   \ canto inferior esquerdo
-  Atribua a coordenada X1 desta caixa e a coordenada Y2 desta caixa menos o offset e a coordenada X1 desta caixa mais o offset e a coordenada Y2 desta caixa ao elipse.
+  Atribua a coordenada X1 desta caixa e a coordenada Y2 desta caixa menos o offset e a coordenada X1 desta caixa mais o offset e a coordenada Y2 desta caixa para a elipse.
   Transcreva o arco dessa elipse usando "canto inferior esquerdo ".
   \ finish para cima
   Transcreva "h".
