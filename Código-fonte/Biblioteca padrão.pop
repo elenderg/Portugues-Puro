@@ -18723,7 +18723,7 @@ Rotina para que se mova uma elipse para uma localização:
 Rotina para que se mova uma elipse para cima uns twips:
   Mova a elipse usando 0 e - os twips.
 
-Rotina para que se mova uma caixa usando uns x-twips e uns y-twips:
+Rotina para que se mova uma caixa usando uns números denominados x-twips e uns números denominados y-twips:
   Adicione o x-twips para a coordenada X1 desta caixa.
   Adicione o y-twips para a coordenada Y1 desta caixa.
   Adicione o x-twips para a coordenada X2 desta caixa.
