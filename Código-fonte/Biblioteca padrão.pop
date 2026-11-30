@@ -20695,7 +20695,7 @@ Rotina para que se converta um sinalizador para uma string:
   \ Se o sinalizador não estiver ativo,
   Atribua "NÃO" à string.
 
-Rotina para que se reaponte um ponteiro usando uma quantidade de bytes:
+Rotina para que se reaponte um ponteiro usando um número denominado quantidade de bytes:
   Se o ponteiro for inexistente,
     Associe o ponteiro usando a quantidade de bytes;
     Retorne.
