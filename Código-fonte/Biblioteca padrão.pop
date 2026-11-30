@@ -18177,7 +18177,7 @@ Rotina para que se atribua uma coordenada X1 e uma coordenada Y1 e uma coordenad
   Atribua a coordenada X2 à coordenada X2 desta caixa.
   Atribua a coordenada Y2 à coordenada Y2 desta caixa.
 
-Rotina para que se atribua uma coordenada X1 e uma coordenada Y1 e uma coordenada X2 e uma coordenada Y2 para uma elipse:
+Rotina para que se atribua uma coordenada denominada coordenada X1 e uma coordenada denominada coordenada Y1 e uma coordenada denominada coordenada X2 e uma coordenada denominada coordenada Y2 para uma elipse:
   Atribua a coordenada X1 à coordenada X1 desta elipse.
   Atribua a coordenada Y1 à coordenada Y1 desta elipse.
   Atribua a coordenada X2 à coordenada X2 desta elipse.
