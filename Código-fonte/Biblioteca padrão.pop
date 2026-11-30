@@ -18528,7 +18528,7 @@ Rotina para que se mova um vértice para baixo uns twips:
 Rotina para que se mova um vértice usando um par de números:
   Mova o vértice usando o número X deste par de números e o número Y deste par de números.
 
-Rotina para que se mova um vértice usando uns x-twips e uns y-twips:
+Rotina para que se mova um vértice usando uns números denominados x-twips e uns números denominados y-twips:
   Se o vértice for inexistente, retorne.
   Adicione o x-twips para a ordenada X deste vértice.
   Adicione o y-twips para a ordenada Y deste vértice.
@@ -18539,7 +18539,7 @@ Rotina para que se mova uma caixa de texto para baixo uns twips:
 Rotina para que se mova uma caixa de texto usando um par de números:
   Mova a caixa de texto usando o número X deste par de números e o número Y deste par de números.
 
-Rotina para que se mova uma caixa de texto usando uns x-twips e uns y-twips:
+Rotina para que se mova uma caixa de texto usando uns números denominados x-twips e uns números denominados y-twips:
   Se a caixa de texto for inexistente, retorne.
   Mova a caixa desta caixa de texto usando o x-twips e o y-twips.
 
