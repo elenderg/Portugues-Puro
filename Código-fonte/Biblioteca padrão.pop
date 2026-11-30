@@ -3312,7 +3312,7 @@ Rotina para que se acrescente zeros para uma string até chegar em um número:
     Acrescente "0" para a string.
   Reitere.
 
-Rotina para que se associe um ponteiro usando uma quantidade de bytes: \ Aloca memória RAM para um ponteiro
+Rotina para que se associe um ponteiro usando um número denominado quantidade de bytes: \ Aloca memória RAM para um ponteiro
   Se a quantidade de bytes for 0,
     Esvazie o ponteiro;
     Retorne.
@@ -10930,7 +10930,7 @@ Rotina para que se transcreva lineto usando uma localização:
   Transcreva a localização sem passar pra próxima linha.
   Transcreva "l". \ lineto
 
-Rotina para que se transcreva lineto usando um número X e um número Y:
+Rotina para que se transcreva lineto usando um número denominado número X e um número denominado número Y:
   Atribua o número X e o número Y para uma localização.
   Transcreva lineto usando a localização.
 
@@ -10938,7 +10938,7 @@ Rotina para que se transcreva moveto usando uma localização:
   Transcreva a localização sem passar pra próxima linha.
   Transcreva "m". \ moveto
 
-Rotina para que se transcreva moveto usando um número X e um número Y:
+Rotina para que se transcreva moveto usando um número denominado número X e um número denominado  número Y:
   Atribua o número X e o número Y para uma localização.
   Transcreva moveto usando a localização.
 
@@ -14362,7 +14362,7 @@ Rotina para que se pinte uma string com uma cor sob a base de uma caixa:
   Atribua a quantidade de caracteres desta string vezes o tamanho do quadrado vezes 3 menos o tamanho do quadrado para uma largura.
   Divida a largura por 2.
   Comece no meio da base dessa caixa.
-  Mova para cima a tamanho da letra deste contexto vezes 2. \ was sem o vezes 2 ***
+  Mova para cima o tamanho da letra deste contexto vezes 2. \ was sem o vezes 2 ***
   Mova a largura para a esquerda.
   Vire para cima.
   Pinte a string com a cor.
@@ -14374,7 +14374,7 @@ Rotina para que se pinte uma string com uma cor sob o topo de uma caixa:
   Atribua a quantidade de caracteres desta string vezes o tamanho do quadrado vezes 3 menos o tamanho do quadrado para uma largura.
   Divida a largura por 2.
   Comece no meio do topo dessa caixa.
-  Mova para baixo a tamanho da letra deste contexto vezes 4. \ was vezes 2 ***
+  Mova para baixo o tamanho da letra deste contexto vezes 4. \ was vezes 2 ***
   Mova a largura para a esquerda.
   Vire para cima.
   Pinte a string com a cor.
@@ -18464,7 +18464,7 @@ Rotina para que se escolha aleatoriamente uma localização em uma caixa uns twips
   Atribua a coordenada Y1 desta bounding caixa mais os outros twips à coordenada Y2 desta bounding caixa.
   Escolha aleatoriamente a localização na bounding caixa.
 
-Rotina para que se escolha aleatoriamente uma localização dentre uma distância em uma segunda localização:
+Rotina para que se escolha aleatoriamente uma localização dentre uns números denominados distância em uma segunda localização:
   Escolha aleatoriamente a coordenada X desta localização dentre a distância em a coordenada X desta segunda localização.
   Escolha aleatoriamente a coordenada Y desta localização dentre a distância em a coordenada Y desta segunda localização.
   Atribua a localização à localização deste contexto.
@@ -18498,10 +18498,10 @@ Rotina para que se mova uns twips:
   Adicione o deslocamento vertical vezes os twips dividido por 10000 para a coordenada Y desta localização final desta linha reta.
   Atribua a localização final desta linha reta à localização deste contexto.
 
-Rotina para que se ande uns twips para baixo;
-Rotina para que se ande para baixo uns twips;
-Rotina para que se mova uns twips para baixo;
-Rotina para que se mova para baixo uns twips:
+Rotina para que se ande uns números denominados twips para baixo;
+Rotina para que se ande para baixo uns números denominados twips;
+Rotina para que se mova uns números denominados twips para baixo;
+Rotina para que se mova para baixo uns números denominados twips:
   Adicione os twips para a coordenada Y desta localização deste contexto.
 
 Rotina para que se ande uns twips para a esquerda;
@@ -18516,10 +18516,10 @@ Rotina para que se mova uns twips para a direita;
 Rotina para que se mova para a direita uns twips:
   Adicione os twips para a coordenada X desta localização deste contexto.
 
-Rotina para que se ande uns twips para cima;
-Rotina para que se ande para cima uns twips;
-Rotina para que se mova uns twips para cima;
-Rotina para que se mova para cima uns twips:
+Rotina para que se ande uns números denominados twips para cima;
+Rotina para que se ande para cima uns números denominados twips;
+Rotina para que se mova uns números denominados twips para cima;
+Rotina para que se mova para cima uns números denominados twips:
   Subtraia os twips desde a coordenada Y desta localização deste contexto.
 
 Rotina para que se mova um vértice para baixo uns twips:
@@ -18582,7 +18582,7 @@ Rotina para que se mova uma localização para uma segunda localização:
 Rotina para que se mova uma localização usando um par de números:
   Mova a localização usando o número X deste par de números e o número Y deste par de números.
 
-Rotina para que se mova uma localização usando uns x-twips e uns y-twips:
+Rotina para que se mova uma localização usando uns números denominados x-twips e uns números denominados y-twips:
   Adicione o x-twips para a coordenada X desta localização.
   Adicione o y-twips para a coordenada Y desta localização.
 
@@ -18612,7 +18612,7 @@ Rotina para que se mova um polígono para baixo uns twips:
 Rotina para que se mova um polígono usando um par de números:
   Mova o polígono usando o número X deste par de números e o número Y deste par de números.
 
-Rotina para que se mova um polígono usando uns x-twips e uns y-twips:
+Rotina para que se mova um polígono usando uns números denominados x-twips e uns números denominados y-twips:
   Se o polígono for inexistente, retorne.
   Itere.
     Obtenha um vértice desde os vértices deste polígono.
@@ -18671,7 +18671,7 @@ Rotina para que se mova uma linha reta para baixo uns twips:
 Rotina para que se mova uma linha reta usando um par de números:
   Mova a linha reta usando o número X deste par de números e o número Y deste par de números.
 
-Rotina para que se mova uma linha reta usando uns x-twips e uns y-twips:
+Rotina para que se mova uma linha reta usando uns números denominados x-twips e uns números denominados y-twips:
   Adicione o x-twips para a coordenada X desta localização inicial desta linha reta.
   Adicione o y-twips para a coordenada Y desta localização inicial desta linha reta.
   Adicione o x-twips para a coordenada X desta localização final desta linha reta.
@@ -18707,7 +18707,7 @@ Rotina para que se mova uma elipse para baixo uns twips:
 Rotina para que se mova uma elipse usando um par de números:
   Mova a elipse usando o número X deste par de números e o número Y deste par de números.
 
-Rotina para que se mova uma elipse usando uns x-twips e uns y-twips:
+Rotina para que se mova uma elipse usando uns números denominados x-twips e uns números denominados y-twips:
   Mova a caixa desta elipse usando o x-twips e o y-twips.
 
 Rotina para que se mova uma elipse para a esquerda uns twips:
@@ -21418,7 +21418,7 @@ Função para que se determine se uma string está em branco:
   Decodifique $B800000000. \ mov eax,0
   \ FIM:
 
-Rotina para que se preencha bytes com um byte começando sob um ponteiro por uma quantidade de bytes:
+Rotina para que se preencha bytes com um byte começando sob um ponteiro por um número denominado quantidade de bytes:
   Decodifique $8BBD0C000000. \ mov edi,[ebp+12] \ o ponteiro
   Decodifique $8B3F. \ mov edi,[edi]
   Decodifique $8B8D10000000. \ mov ecx,[ebp+16] \ a contagem
@@ -21429,7 +21429,7 @@ Rotina para que se preencha bytes com um byte começando sob um ponteiro por uma 
   Decodifique $F3AA. \ rep stosb
 
 \Rotina para que se copie um número de bytes desde um ponteiro para um segundo ponteiro;
-Rotina para que se copie bytes desde um ponteiro para um segundo ponteiro por uma quantidade de bytes:
+Rotina para que se copie bytes desde um ponteiro para um segundo ponteiro por um número denominado quantidade de bytes:
     \ copie handling overlap com 1 byte moves
   Decodifique $8BB508000000. \ mov esi,[ebp+8] \ o ponteiro
   Decodifique $8B36. \ mov esi,[esi]
