@@ -10655,7 +10655,7 @@ Rotina para que se mova uma imagem para baixo uns twips:
 Rotina para que se mova uma imagem usando um par de números:
   Mova a imagem usando o número X deste par de números e o número Y deste par de números.
 
-Rotina para que se mova uma imagem usando uns x-twips e uns y-twips:
+Rotina para que se mova uma imagem usando uns números denominados x-twips e uns números denominados y-twips:
   Se a imagem for inexistente, retorne.
   Mova a caixa desta imagem usando o x-twips e o y-twips.
   Mova a caixa intacta desta imagem usando o x-twips e o y-twips.
