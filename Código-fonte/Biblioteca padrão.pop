@@ -19557,7 +19557,7 @@ Rotina para que se converta uma string e um actual definição da fonte e um origi
   Converta o subtexto para uma segunda string formatada.
   Acrescente a segunda string formatada para o trecho.
 
-Rotina para que se converta um número para pdf em units usando um tamanho UPM e uma fonte:
+Rotina para que se converta um número para pdf em units usando um número denominado tamanho UPM e uma fonte:
   Multiplique o número pelo tamanho UPM / a adjusted altura desta fonte.
   Multiplique o número por 1000 / o tamanho UPM.
 
