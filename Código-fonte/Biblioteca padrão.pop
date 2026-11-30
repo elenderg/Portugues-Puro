@@ -201,7 +201,7 @@ Um número de linha é um número.
 
 Uma seleção é uma estrutura com
   Um número de coluna denominada âncora de coluna,
-  Um número de linha denominada âncora de linha,
+  Um número de linha denominado âncora de linha,
   Uma âncora sob a âncora de coluna,
   Um número de coluna denominado cursor da coluna,
   Um número de linha denominado número de linhas do cursor,
@@ -8673,7 +8673,7 @@ Rotina para que se obtenha um deslocamento vertical e um deslocamento horizontal
     Inverta o sinal desse deslocamento vertical;
     Retorne. \ 8th eighth (10:30 para 12:00)
 
-Rotina para que se obtenha uma linha de texto usando um número da linha e uma caixa de texto:
+Rotina para que se obtenha uma linha de texto usando um número denominado número da linha e uma caixa de texto:
   Esvazie a linha de texto.
   Se a caixa de texto for inexistente, retorne.
   Itere.
@@ -20611,11 +20611,11 @@ Rotina para que se escureça uma cor por um quantia:
   Subtraia o quantia desde a luminosidade desta cor.
   Delimite a luminosidade desta cor para 0 e 1000.
 
-Rotina para que se escureça uma cor por uns percentual;
-Rotina para que se escureça uma cor em uns percentual;
-Rotina para que se escureça uma cor aproximadamente uns percentual;
-Rotina para que se escureça uma cor em aproximadamente uns percentual;
-Rotina para que se escureça uma cor uns percentual:\ TODO: Verificar se percentual é um tipo escalar
+Rotina para que se escureça uma cor por um percentual;
+Rotina para que se escureça uma cor em um percentual;
+Rotina para que se escureça uma cor aproximadamente um percentual;
+Rotina para que se escureça uma cor em aproximadamente um percentual;
+Rotina para que se escureça uma cor um percentual:
   Atribua a luminosidade desta cor menos o percentual à luminosidade desta cor.
   Delimite a luminosidade desta cor para 0 e 1000.
 
