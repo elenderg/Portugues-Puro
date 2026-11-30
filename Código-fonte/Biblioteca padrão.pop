@@ -2560,9 +2560,9 @@ Rotina para que se leia um trecho desde a STDIN:
   \Converta o lpNumberOfBytesRead para uma string.
   \Escreva "Bytes lidos: " junto com a string junto com o texto CRLF para Stdout.
 
-\Rotina para que se recue uma caixa uns twips; \ 
-Rotina para que se recue uma caixa uns twips; \DESLOCA PRA DIREITA e PRA BAIXO
-Rotina para que se recue uma caixa usando uns twips: \ outdent
+\Rotina para que se recue uma caixa uns números denominados twips; \ 
+Rotina para que se recue uma caixa uns números denominados twips; \DESLOCA PRA DIREITA e PRA BAIXO
+Rotina para que se recue uma caixa usando uns números denominados twips: \ outdent
   Subtraia os twips desde a coordenada X1 desta caixa.
   Subtraia os twips desde a coordenada Y1 desta caixa.
   Adicione os twips para a coordenada X2 desta caixa.
@@ -7112,7 +7112,7 @@ Rotina para que se cubra a parte de fora de uma caixa:
   Cubra externamente a caixa.
   Atribua a caixa original à caixa deste contexto. \ *** original caixa ? ou indented one?
 
-Rotina para que se pinte uma imagem sobre um gpGraphic sob uma coordenada X e uma coordenada Y:
+Rotina para que se pinte uma imagem sobre um gpGraphic sob uma coordenada denominada coordenada X e uma coordenada denominada coordenada Y:
   Se a imagem for inexistente, retorne.
   Se o sinalizador de escala de cinza desta imagem estiver ativo, 
     Crie um GpImageAttributes (escala de cinza).
@@ -8923,17 +8923,17 @@ Rotina para que se obtenha uma largura usando uma string e uma fonte:
   \ assumes contexto de dispositivo de memória
   Obtenha a largura usando a string e o contexto de dispositivo de memória e a fonte.
 
-Rotina para que se obtenha uma coordenada X usando uma string e uma caixa (rápido - centralizado):
+Rotina para que se obtenha um número denominado coordenada X usando uma string e uma caixa (rápido - centralizado):
   Obtenha uma largura usando a string e o contexto de dispositivo de memória.
   Obtenha um abcA e um abcC usando a string e o contexto de dispositivo de memória.
   Atribua a largura menos o abcA menos o abcC ao largura.
   Atribua a largura desta caixa menos a largura dividido por 2 menos o abcA à coordenada X.
 
-Rotina para que se obtenha uma coordenada X usando uma string e uma caixa (rápido - esquerda):
+Rotina para que se obtenha um número denominado coordenada X usando uma string e uma caixa (rápido - esquerda):
   Obtenha um abcA usando a string e o contexto de dispositivo de memória.
   Atribua - o abcA à coordenada X.
 
-Rotina para que se obtenha uma coordenada X usando uma string e uma caixa (rápido - direita):
+Rotina para que se obtenha um número denominado coordenada X usando uma string e uma caixa (rápido - direita):
   Obtenha um abcA e um abcC usando a string e o contexto de dispositivo de memória.
   Obtenha uma largura usando a string e o contexto de dispositivo de memória.
   Atribua a largura menos o abcA menos o abcC ao largura.
@@ -10074,10 +10074,10 @@ Rotina para que se insira uma localização Para um polígono após um vértice:
   Crie um segundo vértice usando a localização.
   Insira o segundo vértice aos vértices deste polígono após o vértice.
 
-Rotina para que se adicione uma string em uma segunda string antes de um byte#;
-Rotina para que se acrecente uma string em uma segunda string antes de um byte#;
-Rotina para que se coloque uma string em uma segunda string antes de um byte#;
-Rotina para que se insira uma string Para uma segunda string antes de um byte#: \ verificar esse "para" aqui. tentar trocar para a presosição "em"
+Rotina para que se adicione uma string em uma segunda string antes de um número denominado byte#;
+Rotina para que se acrecente uma string em uma segunda string antes de um número denominado byte#;
+Rotina para que se coloque uma string em uma segunda string antes de um número denominado byte#;
+Rotina para que se insira uma string Para uma segunda string antes de um número denominado byte#: \ verificar esse "para" aqui. tentar trocar para a presosição "em"
   Se a quantidade de caracteres desta string for 0, retorne.
   Preserve o byte#.
   Delimite o byte# para 1 e a quantidade de caracteres desta segunda string mais 1.
@@ -10104,7 +10104,7 @@ Rotina para que se insira uma string Para uma caixa de texto:
   Obtenha uma linha de texto usando o número de linhas do cursor desta seleção desta caixa de texto e a caixa de texto.
   Atribua a quantidade de caracteres desta string desta linha de texto menos o cursor da coluna desta seleção desta caixa de texto para um número.
   Atribua a string desta linha de texto para uma segunda string.
-  Insira a string à segunda string antes desse cursor da coluna desta seleção desta caixa de texto.
+  Insira a string para a segunda string antes desse cursor da coluna desta seleção desta caixa de texto.
   Converta a segunda string para umas linhas de texto.
   Atribua a última linha de texto destas linhas de texto para uma segunda linha de texto.
   Insira as linhas de texto PARA as linhas de texto desta caixa de texto antes dessa linha de texto. \ PARA \ A
@@ -11206,7 +11206,7 @@ Função para que se atribua a contagem de intervalos deste sistema para uns inter
 Rotina para que se atribua um terminal no meio de uma caixa;
 Rotina para que se centralize um terminal em uma caixa:
   Preserve a caixa.
-  Encolha a caixa 24 px. \ Sugestão: Mova a caixa 24 px para a direita.
+  Encolha a caixa 24 pixels. \ Sugestão: Mova a caixa 24 px para a direita.
   Atribua a caixa à caixa deste terminal.
 
 Rotina para que se atribua uma caixa de texto no meio de uma caixa;
@@ -11543,8 +11543,8 @@ Rotina para que se remova uma lista desde umas listas:
   Esvazie a lista posterior desta lista.
   Esvazie a lista anterior desta lista.
 
-Rotina para que se remova os caracteres finais desde uma string usando uma contagem;
-Rotina para que se remova os bytes finais desde uma string usando uma contagem:
+Rotina para que se remova os caracteres finais desde uma string usando um número denominado contagem;
+Rotina para que se remova os bytes finais desde uma string usando um número denominado contagem:
   Preserve a contagem.
   Se a contagem for maior do que a quantidade de caracteres desta string,
     Limpe a string;
@@ -12499,10 +12499,10 @@ Rotina para que se mostre um terminal:
   Atualize a tela usando a caixa deste terminal.
   Restaure o contexto do dispositivo atual.
 
-Rotina para que se encolha uma caixa por uns twips; \indent
-Rotina para que se encolha uma caixa uns twips;
-Rotina para que se encolha uma caixa uns twips sobre cada lado;
-Rotina para que se encolha uma caixa usando uns twips:
+Rotina para que se encolha uma caixa por uns números denominados twips; \indent
+Rotina para que se encolha uma caixa uns números denominados twips;
+Rotina para que se encolha uma caixa uns números denominados twips sobre cada lado;
+Rotina para que se encolha uma caixa usando uns números denominados twips:
   Adicione os twips para a coordenada X1 desta caixa.
   Adicione os twips para a coordenada Y1 desta caixa.
   Subtraia os twips desde a coordenada X2 desta caixa.
@@ -13998,7 +13998,7 @@ Rotina para que se zero uma caixa: \ pra que se limpe as propriedades de uma cai
   Atribua 0 à coordenada X2 desta caixa.
   Atribua 0 à coordenada Y2 desta caixa.
 
-Rotina para que se zero preencha um número usando uma contagem e acrescente o mesmo para uma string:
+Rotina para que se zero preencha um número usando um número denominado contagem e acrescente o mesmo para uma string:
   Converta o número para uma segunda string.
   Zero preencha a segunda string usando a contagem.
   Acrescente a segunda string para a string.
@@ -14423,7 +14423,7 @@ Rotina para que se pinte uma string com uma cor uns twips para baixo desde o top
   Vire para cima.
   Pinte a string com a cor.
 
-Rotina para que se zero preencha uma string usando uma contagem:
+Rotina para que se zero preencha uma string usando um número denominado contagem:
   Se a quantidade de caracteres desta string for maior do que ou igual à contagem, retorne.
   Anteponha o número zero para a string.
   Reitere.
@@ -19506,7 +19506,7 @@ Rotina para que se crie um objeto pdf usando um categoria:
   Aloque memória para o objeto pdf.
   Atribua a categoria à categoria deste objeto pdf.
 
-Rotina para que se crie um marcador pdf usando um título de índice remissivo e uma altura da página e uma destinação numérica:
+Rotina para que se crie um marcador pdf usando um título de índice remissivo e uma altura denominada altura da página e um número denominado destinação numérica:
   Aloque memória para o marcador pdf.
   Atribua o título de índice remissivo ao título de índice remissivo deste marcador pdf.
   Atribua a altura da página à altura da página deste marcador pdf.
@@ -19637,7 +19637,7 @@ Rotina para que se inicie uma folha usando uma caixa e um título de índice remis
   Atribua a cor preta à cor de preenchimento atual deste pdf state.
   Inicie a folha usando a caixa e o título de índice remissivo (pdf style - comece o página atual).
   Se o título de índice remissivo estiver em branco, retorne.
-  Crie um marcador pdf usando o título de índice remissivo e o altura atual deste pdf state e o número desta página atual deste pdf state.
+  Crie um marcador pdf usando o título de índice remissivo e a altura atual deste pdf state e o número desta página atual deste pdf state.
   Acrescente o marcador pdf para o marcadores deste pdf state.
 
 Rotina para que se inicie uma folha usando uma caixa (modo pdf):
