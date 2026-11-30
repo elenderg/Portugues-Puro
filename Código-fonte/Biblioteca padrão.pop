@@ -886,7 +886,8 @@ Um IStream VTable é um ponteiro para um IStream VTable conjunto.
   \Uma VTable (tabela de método virtual) é uma tabela de ponteiros de função.
   \O VTable é como o COM vincula uma chamada de método à sua implementação em tempo de execução. N
   \Não por coincidência, vtables são a forma como a maioria dos compiladores C ++ implementa métodos virtuais.
-  Um IStream VTable conjunto é uma estrutura com
+
+Um IStream VTable conjunto é uma estrutura com
   \ iUnknown
   \ https://learn.microsoft.com/pt-br/windows/win32/api/objidl/nn-objidl-istream
   Um ponteiro denominado QueryInterface,
@@ -6981,7 +6982,7 @@ Rotina para que se pinte um figura geométrica com uma cor:
   Pinte a figura geométrica com a cor e a cor preta.
 
 Rotina para que se pinte um figura geométrica com uns lados aproximadamente uns twips em largura:
-  Atribua 1 e o lado contagem para uma fração.
+  Atribua 1 e os lados para uma fração.
   Atribua os twips vezes o número pi dividido pelo lados para um twip denominado quantidade de caracteres do segmento.
   Se os lados forem 4, 
     Atribua os twips vezes 7/8 à quantidade de caracteres do segmento. \ ??? ***
@@ -20610,6 +20611,7 @@ Rotina para que se escureça uma cor por um quantia:
   Subtraia o quantia desde a luminosidade desta cor.
   Delimite a luminosidade desta cor para 0 e 1000.
 
+Rotina para que se escureça uma cor por uns percentual;
 Rotina para que se escureça uma cor em uns percentual;
 Rotina para que se escureça uma cor aproximadamente uns percentual;
 Rotina para que se escureça uma cor em aproximadamente uns percentual;
