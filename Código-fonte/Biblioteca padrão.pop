@@ -617,8 +617,8 @@ Um POutlineTextmetric é um ponteiro para um OutlineTextmetric.
 
 [STRING]
 Uma string é uma estrutura com
-  Um caractere inicial e
-  Um caractere final.
+  Um endereço de byte denominado caractere inicial e
+  Um endereço de byte denominado  caractere final.
 
 
 Um subtexto é uma string.
@@ -7699,7 +7699,7 @@ Rotina para que se preencha uma elipse sobre uma localização com uma cor:
   Centralize a elipse sobre a localização.
   Pinte a elipse com a cor preta e a cor.
 
-Rotina para que se preencha uma string com um byte usando uma contagem:
+Rotina para que se preencha uma string com um byte usando um número denominado contagem:
   Reaponte o caractere inicial desta string usando a contagem.
   Preencha bytes com o byte começando sob o caractere inicial desta string pela contagem.
   Atribua o caractere inicial desta string mais a contagem menos 1 ao caractere final desta string.
@@ -12509,8 +12509,7 @@ Rotina para que se encolha uma caixa usando uns números denominados twips:
   Subtraia os twips desde a coordenada Y2 desta caixa.
 
 Rotina para que se finalize os componentes;
-Rotina para que se feche este programa;
-Rotina para que se feche o nosso programa;
+Rotina para que se feche o programa;
 Rotina para que se feche nosso programa;
 Rotina para que se feche tudo;
 Rotina para que se desligue:
