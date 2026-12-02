@@ -11489,6 +11489,7 @@ Rotina para que se remova o primeiro caractere desde uma string:
   Lance um subtexto sobre o primeiro caractere dessa string.
   Remova bytes dessa string usando o subtexto.
 
+Rotina para que se remova o último caractere de uma string;
 Rotina para que se remova o último caractere desde uma string:
   Lance um subtexto sobre o último caractere dessa string.
   Remova bytes dessa string usando o subtexto.
@@ -12509,6 +12510,7 @@ Rotina para que se encolha uma caixa usando uns números denominados twips:
   Subtraia os twips desde a coordenada Y2 desta caixa.
 
 Rotina para que se finalize os componentes;
+\Rotina para que se feche este programa;
 Rotina para que se feche o programa;
 Rotina para que se feche nosso programa;
 Rotina para que se feche tudo;
