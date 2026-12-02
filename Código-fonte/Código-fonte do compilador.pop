@@ -1626,6 +1626,9 @@ Função para que se determine se um percorredor está sobre alguma preposição:
   Se o subtexto for "acima", diga sim.
   Se o subtexto for "acordo", diga sim.
   Se o subtexto for "algum", diga sim.
+  Se o subtexto for "alguma", diga sim.
+  Se o subtexto for "alguns", diga sim.
+  Se o subtexto for "algumas", diga sim.
   Se o subtexto for "ante", diga sim.
   Se o subtexto for "antes", diga sim.
   Se o subtexto for "aproximadamente", diga sim.
@@ -8058,6 +8061,9 @@ Função para que se determine se uma string é alguma preposição:
   Se a string for "acima", diga sim.
   Se a string for "acordo", diga sim.
   Se a string for "algum", diga sim.
+  Se a string for "alguma", diga sim.
+  Se a string for "alguns", diga sim.
+  Se a string for "algumas", diga sim.
   Se a string for "ante", diga sim.
   Se a string for "antes", diga sim.
   Se a string for "aproximadamente", diga sim.
