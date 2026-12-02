@@ -56,8 +56,8 @@ Um número é uma estrutura com
   Um byte denominado segundo byte,
   Um byte denominado terceiro byte,
   Um byte denominado quarto byte, \ 4 bytes = 32 bits
-  Uma word de ordem inferior sob o primeiro byte,
-  Uma word de ordem superior sob o terceiro byte. \ A word de ordem superior vem depois devido à extremidade (ordenação) dos processadores x86
+  Uma word denominada word de ordem inferior sob o primeiro byte,
+  Uma word denominada word de ordem superior sob o terceiro byte. \ A word de ordem superior vem depois devido à extremidade (ordenação) dos processadores x86
 
 Um número resultante é um número.
 
