@@ -478,7 +478,7 @@ Rotina para que se obtenha um endereço da pasta usando o diretório de trabalho a
     Retorne.
 
 Rotina para que se faça tudo:
-  Atribua 1252 a um número denominado codepage.
+  Atribua 1252 para um número denominado codepage.
   Processe "kernel32.dll" "SetConsoleOutputCP" com o codepage retornando um número denominado status de erro.
   Se o status de erro for 0 [NULL], 
     Escreva em vermelho "Código de Erro #001. Erro ao definir o CodePage do Console para STDOUT." junto com o texto CRLF para STDOUT.
