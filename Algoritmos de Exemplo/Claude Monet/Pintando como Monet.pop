@@ -237,7 +237,8 @@ Rotina para que se execute um evento (tecla Enter):
     Avise o usuário; 
     Retorne.
   Exiba "Aguarde..." na caixa de status.
-   Atribua "http://images.google.com/images?q=" para um URL.
+  Atribua "https://bing.com/images/search?q=" para uma URL.
+  \ Atribua "http://images.google.com/images?q=" para uma URL.
   \Atribua "http://images.google.com/images?safe=active&q=" para uma URL.
   Converta a string deste campo de texto para um texto de consulta.
   Acrescente o texto de consulta para a URL.
@@ -253,12 +254,27 @@ Rotina para que se crie umas obras de arte usando um trecho:
   Atribua nulo para a obra de arte atual.
   Lance um percorredor sobre o trecho.
   Itere.
-    Mova o percorredor (utilizando as diretrizes do Google Imagens).
+    Mova o percorredor (utilizando as diretrizes do Bing Imagens).
+    \Mova o percorredor (utilizando as diretrizes do Google Imagens).
     Se o segmento inicial deste percorredor estiver em branco, 
       Retorne.
     Crie uma obra de arte usando o segmento inicial deste percorredor.
     Acrescente a obra de arte para o obras de arte.
   Reitere.
+
+Rotina para que se mova um percorredor (utilizando as diretrizes do Bing Imagens):
+  Limpe o segmento inicial deste percorredor.
+  Itere.
+    Se o segmento final deste percorredor estiver em branco, 
+      Retorne.
+    Se o segmento final deste percorredor começar com "src=""https://t", 
+      Pare.
+    Adicione 1 para o caractere inicial deste segmento final deste percorredor.
+  Reitere.
+  Atribua "src=""" para uma string.
+  Adicione 5 para o caractere inicial deste segmento final [final] deste percorredor.
+  Posicione o segmento inicial deste percorredor sobre o segmento final deste percorredor.
+  Mova o percorredor (usando diretrizes de elementos HTML).
 
 Rotina para que se mova um percorredor (utilizando as diretrizes do Google Imagens):
   Limpe o segmento inicial deste percorredor.
