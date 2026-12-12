@@ -183,12 +183,8 @@ O exemplo reúne uma variedade de recursos:
 
 ## Considerações sobre a solução
 
-O Pintando como Monet representa um avanço significativo em relação aos exemplos anteriores.
+O programa **Pintando como Monet** demonstra que o Português Puro também pode integrar diferentes recursos do sistema operacional e serviços externos.
 
-Enquanto o problema das 100 portas demonstra simulação e estruturas de dados, e a agenda telefônica acrescenta gerenciamento de memória e interação pelo terminal, o Basteroids introduz animação e processamento gráfico interativo.
-
-Este programa amplia ainda mais esse conjunto, demonstrando que o Português Puro também pode integrar diferentes recursos do sistema operacional e serviços externos.
-
-A aplicação combina interface gráfica, eventos, acesso à rede, interpretação de documentos HTML, processamento de imagens e impressão em um único programa.
+A aplicação combina interface gráfica, eventos, acesso à rede, interpretação de documentos HTML, processamento de imagens, salvamento de arquivos e impressão em um único programa.
 
 O exemplo também demonstra uma característica importante da linguagem: operações complexas podem ser organizadas em rotinas com responsabilidades específicas, mantendo a leitura do algoritmo próxima da descrição do que o programa efetivamente realiza.
