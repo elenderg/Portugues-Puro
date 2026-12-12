@@ -36,7 +36,7 @@ Rotina para que se inicialize a interface:
   Inicialize a caixa de status.
   Inicialize os botões.
   Inicialize o campo de texto.
-  Exiba "Olá Mundo!" na caixa de status.
+  Exiba "Digite algo e eu pintarei uma imagem para você." na caixa de status.
 
 Rotina para que se crie o plano de fundo:
   Pinte a caixa desta tela com a cor branca e a cor branca.
@@ -236,7 +236,7 @@ Rotina para que se execute um evento (tecla Enter):
   Se a string deste campo de texto estiver em branco, 
     Avise o usuário; 
     Retorne.
-  Exiba "Aguarde..." na caixa de status.
+  Exiba "Pensando..." na caixa de status.
   Atribua "https://bing.com/images/search?q=" para uma URL.
   \ Atribua "http://images.google.com/images?q=" para uma URL.
   \Atribua "http://images.google.com/images?safe=active&q=" para uma URL.
@@ -303,7 +303,7 @@ Rotina para que se crie uma obra de arte usando um URL:
 
 Rotina para que se vá para um obra de arte:
   Se a obra de arte for inexistente, retorne.
-  Exiba "Aguarde um momento..." na caixa de status.
+  Exiba "Pensando..." na caixa de status.
   Atribua a obra de arte para a obra de arte atual.
   Conclua a obra de arte atual.
   Limpe a caixa de status.
@@ -317,7 +317,7 @@ Rotina para que se conclua uma obra de arte:
     Avise o usuário;
     Exiba "Erro ao encontrar imagem" na caixa de status;
     Retorne.
-  Redimensione a imagem para 528 pixels por 528 pixels.
+  Redimensione a imagem para 700 pixels por 628 pixels.
   Centralize a imagem na caixa desta tela.
  Pinte o plano de fundo.
   Pinte a imagem.
