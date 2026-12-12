@@ -43,8 +43,8 @@ Rotina para que se inicialize o jogo:
   Crie o tabuleiro.
   Crie as instruções.
   Crie o painel de informações.
-  Crie o humano usando "X".
-  Crie a máquina usando "O".
+  Crie o humano usando "Ñ". \ Wingdings 2 = X
+  Crie a máquina usando "š". \ Wingdings 2 = O
 
 Rotina para que se interprete os eventos do jogo:
   \Itere.
@@ -242,7 +242,7 @@ Rotina para que se reaja à jogada de início na lateral:
   Ative o sinalizador.
 
 Rotina para que se reaja ao gambito de canto-lateral:
-  Obtenha uma célula denominada célula central na posição 2 e 2.
+  Obtenha uma célula denominada célula central na linha 2 e na coluna 2.
   Se a célula central estiver em branco,
     Atribua o símbolo desta máquina para a célula central;
     Ative o sinalizador;
@@ -271,7 +271,7 @@ Rotina para que se reaja ao gambito de cantos opostos:
   Ative o sinalizador.
 
 Rotina para que se reaja ao gambito de centro-canto:
-  Obtenha uma célula denominada célula central na posição 2 e 2.
+  Obtenha uma célula denominada célula central na linha 2 e na coluna 2.
   Se o símbolo desta célula central não for o símbolo deste humano, retorne.
   Itere.
     Obtenha uma célula desde as células deste tabuleiro.
@@ -306,6 +306,72 @@ Rotina para que se mostre tudo:
   Exiba as instruções.
   Desenhe o tabuleiro.
   Exiba o painel de informações.
+  Atualize a tela.
+
+Rotina para que se desenhe o tabuleiro:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, pare.
+    Pinte a célula.
+  Reitere.
+  Pinte a caixa deste tabuleiro usando a canetinha preta.
+
+Rotina para que se pinte uma célula:
+  Contorne a caixa desta célula usando a canetinha verde escuro.
+  Atribua "Wingdings 2" e 96 pixels para uma fonte.
+  Pinte o símbolo desta célula no centro da caixa desta célula usando a canetinha verde muito escuro e a fonte.
+
+Rotina para que se exiba as instruções:
+  Atribua "Lexend" e 36 pixels para uma fonte.
+  Pinte a caixa destas instruções usando a cor preta [na borda] e a cor preta [no plano de fundo].
+  Pinte o conteúdo atual destas instruções no centro dessa caixa destas intruções usando a cor verde escuro e a fonte.
+
+Rotina para que se exiba o painel de informações:
+  Atribua "Lexend" e 36 pixels para uma fonte.
+  Pinte a caixa deste painel de informações usando a cor preta e a cor preta.
+  Pinte o conteúdo atual deste painel de informações no centro dessa caixa deste painel de informações usando a canetinha verde escuro e a fonte.
+
+[Rotinas auxiliares]
+
+Rotina para que se comece outro jogo:
+  Limpe o tabuleiro.
+  Atribua "Vamos jogar de novo. Agora é a sua vez." para o conteúdo atual deste painel de informações.
+  Mostre tudo.
+  Descarte todos os inputs.
+  Mostre tudo.
+
+Rotina para que se limpe o tabuleiro:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, retorne.
+    Limpe o símbolo desta célula.
+  Reitere.
+
+[Rotinas de Localização de Células]
+
+Rotina para que se encontre uma célula usando uma localização:
+  Esvazie a célula.
+  Itere.
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, retorne.
+    Se a localização estiver na caixa desta célula, retorne.
+  Reitere.
+
+Rotina para que se encontre uma segunda célula na diagonal de uma célula:
+  Se o número da linha desta célula junto com o número da coluna desta célula for "11",
+    Obtenha a segunda célula na linha 3 e na coluna 3.
+  Se o número da linha desta célula junto com o número da coluna desta célula for "13",
+    Obtenha a segunda célula na linha 3 e na coluna 1.
+  Se o número da linha desta célula junto com o número da coluna desta célula for "33",
+    Obtenha a segunda célula na linha 1 e na coluna 1.
+  Se o número da linha desta célula junto com o número da coluna desta célula for "31",
+    Obtenha a segunda célula na linha 1 e na coluna 3.
+
+[FUNÇÕES BOOLEANAS]
+
+Função para que se determine se uma célula está em branco:
+  Se o símbolo desta célula estiver em branco, diga sim.
+  Diga não.
 
 
 
@@ -315,6 +381,23 @@ Rotina para que se mostre tudo:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+s
 \ Uma caixa é uma estrutura com
   \ Uma coordenada denominada coordenada X1, [left]
   \ Uma coordenada denominada coordenada Y1, [top]

@@ -293,7 +293,7 @@ Um cursor de texto é um posicionamento.
 Um nome da fonte é um nome.
 
 Um número de coluna é um número.
-Um número da linha é um número.
+Um número da linha é um número.    \ Élisson
 Um número da coluna é um número. \ Élisson
 
 Uma alternativa é uma lista com 
@@ -2290,7 +2290,7 @@ A canetinha magenta é uma canetinha.
 A canetinha marrom é uma canetinha.
 A canetinha negro é uma canetinha.
 A canetinha pink é uma canetinha.
-A canetinha preto é uma canetinha.
+A canetinha preta é uma canetinha.
 A canetinha rosa é uma canetinha.
 
 \CANETAS EXTRAS
@@ -19106,7 +19106,7 @@ Rotina para que se pinte uma string sob uma localização com uma cor e uma fonte:
   Reitere.
   Destrua o número da fonte desse contexto do dispositivo atual.
 
-Rotina para que se pinte uma caixa arredondada com uma cor da borda e uma cor de preenchimento (modo pdf):
+Rotina para que se pinte uma caixa arredondada com uma cor denominada cor da borda e uma cor denominada cor de preenchimento (modo pdf):
   Se a cor da borda e a cor de preenchimento são clear, retorne.
   Se o raio desta caixa arredondada for 0,
     Pinte a caixa arredondada tal como uma caixa com a cor da borda e a cor de preenchimento (modo pdf);
@@ -19136,7 +19136,7 @@ Rotina para que se pinte uma caixa arredondada com uma cor da borda e uma cor de
   Transcreva "h".
   Transcreva stroke e preencha usando a cor da borda e a cor de preenchimento.
 
-Rotina para que se pinte uma caixa arredondada com uma cor da borda e uma cor de preenchimento:
+Rotina para que se pinte uma caixa arredondada com uma cor denominada cor da borda e uma cor denominada cor de preenchimento:
   Se a sinalizador de páginas deste pdf state estiver ativo,
     Pinte a caixa arredondada com a cor da borda e a cor de preenchimento (modo pdf);
     Retorne.
@@ -19387,7 +19387,7 @@ Rotina para que se pinte uma elipse com uma cor da borda e uma cor de preenchime
   Destrua o hBrush desse contexto do dispositivo atual.
   Destrua o hPen desse contexto do dispositivo atual.
 
-Rotina para que se pinte uma caixa com uma cor da borda e uma cor de preenchimento (modo pdf):
+Rotina para que se pinte uma caixa com uma cor denominada cor da borda e uma cor denominada cor de preenchimento (modo pdf):
   Se a cor da borda e a cor de preenchimento são clear, retorne.
   Transcreva setcolor usando a cor da borda e a cor de preenchimento.
   Transcreva o canto inferior esquerdo desta caixa sem passar pra próxima linha.
@@ -19396,7 +19396,7 @@ Rotina para que se pinte uma caixa com uma cor da borda e uma cor de preenchimen
   Transcreva "re".
   Transcreva stroke e preencha usando a cor da borda e a cor de preenchimento.
 
-Rotina para que se pinte uma caixa com uma cor da borda e uma cor de preenchimento:
+Rotina para que se pinte uma caixa com uma cor denominada cor da borda e uma cor denominada cor de preenchimento:
   Se a sinalizador de páginas deste pdf state estiver ativo,
     Pinte a caixa com a cor da borda e a cor de preenchimento (modo pdf);
     Retorne.
@@ -20243,7 +20243,7 @@ Rotina para que se inicialize as cores:
   Atribua a cor vermelho claríssimo ao cor pink.
   Atribua a cor vermelho muito claro ao cor pink escuro.
   \ cores dos pincéis
-  Atribua a cor preta à canetinha preto.
+  Atribua a cor preta à canetinha preta.
   Atribua a cor branca à canetinha branco.
   Atribua a cor preta à canetinha negro.
   Atribua a cor cinza claríssimo à canetinha cinza claríssimo .
@@ -20283,18 +20283,18 @@ Rotina para que se inicialize as cores:
   Atribua a cor verde limão escuríssimo à canetinha verde limão escuríssimo.
   Atribua a cor verde claríssimo à canetinha verde claríssimo.
   Atribua a cor verde muito claro à canetinha verde muito claro.
-  Atribua a cor verde claro ao  canetinha verde claro.
+  Atribua a cor verde claro à canetinha verde claro.
   Atribua a cor verde à canetinha verde.
-  Atribua a cor verde escuro ao  canetinha verde escuro.
-  Atribua a cor verde muito escuro ao  canetinha verde muito escuro.
-  Atribua a cor verde escuríssimo ao  canetinha verde escuríssimo.
+  Atribua a cor verde escuro à canetinha verde escuro.
+  Atribua a cor verde muito escuro à canetinha verde muito escuro.
+  Atribua a cor verde escuríssimo à canetinha verde escuríssimo.
   Atribua a cor verde menta claríssimo à canetinha verde menta claríssimo.
   Atribua a cor verde menta muito claro à canetinha verde menta muito claro.
-  Atribua a cor verde menta claro ao  canetinha verde menta claro.
+  Atribua a cor verde menta claro à canetinha verde menta claro.
   Atribua a cor verde menta à canetinha verde menta.
-  Atribua a cor verde menta escuro ao  canetinha verde menta escuro.
-  Atribua a cor verde menta muito escuro ao  canetinha verde menta muito escuro.
-  Atribua a cor verde menta escuríssimo ao  canetinha verde menta escuríssimo.
+  Atribua a cor verde menta escuro à canetinha verde menta escuro.
+  Atribua a cor verde menta muito escuro à canetinha verde menta muito escuro.
+  Atribua a cor verde menta escuríssimo à canetinha verde menta escuríssimo.
   Atribua a cor azul piscina claríssimo à canetinha azul piscina claríssimo.
   Atribua a cor azul piscina muito claro à canetinha azul piscina muito claro.
   Atribua a cor azul piscina claro à canetinha azul piscina claro.
