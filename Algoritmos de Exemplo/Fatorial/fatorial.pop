@@ -16,26 +16,14 @@ Rotina para que se calcule o fatorial de um número:
   Reitere.
 
 Rotina para que se execute o programa:
-  Inicialize os componentes.
-  \Calcule o fatorial de 10.
-  \Escreva o fatorial junto com o texto CRLF para Stdout.
+  Defina "console" como o tipo da aplicação.
+  Escreva "Digite um número e eu escreverei o fatorial dele" junto com a quebra de linha para StdOut.
+  Leia um trecho desde a StdIn.
+  Converta o trecho para um número.
+  Calcule o fatorial desse número.
+  Escreva "O fatorial de " junto com o número 
+    junto com " é igual a " junto com o fatorial
+    junto com "." para Stdout.
   Feche o programa.
 
 
-Função para que se determine se um número é primo:
-  Atribua 0 para um número denominado raiz quadrada.
-  Se o número for menor ou igual a 1,
-    Diga não.
-  Se o número for igual a 2,
-    Diga sim.
-  Se o número for uniformemente divisível por 2,
-    Diga não.
-  Atribua 3 para um número denominado contador.
-  Declare um número denominado raiz quadrada.
-  Encontre a raiz quadrada referente ao número.
-  Itere.
-    Se o contador for igual ou maior do que a raiz quadrada, pare.
-    Se o número for uniformemente divisível pelo contador, diga não.
-    Atribua o contador mais 2 para o contador.
-  Reitere.
-  Diga sim
