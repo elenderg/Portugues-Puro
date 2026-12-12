@@ -1,0 +1,58 @@
+Uma porta é uma lista booleana.
+Uma lista booleana é uma lista com um sinalizador.
+
+Rotina para que se execute o programa:
+  Defina "console" como o tipo da aplicação.
+  Passe 100 vezes através das portas.
+  Escreva a quebra de linha para StdOut.
+  Escreva em verde "Programa Finalizado." para Stdout.
+  Feche o programa.
+
+Rotina para que se passe umas vezes através das portas:
+  Crie umas portas usando as vezes.
+  Itere.
+    Adicione 1 para um contador.
+    Se o contador for maior do que as vezes, pare.
+    Vá através dessas portas usando o contador e as vezes.
+  Reitere.
+  Transcreva o status dessas portas.
+  Destrua as portas.
+
+Rotina para que se crie umas portas usando uma contagem:
+  Itere.
+    Adicione 1 para um contador.
+    Se o contador for maior do que a contagem, retorne.
+    Aloque memória para uma porta.
+    Zere o sinalizador desta porta.
+    Acrescente a porta para as portas.
+  Reitere.  
+
+Rotina para que se vá através de umas portas usando um número e umas vezes:
+  Atribua 0 para um contador.
+  Itere.
+    Adicione o número para o contador.
+    Se o contador for maior do que as vezes, retorne.
+    Escolha uma porta desde as portas usando o número.
+    Inverta o sinalizador desta porta.
+  Reitere.
+
+Rotina para que se escolha uma porta desde umas portas usando um número:
+  Itere.
+    Adicione 1 para um contador.
+    Se o contador for maior do que o número, retorne.
+    Obtenha a porta desde as portas.
+    Se a porta for inexistente, retorne.
+  Reitere.
+
+Rotina para que se transcreva o status de umas portas:
+  Itere.
+    Incremente um contador.
+    Obtenha uma porta desde as portas.
+    Se a porta for inexistente, retorne.
+    Se o sinalizador desta porta estiver ativo,
+      Escreva "A porta " 
+      junto com o contador 
+      seguido de " está aberta." 
+      junto com a quebra de linha 
+      para StdOut.
+  Reitere.
