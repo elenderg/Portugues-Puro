@@ -71,7 +71,7 @@ Rotina para que se execute o programa:
     \Se o comando não for nenhum desses, então
       Escreva em vermelho "Erro. Comando inválido." para StdOut.
   Reitere.
-  Feche o nosso programa.
+  Feche o programa.
 
 Rotina para que se mostre o menu de ajuda:
   Escreva o texto CRLF junto com "Comandos Disponíveis:" para StdOut.
