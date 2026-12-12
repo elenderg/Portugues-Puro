@@ -13,40 +13,40 @@ Uma célula é uma lista com
 
 Uma área de mensagens é uma lista com
   Uma caixa e
-  Uma mensagem.
+  Uma string denominada conteúdo atual.
 
 Um jogador é uma lista com 
   Um símbolo.
 
-Um local é uma string. \ "centro" "canto" "lateral"
-Um símbolo é uma string. \ "X" ou "0"
+Um local é uma string. \ "no centro" "no canto" "na lateral"
+Um símbolo é uma string. \ "X" ou "O"
 
 \ DECLARAÇÃO DE VARIÁVEIS GLOBAIS
 
 As instruções são uma área de mensagens.
 O tabuleiro é um tabuleiro.
-O painel de estado é uma área de mensagens.
+O painel de informações é uma área de mensagens.
 O humano é um jogador.
 A máquina é um jogador.
-A bandeira é um sinalizador.
+O sinalizador é um sinalizador.
 
 \ ROTINAS PRINCIPAIS
 
 Rotina para que se execute o programa:
   Inicialize os componentes.
   Inicialize o jogo.
-  Execute os comandos do jogo.
+  Interprete os eventos do jogo.
   Finalize o jogo.
   Feche o programa.
 
 Rotina para que se inicialize o jogo:
   Crie o tabuleiro.
   Crie as instruções.
-  Crie o painel de estado.
+  Crie o painel de informações.
   Crie o humano usando "X".
   Crie a máquina usando "O".
 
-Rotina paara que se execute os comandos do jogo:
+Rotina para que se interprete os eventos do jogo:
   \Itere.
     Desenfileire um evento denominado comando.
     Se o comando for inexistente, retorne.
@@ -56,7 +56,7 @@ Rotina paara que se execute os comandos do jogo:
 Rotina para que se finalize o jogo:
   Destrua a máquina.
   Destrua o humano.
-  Destrua o painel de estado.
+  Destrua o painel de informações.
   Destrua as instruções.
   Destrua o tabuleiro.
 
@@ -66,6 +66,7 @@ Rotina para que se crie um tabuleiro:
   Aloque memória para o tabuleiro.
   Faça a caixa deste tabuleiro 288 pixels por 288 pixels.
   Centralize a caixa deste tabuleiro na caixa desta tela.
+  Faça uma caixa 96 pixels por 96 pixels.
   Mova a caixa para o canto superior esquerdo deste tabuleiro.
   Atribua 1 para um número denominado número da linha.
   Atribua 1 para um número denominado número da coluna.
@@ -74,37 +75,37 @@ Rotina para que se crie um tabuleiro:
     Acrescente a célula para as células deste tabuleiro.
     Atribua a caixa para a caixa desta célula.
     Atribua o número da linha para o número da linha desta célula.
-    Atribua o número da coluna para o número da linha desta coluna.
+    Atribua o número da coluna para o número da coluna desta célula.
     Obtenha o local desta célula usando o número da linha e o número da coluna.
     Mova a caixa 96 pixels para a direita.
     Adicione 1 para o número da coluna.
-    Se a caixa estiver dentro da caixa deste tabuleiro, reitere.
+    Se a caixa [ainda] estiver na caixa deste tabuleiro, reitere.
     Mova a caixa para a esquerda dessa caixa deste tabuleiro.
     Atribua 1 para o número da coluna.
     Mova a caixa 96 pixels para baixo.
     Adicione 1 para o número da linha.
-    Se a caixa estiver dentro da caixa deste tabuleiro, 
+    Se a caixa [ainda] estiver na caixa deste tabuleiro, 
   Reitere.
 
 Rotina para que se obtenha um local usando um número da linha e um número da coluna:
   Se o número da linha junto com o número da coluna for "11",
-    Atribua "canto" para o local.
+    Atribua "no canto" para o local.
   Se o número da linha junto com o número da coluna for "12",
-    Atribua "lateral" para o local.
+    Atribua "na lateral" para o local.
   Se o número da linha junto com o número da coluna for "13",
-    Atribua "canto" para o local.
+    Atribua "no canto" para o local.
   Se o número da linha junto com o número da coluna for "21",
-    Atribua "lateral" para o local.
+    Atribua "na lateral" para o local.
   Se o número da linha junto com o número da coluna for "22",
-    Atribua "centro" para o local.
+    Atribua "no centro" para o local.
   Se o número da linha junto com o número da coluna for "23",
-    Atribua "lateral" para o local.
+    Atribua "na lateral" para o local.
   Se o número da linha junto com o número da coluna for "31",
-    Atribua "canto" para o local.
+    Atribua "no canto" para o local.
   Se o número da linha junto com o número da coluna for "32",
-    Atribua "lateral" para o local.
+    Atribua "na lateral" para o local.
   Se o número da linha junto com o número da coluna for "33",
-    Atribua "canto" para o local.
+    Atribua "no canto" para o local.
 
 Rotina para que se crie as instruções:
   Aloque memória para as instruções.
@@ -112,15 +113,15 @@ Rotina para que se crie as instruções:
   Atribua a coordenada Y1 deste tabuleiro menos 72 pixels para a coordenada Y1 destas instruções.
   Atribua a coordenada Y1 deste tabuleiro menos 48 pixels para a coordenada Y2 destas instruções.
   Atribua a coordenada X2 desta tela para a coordenada X2 destas instruções.
-  Atribua "Clique fora do tabuleiro para iniciar um novo jogo. Pressione a tecla Esc para sair." para a mensagem destas instruções.
+  Atribua "Clique fora do tabuleiro para iniciar um novo jogo. Pressione a tecla Esc para sair." para o conteúdo atual destas instruções.
 
-Rotina para que se crie o painel de estado:
-  Aloque memória para o painel de estado.
-  Atribua a coordenada X1 desta tela para a coordenada X1 deste painel de estado.
-  Atribua a coordenada Y2 deste tabuleiro mais 48 pixels para a coordenada Y1 deste painel de estado.
-  Atribua a coordenada Y2 deste tabuleiro mais 72 pixels para a coordenada Y2 deste painel de estado.
-  Atribua a coordenada X2 desta tela para a coordenada X2 deste painel de estado.
-  Atribua "Agora é a sua vez." para a mensagem deste painel de estado.
+Rotina para que se crie o painel de informações:
+  Aloque memória para o painel de informações.
+  Atribua a coordenada X1 desta tela para a coordenada X1 deste painel de informações.
+  Atribua a coordenada Y2 deste tabuleiro mais 48 pixels para a coordenada Y1 deste painel de informações.
+  Atribua a coordenada Y2 deste tabuleiro mais 72 pixels para a coordenada Y2 deste painel de informações.
+  Atribua a coordenada X2 desta tela para a coordenada X2 deste painel de informações.
+  Atribua "Vamos jogar. Você começa.." para o conteúdo atual deste painel de informações.
 
 Rotina para que se crie um jogador usando um símbolo:
   Aloque memória para o jogador.
@@ -141,26 +142,26 @@ Rotina para que se execute um evento:
 
 Rotina para que se execute um evento (pressionamento de tecla):
   Se a tecla deste evento for a tecla Esc,
-    Renuncie ao controle;
+    Devolva o controle do programa para o Windows;
     Retorne.
   Se a tecla deste evento for a tecla N/n,
-    Comece de novo.
+    Comece outro jogo.
 
 Rotina para que se execute um evento (clique do botão esquerdo):
   Encontre uma célula usando a localização deste evento.
   Se a célula for inexistente,
-    Comece de novo;
+    Comece outro jogo;
     Retorne.
   Se o jogo estiver terminado,
     Avise o usuário;
     Retorne.
-  Se a céluna não estiver em branco,
+  Se a célula não estiver em branco,
     Avise o usuário;
     Retorne.
   Atribua o símbolo deste humano para a célula.
   Se o jogo não estiver terminado,
     Reaja à jogada do usuário.
-  Atualize o painel de status.
+  Atualize o painel de informações.
   Mostre tudo.
   Descarte todos os inputs.
 
@@ -170,31 +171,147 @@ Rotina para que se execute um evento (movimentação de cursor):
 \ AÇÕES DA MÁQUINA
 
 Rotina para que se reaja para a jogada do usuário:
-  Mostre "Aguarde...".
-  \Aguarde 500 milissegundos.
-  Limpe a bandeira.
-  Tente usar a estratégia vencedora.
-  Se a bandeira estiver ativo, retorne.
-  Tente usar a estratégia vencedora.
-  Se a bandeira estiver ativo, retorne.
-  Tente usar a estratégia vencedora.
-  Se a bandeira estiver ativo, retorne.
-  Tente usar a estratégia vencedora.
-  Se a bandeira estiver ativo, retorne.
-  Tente usar a estratégia vencedora.
-  Se a bandeira estiver ativo, retorne.
-  Tente usar a estratégia vencedora.
-  Se a bandeira estiver ativo, retorne.
-  Tente usar a estratégia vencedora.
-  Se a bandeira estiver ativo, retorne.
-  Tente usar a estratégia vencedora.
-  Se a bandeira estiver ativo, retorne.
-  Tente usar a estratégia vencedora.
-  Se a bandeira estiver ativo, retorne.
-  Tente usar a estratégia vencedora.
-  Se a bandeira estiver ativo, retorne.
-  Tente usar a estratégia vencedora.
-  Se a bandeira estiver ativo, retorne.
+  Mostre "Pensando...".
+  Aguarde 500 milissegundos.
+  Limpe o sinalizador.
+  Tente vencer o jogo.
+  Se o sinalizador estiver ativo, retorne.
+  Tente impedir o jogador de vencer.
+  Se o sinalizador estiver ativo, retorne.
+  Reaja à jogada de início no canto.
+  Se o sinalizador estiver ativo, retorne.
+  Reaja à jogada de início no centro.
+  Se o sinalizador estiver ativo, retorne.
+  Reaja à jogada de início na lateral.
+  Se o sinalizador estiver ativo, retorne.
+  Reaja ao gambito de cantos opostos.
+  Se o sinalizador estiver ativo, retorne.
+  Reaja ao gambito de canto-lateral.
+  Se o sinalizador estiver ativo, retorne.
+  Reaja ao gambito do centro-canto.
+  Se o sinalizador estiver ativo, retorne.
+  Atribua o símbolo desta máquina em alguma célula em branco.
+
+Rotina para que se tente vencer o jogo:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, retorne.
+    Se a célula não estiver em branco, reitere.
+    Se a máquina puder usar a célula para vencer,
+      Pare.
+  Reitere.
+  Atribua o símbolo desta máquina para a célula.
+  Ative o sinalizador.
+
+Rotina para que se tente impedir o jogador de vencer:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, retorne.
+    Se a célula não estiver em branco, reitere.
+    Se o humano puder usar a célula para vencer,
+      Pare.
+  Reitere.
+  Atribua o símbolo desta máquina para a célula.
+  Ative o sinalizador.
+
+Rotina para que se reaja à jogada de início no canto:
+  Obtenha uma célula com o símbolo deste humano.
+  Se a célula for inexistente, retorne.
+  Se a célula não for a única célula com o símbolo deste humano,
+    Retorne.
+  Se o local desta célula não estiver "no canto", retorne.
+  Atribua o símbolo desta máquina na célula central.
+  Ative o sinalizador.
+
+Rotina para que se reaja à jogada de início no centro:
+  Obtenha uma célula com o símbolo deste humano.
+  Se a célula for inexistente, retorne.
+  Se a célula não for a única célula com o símbolo deste humano,
+    Retorne.
+  Se o local desta célula não estiver "no centro", retorne.
+  Atribua o símbolo desta máquina para alguma célula nos cantos (que não esteja ocupada).
+  Ative o sinalizador.
+
+Rotina para que se reaja à jogada de início na lateral:
+  Obtenha uma célula com o símbolo deste humano.
+  Se a célula for inexistente, retorne.
+  Se a célula não for a única célula com o símbolo deste humano,
+    Retorne.
+  Se o local desta célula não estiver "na lateral", retorne.
+  Atribua o símbolo desta máquina para alguma célula nos cantos (que esteja tocando outra célula).
+  Ative o sinalizador.
+
+Rotina para que se reaja ao gambito de canto-lateral:
+  Obtenha uma célula denominada célula central na posição 2 e 2.
+  Se a célula central estiver em branco,
+    Atribua o símbolo desta máquina para a célula central;
+    Ative o sinalizador;
+    Retorne.
+  Itere.
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, retorne.
+    Se a célula não estiver em branco, reitere.
+    Se o local desta célula não estiver "no canto", reitere.
+    Se o símbolo deste humano não estiver no número da linha desta célula, reitere.
+    Se o símbolo deste humano não estiver no número da coluna desta célula, reitere.
+  Atribua o símbolo desta máquina para a célula.
+  Ative o sinalizador
+
+Rotina para que se reaja ao gambito de cantos opostos:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, retorne.
+    Se a célula central estiver em branco, reitere.
+    Se o local desta célula não estiver "no canto", reitere.
+    Se o símbolo deste humano não for o símbolo desta célula, reitere.
+    Encontre uma segunda célula na diagonal dessa célula.
+    Se o símbolo deste humano não for o símbolo desta segunda célula, reitere.
+    Se todas as células laterais estiverem ocupadas, retorne.
+  Atribua o símbolo desta máquina em alguma célula lateral.
+  Ative o sinalizador.
+
+Rotina para que se reaja ao gambito de centro-canto:
+  Obtenha uma célula denominada célula central na posição 2 e 2.
+  Se o símbolo desta célula central não for o símbolo deste humano, retorne.
+  Itere.
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, retorne.
+    Se a célula estiver em branco, reitere.
+    Se o local desta célula não estiver "no canto", reitere.
+    Se o símbolo deste humano não for o símbolo desta célula, reitere.
+    Se todas as células do canto estiverem ocupadas, retorne.
+  Atribua o símbolo desta máquina para alguma célula dos cantos.
+  Ative o sinalizador
+
+Rotina para que se atualize o painel de informações:
+  Se o jogo foi ganho pelo humano,
+    Atribua "Você venceu. Sorte de principante, provavelmente." para o conteúdo textual deste painel de informações;
+    Retorne.
+  Se o jogo foi ganho pela máquina,
+    Atribua "Eu ganhei. A máquina foi mais esperta do que o ser humano. Mas não é mais esperta do que o humano que a programou." para o conteúdo textual deste painel de informações;
+    Retorne.
+  Se o jogo ficou empatado, 
+    Atribua "Galou. Deu empate e ninguém ganhou." para o conteúdo textual deste painel de informações;
+    Retorne.
+  Atribua "Fiz minha jogada. Agora é a sua vez." para o conteúdo textual deste painel de informações.
+
+\ ROTINAS DE EXIBIÇÃO
+
+Rotina para que se mostre uma string:
+  Atribua a string para o conteúdo textual deste painel de informações.
+  Mostre tudo.
+
+Rotina para que se mostre tudo:
+  Pinte a caixa desta tela usando a cor preta e a cor preta.
+  Exiba as instruções.
+  Desenhe o tabuleiro.
+  Exiba o painel de informações.
+
+
+
+
+
+
 
 
 

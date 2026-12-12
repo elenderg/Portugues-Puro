@@ -9794,7 +9794,7 @@ Rotina para que se inicialize as fontes:
     \e O endereçamento dum número [*pNumFonts]
   \Retornando o recurso de fonte Tahoma.
   \Atribua "Segoe UI" e 1/6 polegada à fonte padrão.
-  Atribua "Osmosian" e 24 pixels à fonte padrão.
+  Atribua "Lexend" e 36 pixels à fonte padrão.
   \Atribua "Tahoma" e 20 pixels à fonte padrão.
   \ stroked fontes abaixo
   Atribua 12 pixels ao tamanho de letra pequena.
@@ -11288,6 +11288,7 @@ Rotina para que se quit;
 Rotina para que se repasse o controle;
 Rotina para que se entregue o controle;
 Rotina para que se delegue o controle;
+Rotina para que se devolva o controle do programa para o Windows;
 Rotina para que se abdique do controle;
 Rotina para que se renuncie para o controle:
   Desmanche a fila de eventos.
@@ -13340,7 +13341,7 @@ Rotina para que se exponha exterior de uma caixa arredondada:
 
 Rotina para que se renove a tela;
 Rotina para que se mostre;
-Rotina para que se mostre tudo;
+\Rotina para que se mostre tudo;
 Rotina para que se mostre exponha o canvas;
 Rotina para que se atualize a tela:
   Atualize a tela usando a caixa desta tela.
