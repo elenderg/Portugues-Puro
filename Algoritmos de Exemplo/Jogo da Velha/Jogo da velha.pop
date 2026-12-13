@@ -68,9 +68,9 @@ Rotina para que se finalize o jogo:
 
 Rotina para que se crie um tabuleiro:
   Aloque memória para o tabuleiro.
-  Faça a caixa deste tabuleiro 288 pixels por 288 pixels.
+  Faça a caixa deste tabuleiro 384 pixels por 384 pixels.
   Centralize a caixa deste tabuleiro na caixa desta tela.
-  Faça uma caixa 96 pixels por 96 pixels.
+  Faça uma caixa 128 pixels por 128 pixels.
   Mova a caixa para o canto superior esquerdo deste tabuleiro.
   Atribua 1 para um número denominado número da linha.
   Atribua 1 para um número denominado número da coluna.
@@ -81,12 +81,12 @@ Rotina para que se crie um tabuleiro:
     Atribua o número da linha para o número da linha desta célula.
     Atribua o número da coluna para o número da coluna desta célula.
     Obtenha o local desta célula usando o número da linha e o número da coluna.
-    Mova a caixa 96 pixels para a direita.
+    Mova a caixa 128 pixels para a direita.
     Adicione 1 para o número da coluna.
     Se a caixa [ainda] estiver na caixa deste tabuleiro, reitere.
     Mova a caixa para a esquerda dessa caixa deste tabuleiro.
     Atribua 1 para o número da coluna.
-    Mova a caixa 96 pixels para baixo.
+    Mova a caixa 128 pixels para baixo.
     Adicione 1 para o número da linha.
     Se a caixa [ainda] estiver na caixa deste tabuleiro, 
   Reitere.
@@ -294,7 +294,7 @@ Rotina para que se atualize o painel de informações:
     Atribua "Você venceu. Sorte de principante, provavelmente." para o conteúdo atual deste painel de informações;
     Retorne.
   Se o jogo foi ganho pela máquina,
-    Atribua "Eu ganhei. A máquina foi mais esperta do que o ser humano. Mas não é mais esperta do que o humano que a programou." para o conteúdo atual deste painel de informações;
+    Atribua "Eu ganhei. A máquina foi mais esperta do que o ser humano." junto com o texto CRLF junto com "Mas não é mais esperta do que o humano que a programou." para o conteúdo atual deste painel de informações;
     Retorne.
   Se o jogo estiver terminado, 
     Atribua "Galou. Deu empate e ninguém ganhou." para o conteúdo atual deste painel de informações;
@@ -308,7 +308,7 @@ Rotina para que se mostre uma string:
   Mostre a tela.
 
 Rotina para que se mostre a tela:
-  Pinte a caixa desta tela usando a cor preta e a cor cinza.
+  Pinte a caixa desta tela usando a cor preta e a cor preta.
   Exiba as instruções.
   Desenhe o tabuleiro.
   Exiba o painel de informações.
@@ -320,22 +320,22 @@ Rotina para que se desenhe o tabuleiro:
     Se a célula for inexistente, pare.
     Pinte a célula.
   Reitere.
-  Pinte a caixa deste tabuleiro usando a cor púrpura.
+  Pinte a caixa deste tabuleiro usando a cor verde.
 
 Rotina para que se pinte uma célula:
-  Contorne a caixa desta célula usando a cor laranja.
-  Atribua "Wingdings 2" e 96 pixels tal como um altura para uma fonte.
+  Contorne a caixa desta célula usando a canetinha verde escuro.
+  Atribua "Wingdings 2" e 128 pixels tal como um altura para uma fonte.
   Pinte o símbolo desta célula no centro dessa caixa desta célula usando a canetinha verde muito escuro e a fonte.
 
 Rotina para que se exiba as instruções:
   Atribua "Lexend" e 36 pixels tal como um altura para uma fonte.
-  Pinte a caixa destas instruções usando a cor preta [na borda] e a cor branca [no plano de fundo].
-  Pinte o conteúdo atual destas instruções no centro dessa caixa destas instruções com a cor azul claro e a fonte.
+  Pinte a caixa destas instruções usando a cor preta [na borda] e a cor preta [no plano de fundo].
+  Pinte o conteúdo atual destas instruções no centro dessa caixa destas instruções usando a canetinha verde escuro e a fonte.
 
 Rotina para que se exiba o painel de informações:
   Atribua "Lexend" e 36 pixels tal como um altura para uma fonte.
-  Pinte a caixa deste painel de informações usando a cor preta e a cor amarela.
-  Pinte o conteúdo atual deste painel de informações no centro dessa caixa deste painel de informações com a cor rosa claro e a fonte.
+  Pinte a caixa deste painel de informações usando a cor preta e a cor preta.
+  Pinte o conteúdo atual deste painel de informações no centro dessa caixa deste painel de informações com a canetinha verde escuro e a fonte.
 
 [Rotinas auxiliares]
 
