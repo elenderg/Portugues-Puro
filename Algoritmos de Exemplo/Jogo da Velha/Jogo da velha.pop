@@ -308,7 +308,7 @@ Rotina para que se mostre uma string:
   Mostre a tela.
 
 Rotina para que se mostre a tela:
-  Pinte a caixa desta tela usando a cor preta e a cor preta.
+  Pinte a caixa desta tela usando a cor eigengrau e a cor eigengrau.
   Exiba as instruções.
   Desenhe o tabuleiro.
   Exiba o painel de informações.
@@ -329,12 +329,12 @@ Rotina para que se pinte uma célula:
 
 Rotina para que se exiba as instruções:
   Atribua "Lexend" e 36 pixels tal como um altura para uma fonte.
-  Pinte a caixa destas instruções usando a cor preta [na borda] e a cor preta [no plano de fundo].
+  Pinte a caixa destas instruções usando a cor eigengrau [na borda] e a cor eigengrau [no plano de fundo].
   Pinte o conteúdo atual destas instruções no centro dessa caixa destas instruções usando a canetinha verde escuro e a fonte.
 
 Rotina para que se exiba o painel de informações:
   Atribua "Lexend" e 36 pixels tal como um altura para uma fonte.
-  Pinte a caixa deste painel de informações usando a cor preta e a cor preta.
+  Pinte a caixa deste painel de informações usando a cor eigengrau e a cor eigengrau.
   Pinte o conteúdo atual deste painel de informações no centro dessa caixa deste painel de informações com a canetinha verde escuro e a fonte.
 
 [Rotinas auxiliares]
