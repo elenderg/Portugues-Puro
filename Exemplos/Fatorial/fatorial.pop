@@ -1,0 +1,29 @@
+O fatorial é um número.
+
+Rotina para que se calcule o fatorial de um número: 
+  Se o número for menor do que 0,
+    Escreva "Aviso. não existe fatorial de número negativo " junto com o texto CRLF para StdOut;
+    Retorne.
+  Atribua 1 para o fatorial.
+  Se o número for menor do que 2, 
+    Atribua 1 para o fatorial;
+    Retorne.
+  Atribua 2 para um número denominado contador.
+  Itere.
+    Multiplique o fatorial pelo contador.
+    Incremente o contador.
+    Se o contador for maior do que o número, pare.
+  Reitere.
+
+Rotina para que se execute o programa:
+  Defina "console" como o tipo da aplicação.
+  Escreva "Digite um número e eu escreverei o fatorial dele" junto com a quebra de linha para StdOut.
+  Leia um trecho desde a StdIn.
+  Converta o trecho para um número.
+  Calcule o fatorial desse número.
+  Escreva "O fatorial de " junto com o número 
+    junto com " é igual a " junto com o fatorial
+    junto com "." para Stdout.
+  Feche o programa.
+
+

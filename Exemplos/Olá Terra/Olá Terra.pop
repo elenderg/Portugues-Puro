@@ -1,0 +1,14 @@
+Rotina para que se execute o programa:
+  Inicialize os componentes.
+  Limpe a tela.
+  Atribua "http://osmosian.com/share/world.jpg" para uma URL.
+  Crie uma imagem desde a URL.
+  Centralize a imagem na caixa desta tela.
+  Pinte a imagem.
+  Use letras de tamanho grande. 
+  Use a canetinha grossa.
+  Escreva "erra! Olá Terra! Olá T" desde o centro desta tela e 192 pixels.
+  Atualize a tela.
+  Aguarde pela tecla Esc.
+  Destrua a imagem.
+  Feche o programa.
