@@ -14639,6 +14639,7 @@ If the string is blank, exit.
 Get a byte from the string.
 Start at the center spot.
 Move the radius.
+Put 384  into the context's letter height.
 Stroke the byte.
 Turn the fraction.
 Repeat.
