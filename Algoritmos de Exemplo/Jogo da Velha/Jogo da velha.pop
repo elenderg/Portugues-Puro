@@ -11,6 +11,10 @@ Uma célula é uma lista com
   Uma caixa e
   Um símbolo.
 
+Uma célula do canto é uma célula.
+Uma célula lateral é uma célula.
+Uma célula central é uma célula.
+
 Uma área de mensagens é uma lista com
   Uma caixa e
   Uma string denominada conteúdo atual.
@@ -142,7 +146,7 @@ Rotina para que se execute um evento:
 
 Rotina para que se execute um evento (pressionamento de tecla):
   Se a tecla deste evento for a tecla Esc,
-    Devolva o controle do programa para o Windows;
+    Entregue o controle;
     Retorne.
   Se a tecla deste evento for a tecla N/n,
     Comece outro jogo.
@@ -163,7 +167,7 @@ Rotina para que se execute um evento (clique do botão esquerdo):
     Reaja à jogada do usuário.
   Atualize o painel de informações.
   Mostre tudo.
-  Descarte todos os inputs.
+  Desmanche todos os eventos.
 
 Rotina para que se execute um evento (movimentação de cursor):
   Mostre a seta do mouse.
@@ -188,7 +192,7 @@ Rotina para que se reaja para a jogada do usuário:
   Se o sinalizador estiver ativo, retorne.
   Reaja ao gambito de canto-lateral.
   Se o sinalizador estiver ativo, retorne.
-  Reaja ao gambito do centro-canto.
+  Reaja ao gambito de centro-canto.
   Se o sinalizador estiver ativo, retorne.
   Atribua o símbolo desta máquina em alguma célula em branco.
 
@@ -242,7 +246,7 @@ Rotina para que se reaja à jogada de início na lateral:
   Ative o sinalizador.
 
 Rotina para que se reaja ao gambito de canto-lateral:
-  Obtenha uma célula denominada célula central na linha 2 e na coluna 2.
+  Obtenha uma célula central usando 2 e 2.
   Se a célula central estiver em branco,
     Atribua o símbolo desta máquina para a célula central;
     Ative o sinalizador;
@@ -259,19 +263,20 @@ Rotina para que se reaja ao gambito de canto-lateral:
 
 Rotina para que se reaja ao gambito de cantos opostos:
   [Itere.]
-    Obtenha uma célula desde as células deste tabuleiro.
-    Se a célula for inexistente, retorne.
+    Obtenha uma célula central desde as células deste tabuleiro.
+    Se a célula central for inexistente, retorne.
     Se a célula central estiver em branco, reitere.
-    Se o local desta célula não estiver "no canto", reitere.
-    Se o símbolo deste humano não for o símbolo desta célula, reitere.
-    Encontre uma segunda célula na diagonal dessa célula.
+    Se o local desta célula central não estiver "no canto", reitere.
+    Se o símbolo deste humano não for o símbolo desta célula central, reitere.
+    Encontre uma segunda célula na diagonal dessa célula central.
     Se o símbolo deste humano não for o símbolo desta segunda célula, reitere.
-    Se todas as células laterais estiverem ocupadas, retorne.
+    \ Se as células laterais estiverem ocupadas, retorne.
+    Se uma célula lateral não estiver livre, retorne.
   Atribua o símbolo desta máquina em alguma célula lateral.
   Ative o sinalizador.
 
 Rotina para que se reaja ao gambito de centro-canto:
-  Obtenha uma célula denominada célula central na linha 2 e na coluna 2.
+  Obtenha uma célula central usando 2 e 2.
   Se o símbolo desta célula central não for o símbolo deste humano, retorne.
   Itere.
     Obtenha uma célula desde as células deste tabuleiro.
@@ -279,7 +284,8 @@ Rotina para que se reaja ao gambito de centro-canto:
     Se a célula estiver em branco, reitere.
     Se o local desta célula não estiver "no canto", reitere.
     Se o símbolo deste humano não for o símbolo desta célula, reitere.
-    Se todas as células do canto estiverem ocupadas, retorne.
+    \ Se as células do canto estiverem ocupadas, retorne.
+    Se uma célula do canto não estiver livre, retorne.
   Atribua o símbolo desta máquina para alguma célula dos cantos.
   Ative o sinalizador
 
@@ -359,21 +365,23 @@ Rotina para que se encontre uma célula usando uma localização:
 
 Rotina para que se encontre uma segunda célula na diagonal de uma célula:
   Se o número da linha desta célula junto com o número da coluna desta célula for "11",
-    Obtenha a segunda célula na linha 3 e na coluna 3.
+    Obtenha a segunda célula usando 3 e 3.
   Se o número da linha desta célula junto com o número da coluna desta célula for "13",
-    Obtenha a segunda célula na linha 3 e na coluna 1.
+    Obtenha a segunda célula usando 3 e 1.
   Se o número da linha desta célula junto com o número da coluna desta célula for "33",
-    Obtenha a segunda célula na linha 1 e na coluna 1.
+    Obtenha a segunda célula usando 1 e 1.
   Se o número da linha desta célula junto com o número da coluna desta célula for "31",
-    Obtenha a segunda célula na linha 1 e na coluna 3.
+    Obtenha a segunda célula usando 1 e 3.
 
 [FUNÇÕES BOOLEANAS]
 
+Função para que se determine se uma célula lateral está em branco;
+Função para que se determine se uma célula central está em branco;
 Função para que se determine se uma célula está em branco:
   Se o símbolo desta célula estiver em branco, diga sim.
   Diga não.
 
-Função para que se determine se uma célula está tocando uma célula denominada célula lateral:
+Função para que se determine se uma célula está tocando uma célula lateral:
   Se a linha desta célula for a linha desta célula lateral, diga sim.
   Se a coluna desta célula for a coluna desta célula lateral, diga sim.
   Diga não.
@@ -408,8 +416,8 @@ Função para que se determine se um jogador pode usar uma célula para vencer:
   Se a célula não estiver em branco, diga não.
   Se o jogador puder completar o número da linha desta célula, diga sim.
   Se o jogador puder completar o número da coluna desta célula, diga sim.
-  Se o jogador puder completar a diagonal usando a célula, diga sim.
-  Se o jogador puder completar a outra diagonal usando a célula, diga sim.
+  Se o jogador puder completar a diagonal principal usando a célula, diga sim.
+  Se o jogador puder completar a diagonal secundária usando a célula, diga sim.
   Diga não.
 
 Função para que se determine se o jogo está terminado:
@@ -454,8 +462,8 @@ Função para que se determine se a diagonal principal foi completada por um jogad
   [Itere.]
     Obtenha uma célula desde as células deste tabuleiro.
     Se a célula for inexistente, diga não.
-    Se a célula não for parte dessa diagonal principal, reitere.
-    Se o símbolo desta célula não for o símbolo do jogador, diga não.
+    Se a célula não for parte da diagonal principal, reitere.
+    Se o símbolo desta célula não for o símbolo deste jogador, diga não.
     Adicione 1 para um contador.
     Se o contador for 3, diga sim.
   Reitere.
@@ -464,59 +472,61 @@ Função para que se determine se a diagonal secundária foi completada por um joga
   [Itere.]
     Obtenha uma célula desde as células deste tabuleiro.
     Se a célula for inexistente, diga não.
-    Se a célula não for parte dessa diagonal secundária, reitere.
-    Se o símbolo desta célula não for o símbolo do jogador, diga não.
+    Se a célula não for parte da diagonal secundária, reitere.
+    Se o símbolo desta célula não for o símbolo deste jogador, diga não.
     Adicione 1 para um contador.
     Se o contador for 3, diga sim.
   Reitere.
 
+Função para que se determine se um número da linha está completado por um jogador;
 Função para que se determine se um jogador pode completar um número da linha:
   [Itere.]
     Obtenha uma célula desde as células deste tabuleiro.
     Se a célula for inexistente, pare.
     Se o número da linha desta célula não for o número da linha, reitere.
-    Se o símbolo desta célula não for o símbolo do jogador, 
+    Se o símbolo desta célula não for o símbolo deste jogador, 
       Adicione 1 para um contador.
   Reitere.
   Se o contador for 2, diga sim.
   Diga não.
 
+Função para que se determine se um número da coluna está completado por um jogador;
 Função para que se determine se um jogador pode completar um número da coluna:
   [Itere.]
     Obtenha uma célula desde as células deste tabuleiro.
     Se a célula for inexistente, pare.
     Se o número da coluna desta célula não for o número da coluna, reitere.
-    Se o símbolo desta célula não for o símbolo do jogador, 
+    Se o símbolo desta célula não for o símbolo deste jogador, 
       Adicione 1 para um contador.
   Reitere.
   Se o contador for 2, diga sim.
   Diga não.
 
 Função para que se determine se um jogador pode completar a diagonal principal usando uma célula:
-  Se a célula não for parte dessa diagonal principal, diga não.
+  Se a célula não for parte da diagonal principal, diga não.
   Itere.
     Obtenha uma segunda célula desde as células deste tabuleiro.
     Se a segunda célula for inexistente, pare.
-    Se a segunda célula não for parte dessa diagonal principal, reitere.
-    Se o símbolo desta segunda célula for o símbolo do jogador, 
+    Se a segunda célula não for parte da diagonal principal, reitere.
+    Se o símbolo desta segunda célula for o símbolo deste jogador, 
       Adicione 1 para um contador.
   Reitere.
   Se o contador for 2, diga sim.
   Diga não.
 
 Função para que se determine se um jogador pode completar a diagonal secundária usando uma célula:
-  Se a célula não for parte dessa diagonal secundária, diga não.
+  Se a célula não for parte da diagonal secundária, diga não.
   Itere.
     Obtenha uma segunda célula desde as células deste tabuleiro.
     Se a segunda célula for inexistente, pare.
-    Se a segunda célula não for parte dessa diagonal secundária, reitere.
-    Se o símbolo desta segunda célula for o símbolo do jogador, 
+    Se a segunda célula não for parte da diagonal secundária, reitere.
+    Se o símbolo desta segunda célula for o símbolo deste jogador, 
       Adicione 1 para um contador.
   Reitere.
   Se o contador for 2, diga sim.
   Diga não.
 
-Função para que se determine se todas as células do canto estão ocupadas:
+Função para que se determine se as células do canto estão ocupadas:
   [Itere.]
     Obtenha uma célula desde as células deste tabuleiro.
     Se a célula for inexistente, diga sim.
@@ -524,7 +534,15 @@ Função para que se determine se todas as células do canto estão ocupadas:
     Se a célula estiver em branco, diga não.
   Reitere.
 
-Função para que se determine se todas as células laterais estão ocupadas:
+Função para que se determine se uma célula do canto está livre:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, diga não.
+    Se o local desta célula não estiver "no canto", reitere.
+    Se a célula estiver em branco, diga sim.
+  Reitere.
+
+Função para que se determine se as células laterais estão ocupadas:
   [Itere.]
     Obtenha uma célula desde as células deste tabuleiro.
     Se a célula for inexistente, diga sim.
@@ -532,60 +550,80 @@ Função para que se determine se todas as células laterais estão ocupadas:
     Se a célula estiver em branco, diga não.
   Reitere.
 
+Função para que se determine se uma célula lateral está livre:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, diga não.
+    Se o local desta célula não estiver "na lateral", reitere.
+    Se a célula estiver em branco, diga sim.
+  Reitere.
+
 Função para que se determine se uma célula é parte da diagonal secundária:
   Se o número da linha desta célula mais o número da coluna desta célula for 4, diga sim.
   Diga não.
 
 Função para que se determine se uma célula é parte da diagonal principal:
-  Se o número da linha desta célula for o núero da coluna desta célula, diga sim.
+  Se o número da linha desta célula for o número da coluna desta célula, diga sim.
   Diga não.
 
 
+[ROTINAS AUXILIARES DE OBTENÇÃO E ATRIBUIÇÃO]
 
+Rotina para que se obtenha uma célula com um símbolo:
+  Limpe a célula.
+  Itere.
+    Obtenha a célula desde as células deste tabuleiro.
+    Se a célula for inexistente, pare.
+    Se a célula estiver em branco, reitere.
+    Se o símbolo desta célula for o símbolo, retorne.
+  Reitere.
 
+Rotina para que se obtenha uma célula usando um número da linha e um número da coluna:
+  Limpe a célula.
+  Itere.
+    Obtenha a célula desde as células deste tabuleiro.
+    Se a célula for inexistente, pare.
+    Se o número da linha desta célula não for o número da linha, reitere.
+    Se o número da coluna desta célula não for o número da coluna, reitere.
 
+Rotina para que se atribua um símbolo em uma célula:
+  Atribua o símbolo para o símbolo desta célula.
 
+Rotina para que se atribua um símbolo na célula central:
+  Obtenha uma célula usando 2 e 2.
+  Atribua o símbolo para o símbolo desta célula.
 
+Rotina para que se atribua um símbolo em alguma célula do canto:
+  Itere.
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, retorne.
+    Se a célula não estiver em branco, reitere.
+    Se o local desta célula não estiver "no canto", reitere.
+  Atribua o símbolo na célula.
 
+Rotina para que se atribua um símbolo em alguma célula do canto que esteja tocando uma célula lateral:
+  Itere.
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, retorne.
+    Se a célula não estiver em branco, reitere.
+    Se o local desta célula não estiver "no canto", reitere.
+    Se a célula não estiver tocando a célula lateral, reitere.
+  Atribua o símbolo na célula.
 
-\ Um tabuleiro é uma lista com
-  \ Uma caixa e 
-  \ Umas células.
+otina para que se atribua um símbolo em alguma célula lateral:
+  Itere.
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, retorne.
+    Se a célula não estiver em branco, reitere.
+    Se o local desta célula não estiver "na lateral", reitere.
+  Atribua o símbolo na célula.
 
-\ Uma célula é uma lista com
-  \ Um número da linha,
-  \ Um número da coluna,
-  \ Um local,
-  \ Uma caixa e
-  \ Um símbolo.
+otina para que se atribua um símbolo em alguma célula em branco:
+  Itere.
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, retorne.
+    Se a célula não estiver em branco, reitere.
+  Atribua o símbolo na célula.
 
+\ enquanto (célula == não_branco)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-s
-\ Uma caixa é uma estrutura com
-  \ Uma coordenada denominada coordenada X1, [left]
-  \ Uma coordenada denominada coordenada Y1, [top]
-  \ Uma coordenada denominada coordenada X2, [right]
-  \ Uma coordenada denominada coordenada Y2, [bottom]
-  \ Uma localização denominada canto superior esquerdo sob a coordenada X1, [left-top]
-  \ Uma localização denominada canto inferior direito sob a coordenada X2, [right-bottom]
-  \ Uma localização denominada canto esquerdo superior sob a coordenada X1, [top-left]
-  \ Uma localização denominada canto direito inferior sob a coordenada X2. [bottom-right]
