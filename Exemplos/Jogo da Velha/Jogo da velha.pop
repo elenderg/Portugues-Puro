@@ -625,5 +625,3 @@ Rotina para que se atribua um símbolo para alguma célula em branco:
     Se a célula não estiver em branco, reitere.
   Atribua o símbolo na célula.
 
-\ enquanto (célula == não_branco)
-
