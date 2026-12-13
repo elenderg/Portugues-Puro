@@ -27,8 +27,10 @@ Um símbolo é uma string. \ "X" ou "O"
 
 \ DECLARAÇÃO DE VARIÁVEIS GLOBAIS
 
+Umas instruções são uma área de mensagens.
 As instruções são uma área de mensagens.
 O tabuleiro é um tabuleiro.
+Um painel de informações é uma área de mensagens.
 O painel de informações é uma área de mensagens.
 O humano é um jogador.
 A máquina é um jogador.
@@ -135,7 +137,7 @@ Rotina para que se crie um jogador usando um símbolo:
 
 Rotina para que se execute um evento:
   Se a categoria deste evento for "atualização de tela",
-    Mostre tudo;
+    Mostre a tela;
     Retorne.
   Se a categoria deste evento for "movimentação de cursor",
     Execute o evento (movimentação de cursor).
@@ -164,9 +166,9 @@ Rotina para que se execute um evento (clique do botão esquerdo):
     Retorne.
   Atribua o símbolo deste humano para a célula.
   Se o jogo não estiver terminado,
-    Reaja à jogada do usuário.
+    reaja a jogada do usuário.
   Atualize o painel de informações.
-  Mostre tudo.
+  Mostre a tela.
   Desmanche todos os eventos.
 
 Rotina para que se execute um evento (movimentação de cursor):
@@ -174,7 +176,7 @@ Rotina para que se execute um evento (movimentação de cursor):
 
 \ AÇÕES DA MÁQUINA
 
-Rotina para que se reaja para a jogada do usuário:
+Rotina para que se reaja a jogada do usuário:
   Mostre "Pensando...".
   Aguarde 500 milissegundos.
   Limpe o sinalizador.
@@ -182,17 +184,17 @@ Rotina para que se reaja para a jogada do usuário:
   Se o sinalizador estiver ativo, retorne.
   Tente impedir o jogador de vencer.
   Se o sinalizador estiver ativo, retorne.
-  Reaja à jogada de início no canto.
+  reaja a jogada de início no canto.
   Se o sinalizador estiver ativo, retorne.
-  Reaja à jogada de início no centro.
+  reaja a jogada de início no centro.
   Se o sinalizador estiver ativo, retorne.
-  Reaja à jogada de início na lateral.
+  reaja a jogada de início na lateral.
   Se o sinalizador estiver ativo, retorne.
-  Reaja ao gambito de cantos opostos.
+  reaja o gambito de cantos opostos.
   Se o sinalizador estiver ativo, retorne.
-  Reaja ao gambito de canto-lateral.
+  reaja o gambito de canto-lateral.
   Se o sinalizador estiver ativo, retorne.
-  Reaja ao gambito de centro-canto.
+  reaja o gambito de centro-canto.
   Se o sinalizador estiver ativo, retorne.
   Atribua o símbolo desta máquina em alguma célula em branco.
 
@@ -218,7 +220,7 @@ Rotina para que se tente impedir o jogador de vencer:
   Atribua o símbolo desta máquina para a célula.
   Ative o sinalizador.
 
-Rotina para que se reaja à jogada de início no canto:
+Rotina para que se reaja a jogada de início no canto:
   Obtenha uma célula com o símbolo deste humano.
   Se a célula for inexistente, retorne.
   Se a célula não for a única célula com o símbolo deste humano,
@@ -227,25 +229,25 @@ Rotina para que se reaja à jogada de início no canto:
   Atribua o símbolo desta máquina na célula central.
   Ative o sinalizador.
 
-Rotina para que se reaja à jogada de início no centro:
+Rotina para que se reaja a jogada de início no centro:
   Obtenha uma célula com o símbolo deste humano.
   Se a célula for inexistente, retorne.
   Se a célula não for a única célula com o símbolo deste humano,
     Retorne.
   Se o local desta célula não estiver "no centro", retorne.
-  Atribua o símbolo desta máquina para alguma célula nos cantos (que não esteja ocupada).
+  Atribua o símbolo desta máquina em alguma célula do canto.
   Ative o sinalizador.
 
-Rotina para que se reaja à jogada de início na lateral:
+Rotina para que se reaja a jogada de início na lateral:
   Obtenha uma célula com o símbolo deste humano.
   Se a célula for inexistente, retorne.
   Se a célula não for a única célula com o símbolo deste humano,
     Retorne.
   Se o local desta célula não estiver "na lateral", retorne.
-  Atribua o símbolo desta máquina para alguma célula nos cantos (que esteja tocando outra célula).
+  Atribua o símbolo desta máquina em alguma célula do canto.
   Ative o sinalizador.
 
-Rotina para que se reaja ao gambito de canto-lateral:
+Rotina para que se reaja o gambito de canto-lateral:
   Obtenha uma célula central usando 2 e 2.
   Se a célula central estiver em branco,
     Atribua o símbolo desta máquina para a célula central;
@@ -259,9 +261,9 @@ Rotina para que se reaja ao gambito de canto-lateral:
     Se o símbolo deste humano não estiver no número da linha desta célula, reitere.
     Se o símbolo deste humano não estiver no número da coluna desta célula, reitere.
   Atribua o símbolo desta máquina para a célula.
-  Ative o sinalizador
+  Ative o sinalizador.
 
-Rotina para que se reaja ao gambito de cantos opostos:
+Rotina para que se reaja o gambito de cantos opostos:
   [Itere.]
     Obtenha uma célula central desde as células deste tabuleiro.
     Se a célula central for inexistente, retorne.
@@ -275,7 +277,7 @@ Rotina para que se reaja ao gambito de cantos opostos:
   Atribua o símbolo desta máquina em alguma célula lateral.
   Ative o sinalizador.
 
-Rotina para que se reaja ao gambito de centro-canto:
+Rotina para que se reaja o gambito de centro-canto:
   Obtenha uma célula central usando 2 e 2.
   Se o símbolo desta célula central não for o símbolo deste humano, retorne.
   Itere.
@@ -286,29 +288,29 @@ Rotina para que se reaja ao gambito de centro-canto:
     Se o símbolo deste humano não for o símbolo desta célula, reitere.
     \ Se as células do canto estiverem ocupadas, retorne.
     Se uma célula do canto não estiver livre, retorne.
-  Atribua o símbolo desta máquina para alguma célula dos cantos.
-  Ative o sinalizador
+  Atribua o símbolo desta máquina para alguma célula do canto.
+  Ative o sinalizador.
 
 Rotina para que se atualize o painel de informações:
   Se o jogo foi ganho pelo humano,
-    Atribua "Você venceu. Sorte de principante, provavelmente." para o conteúdo textual deste painel de informações;
+    Atribua "Você venceu. Sorte de principante, provavelmente." para o conteúdo atual deste painel de informações;
     Retorne.
   Se o jogo foi ganho pela máquina,
-    Atribua "Eu ganhei. A máquina foi mais esperta do que o ser humano. Mas não é mais esperta do que o humano que a programou." para o conteúdo textual deste painel de informações;
+    Atribua "Eu ganhei. A máquina foi mais esperta do que o ser humano. Mas não é mais esperta do que o humano que a programou." para o conteúdo atual deste painel de informações;
     Retorne.
   Se o jogo estiver terminado, 
-    Atribua "Galou. Deu empate e ninguém ganhou." para o conteúdo textual deste painel de informações;
+    Atribua "Galou. Deu empate e ninguém ganhou." para o conteúdo atual deste painel de informações;
     Retorne.
-  Atribua "Fiz minha jogada. Agora é a sua vez." para o conteúdo textual deste painel de informações.
+  Atribua "Fiz minha jogada. Agora é a sua vez." para o conteúdo atual deste painel de informações.
 
 \ ROTINAS DE EXIBIÇÃO
 
 Rotina para que se mostre uma string:
-  Atribua a string para o conteúdo textual deste painel de informações.
-  Mostre tudo.
+  Atribua a string para o conteúdo atual deste painel de informações.
+  Mostre a tela.
 
-Rotina para que se mostre tudo:
-  Pinte a caixa desta tela usando a cor preta e a cor preta.
+Rotina para que se mostre a tela:
+  Pinte a caixa desta tela usando a cor preta e a cor cinza.
   Exiba as instruções.
   Desenhe o tabuleiro.
   Exiba o painel de informações.
@@ -320,31 +322,31 @@ Rotina para que se desenhe o tabuleiro:
     Se a célula for inexistente, pare.
     Pinte a célula.
   Reitere.
-  Pinte a caixa deste tabuleiro usando a canetinha preta.
+  Pinte a caixa deste tabuleiro usando a cor púrpura.
 
 Rotina para que se pinte uma célula:
-  Contorne a caixa desta célula usando a canetinha verde escuro.
+  Contorne a caixa desta célula usando a cor laranja.
   Atribua "Wingdings 2" e 96 pixels tal como um altura para uma fonte.
   Pinte o símbolo desta célula no centro dessa caixa desta célula usando a canetinha verde muito escuro e a fonte.
 
 Rotina para que se exiba as instruções:
   Atribua "Lexend" e 36 pixels tal como um altura para uma fonte.
-  Pinte a caixa destas instruções usando a cor preta [na borda] e a cor preta [no plano de fundo].
-  \Pinte o conteúdo atual destas instruções no centro dessa caixa destas intruções usando a cor verde escuro e a fonte.
+  Pinte a caixa destas instruções usando a cor preta [na borda] e a cor branca [no plano de fundo].
+  Pinte o conteúdo atual destas instruções no centro dessa caixa destas instruções com a cor azul claro e a fonte.
 
 Rotina para que se exiba o painel de informações:
   Atribua "Lexend" e 36 pixels tal como um altura para uma fonte.
-  Pinte a caixa deste painel de informações usando a cor preta e a cor preta.
-  \Pinte o conteúdo atual deste painel de informações no centro dessa caixa deste painel de informações usando a canetinha verde escuro e a fonte.
+  Pinte a caixa deste painel de informações usando a cor preta e a cor amarela.
+  Pinte o conteúdo atual deste painel de informações no centro dessa caixa deste painel de informações com a cor rosa claro e a fonte.
 
 [Rotinas auxiliares]
 
 Rotina para que se comece outro jogo:
   Limpe o tabuleiro.
   Atribua "Vamos jogar de novo. Agora é a sua vez." para o conteúdo atual deste painel de informações.
-  Mostre tudo.
-  Descarte todos os inputs.
-  Mostre tudo.
+  Mostre a tela.
+  Desmanche todos os eventos.
+  Mostre a tela.
 
 Rotina para que se limpe o tabuleiro:
   [Itere.]
@@ -570,7 +572,7 @@ Função para que se determine se uma célula é parte da diagonal principal:
 [ROTINAS AUXILIARES DE OBTENÇÃO E ATRIBUIÇÃO]
 
 Rotina para que se obtenha uma célula com um símbolo:
-  Limpe a célula.
+  Esvazie a célula.
   Itere.
     Obtenha a célula desde as células deste tabuleiro.
     Se a célula for inexistente, pare.
@@ -579,7 +581,7 @@ Rotina para que se obtenha uma célula com um símbolo:
   Reitere.
 
 Rotina para que se obtenha uma célula usando um número da linha e um número da coluna:
-  Limpe a célula.
+  Esvazie a célula.
   Itere.
     Obtenha a célula desde as células deste tabuleiro.
     Se a célula for inexistente, pare.
@@ -610,7 +612,7 @@ Rotina para que se atribua um símbolo em alguma célula do canto que esteja tocan
     Se a célula não estiver tocando a célula lateral, reitere.
   Atribua o símbolo na célula.
 
-otina para que se atribua um símbolo em alguma célula lateral:
+Rotina para que se atribua um símbolo em alguma célula lateral:
   Itere.
     Obtenha uma célula desde as células deste tabuleiro.
     Se a célula for inexistente, retorne.
@@ -618,7 +620,7 @@ otina para que se atribua um símbolo em alguma célula lateral:
     Se o local desta célula não estiver "na lateral", reitere.
   Atribua o símbolo na célula.
 
-otina para que se atribua um símbolo em alguma célula em branco:
+Rotina para que se atribua um símbolo em alguma célula em branco:
   Itere.
     Obtenha uma célula desde as células deste tabuleiro.
     Se a célula for inexistente, retorne.

@@ -18868,7 +18868,7 @@ Rotina para que se include uma fonte no current pdf:
   \ stream
   Atribua a actual data dessa fonte para um trecho.
   Converta o trecho para uma cifra hexadecimal.
-  Adicione um stream objeto pdf denominado stream usando "font stream".
+  Adicione um objeto pdf denominado stream usando "font stream".
   Acrescente o número deste stream seguido de " 0 obj" para o stream.
   Acrescente "<<" para o stream sem passar pra próxima linha.
   Acrescente "/Filter /ASCIIHexDecode" para o stream sem passar pra próxima linha.
@@ -18880,7 +18880,7 @@ Rotina para que se include uma fonte no current pdf:
   Acrescente "endstream" para o stream.
   Acrescente "endobj" para o stream.
   \ descriptor
-  Adicione um descriptor objeto pdf denominado descriptor usando "fonte descriptor".
+  Adicione um objeto pdf denominado descriptor usando "fonte descriptor".
   Atribua "F" junto com o número deste descriptor para um nome da fonte.
   Atribua o nome desta fonte para um nome base da fonte.
   Replace o caractere de espaço com o underline no nome base da fonte.
@@ -18899,7 +18899,7 @@ Rotina para que se include uma fonte no current pdf:
   Acrescente ">>" para o descriptor.
   Acrescente "endobj" para o descriptor.
   \ definition
-  Adicione um definition objeto pdf denominado definition usando "fonte definition".
+  Adicione um objeto pdf denominado definition usando "fonte definition".
   Atribua o nome da fonte ao nome da fonte desta definition.
   Acrescente o número desta definition seguido de " 0 obj" para a definition.
   Acrescente "<<" para a definition.
@@ -19145,7 +19145,7 @@ Rotina para que se pinte uma string sob uma localização com uma cor e uma fonte 
   Preserve a localização.
   Include a fonte no current pdf.
   Include a fonte na página atual deste pdf state.
-  Encontre um definition objeto pdf denominado definition usando o nome desta fonte e a catálogo de fontes deste pdf state.
+  Encontre um objeto pdf denominado definition usando o nome desta fonte e a catálogo de fontes deste pdf state.
   Se o definition for inexistente, retorne. \ erro
   Crie uma definição da fonte usando a fonte e a string.
   Transcreva o borda do pdf usando a cor.
