@@ -290,7 +290,7 @@ Rotina para que se atualize o painel de informações:
   Se o jogo foi ganho pela máquina,
     Atribua "Eu ganhei. A máquina foi mais esperta do que o ser humano. Mas não é mais esperta do que o humano que a programou." para o conteúdo textual deste painel de informações;
     Retorne.
-  Se o jogo ficou empatado, 
+  Se o jogo estiver terminado, 
     Atribua "Galou. Deu empate e ninguém ganhou." para o conteúdo textual deste painel de informações;
     Retorne.
   Atribua "Fiz minha jogada. Agora é a sua vez." para o conteúdo textual deste painel de informações.
@@ -318,18 +318,18 @@ Rotina para que se desenhe o tabuleiro:
 
 Rotina para que se pinte uma célula:
   Contorne a caixa desta célula usando a canetinha verde escuro.
-  Atribua "Wingdings 2" e 96 pixels para uma fonte.
-  Pinte o símbolo desta célula no centro da caixa desta célula usando a canetinha verde muito escuro e a fonte.
+  Atribua "Wingdings 2" e 96 pixels tal como um altura para uma fonte.
+  Pinte o símbolo desta célula no centro dessa caixa desta célula usando a canetinha verde muito escuro e a fonte.
 
 Rotina para que se exiba as instruções:
-  Atribua "Lexend" e 36 pixels para uma fonte.
+  Atribua "Lexend" e 36 pixels tal como um altura para uma fonte.
   Pinte a caixa destas instruções usando a cor preta [na borda] e a cor preta [no plano de fundo].
-  Pinte o conteúdo atual destas instruções no centro dessa caixa destas intruções usando a cor verde escuro e a fonte.
+  \Pinte o conteúdo atual destas instruções no centro dessa caixa destas intruções usando a cor verde escuro e a fonte.
 
 Rotina para que se exiba o painel de informações:
-  Atribua "Lexend" e 36 pixels para uma fonte.
+  Atribua "Lexend" e 36 pixels tal como um altura para uma fonte.
   Pinte a caixa deste painel de informações usando a cor preta e a cor preta.
-  Pinte o conteúdo atual deste painel de informações no centro dessa caixa deste painel de informações usando a canetinha verde escuro e a fonte.
+  \Pinte o conteúdo atual deste painel de informações no centro dessa caixa deste painel de informações usando a canetinha verde escuro e a fonte.
 
 [Rotinas auxiliares]
 
@@ -352,7 +352,7 @@ Rotina para que se limpe o tabuleiro:
 Rotina para que se encontre uma célula usando uma localização:
   Esvazie a célula.
   Itere.
-    Obtenha uma célula desde as células deste tabuleiro.
+    Obtenha a célula desde as células deste tabuleiro.
     Se a célula for inexistente, retorne.
     Se a localização estiver na caixa desta célula, retorne.
   Reitere.
@@ -373,9 +373,191 @@ Função para que se determine se uma célula está em branco:
   Se o símbolo desta célula estiver em branco, diga sim.
   Diga não.
 
+Função para que se determine se uma célula está tocando uma célula denominada célula lateral:
+  Se a linha desta célula for a linha desta célula lateral, diga sim.
+  Se a coluna desta célula for a coluna desta célula lateral, diga sim.
+  Diga não.
+
+Função para que se determine se uma célula é a única célula com um símbolo:
+  [Itere.]
+    Obtenha uma segunda célula desde as células deste tabuleiro.
+    Se a segunda célula for inexistente, diga sim.
+    Se a segunda célula for a célula, reitere.
+    Se o símbolo desta segunda célula for o símbolo, diga não.
+  Reitere.
+
+Função para que se determine se um símbolo está em um número da linha:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, diga não.
+    Se o número da linha desta célula não for o número da linha, reitere.
+    Se o símbolo desta célula for o símbolo, diga sim.
+  Reitere.
+  \Diga não.
+
+Função para que se determine se um símbolo está em um número da coluna:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, diga não.
+    Se o número da coluna desta célula não for o número da coluna, reitere.
+    Se o símbolo desta célula for o símbolo, diga sim.
+  Reitere.
+  \Diga não.
+
+Função para que se determine se um jogador pode usar uma célula para vencer:
+  Se a célula não estiver em branco, diga não.
+  Se o jogador puder completar o número da linha desta célula, diga sim.
+  Se o jogador puder completar o número da coluna desta célula, diga sim.
+  Se o jogador puder completar a diagonal usando a célula, diga sim.
+  Se o jogador puder completar a outra diagonal usando a célula, diga sim.
+  Diga não.
+
+Função para que se determine se o jogo está terminado:
+  Se o jogo foi ganho pelo humano, diga sim.
+  Se o jogo foi ganho pela máquina, diga sim.
+  Itere.
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, diga sim.
+    Se a célula estiver em branco, diga não.
+  Reitere.
+
+Função para que se determine se o jogo foi ganho por um jogador:
+  Se alguma linha foi completada pelo jogador, diga sim.
+  Se alguma coluna foi completada pelo jogador, diga sim.
+  Se alguma diagonal foi completada pelo jogador, diga sim.
+  Diga não.
+
+Função para que se determine se alguma linha foi completada por um jogador:
+  Atribua 1 para um número da linha.
+  [Itere.]
+    Se o número da linha foi completado pelo jogador, diga sim.
+    Adicione 1 para o número da linha.
+    Se o número da linha for menor ou igual a 3, reitere.
+    Diga não.
+  [Reitere.]
+
+Função para que se determine se alguma coluna foi completada por um jogador:
+  Atribua 1 para um número da coluna.
+  [Itere.]
+    Se o número da coluna foi completado pelo jogador, diga sim.
+    Adicione 1 para o número da coluna.
+    Se o número da coluna for menor ou igual a 3, reitere.
+    Diga não.
+  [Reitere.]
+
+Função para que se determine se alguma diagonal foi completada por um jogador:
+  Se a diagonal principal foi completada pelo jogador, diga sim.
+  Se a diagonal secundária foi completada pelo jogador, diga sim.
+  Diga não.
+
+Função para que se determine se a diagonal principal foi completada por um jogador:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, diga não.
+    Se a célula não for parte dessa diagonal principal, reitere.
+    Se o símbolo desta célula não for o símbolo do jogador, diga não.
+    Adicione 1 para um contador.
+    Se o contador for 3, diga sim.
+  Reitere.
+
+Função para que se determine se a diagonal secundária foi completada por um jogador:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, diga não.
+    Se a célula não for parte dessa diagonal secundária, reitere.
+    Se o símbolo desta célula não for o símbolo do jogador, diga não.
+    Adicione 1 para um contador.
+    Se o contador for 3, diga sim.
+  Reitere.
+
+Função para que se determine se um jogador pode completar um número da linha:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, pare.
+    Se o número da linha desta célula não for o número da linha, reitere.
+    Se o símbolo desta célula não for o símbolo do jogador, 
+      Adicione 1 para um contador.
+  Reitere.
+  Se o contador for 2, diga sim.
+  Diga não.
+
+Função para que se determine se um jogador pode completar um número da coluna:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, pare.
+    Se o número da coluna desta célula não for o número da coluna, reitere.
+    Se o símbolo desta célula não for o símbolo do jogador, 
+      Adicione 1 para um contador.
+  Reitere.
+  Se o contador for 2, diga sim.
+  Diga não.
+
+Função para que se determine se um jogador pode completar a diagonal principal usando uma célula:
+  Se a célula não for parte dessa diagonal principal, diga não.
+  Itere.
+    Obtenha uma segunda célula desde as células deste tabuleiro.
+    Se a segunda célula for inexistente, pare.
+    Se a segunda célula não for parte dessa diagonal principal, reitere.
+    Se o símbolo desta segunda célula for o símbolo do jogador, 
+      Adicione 1 para um contador.
+  Reitere.
+  Se o contador for 2, diga sim.
+  Diga não.
+
+Função para que se determine se um jogador pode completar a diagonal secundária usando uma célula:
+  Se a célula não for parte dessa diagonal secundária, diga não.
+  Itere.
+    Obtenha uma segunda célula desde as células deste tabuleiro.
+    Se a segunda célula for inexistente, pare.
+    Se a segunda célula não for parte dessa diagonal secundária, reitere.
+    Se o símbolo desta segunda célula for o símbolo do jogador, 
+      Adicione 1 para um contador.
+  Reitere.
+  Se o contador for 2, diga sim.
+  Diga não.
+
+Função para que se determine se todas as células do canto estão ocupadas:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, diga sim.
+    Se o local desta célula não estiver "no canto", reitere.
+    Se a célula estiver em branco, diga não.
+  Reitere.
+
+Função para que se determine se todas as células laterais estão ocupadas:
+  [Itere.]
+    Obtenha uma célula desde as células deste tabuleiro.
+    Se a célula for inexistente, diga sim.
+    Se o local desta célula não estiver "na lateral", reitere.
+    Se a célula estiver em branco, diga não.
+  Reitere.
+
+Função para que se determine se uma célula é parte da diagonal secundária:
+  Se o número da linha desta célula mais o número da coluna desta célula for 4, diga sim.
+  Diga não.
+
+Função para que se determine se uma célula é parte da diagonal principal:
+  Se o número da linha desta célula for o núero da coluna desta célula, diga sim.
+  Diga não.
 
 
 
+
+
+
+
+
+
+\ Um tabuleiro é uma lista com
+  \ Uma caixa e 
+  \ Umas células.
+
+\ Uma célula é uma lista com
+  \ Um número da linha,
+  \ Um número da coluna,
+  \ Um local,
+  \ Uma caixa e
+  \ Um símbolo.
 
 
 
