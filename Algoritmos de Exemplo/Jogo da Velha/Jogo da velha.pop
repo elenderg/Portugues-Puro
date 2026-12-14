@@ -246,7 +246,7 @@ Rotina para que se dê alguma resposta para a jogada de início na lateral:
   Ative o sinalizador.
 
 Rotina para que se dê alguma resposta para o gambito de canto-lateral:
-  Obtenha uma célula central usando 2 e 2.
+  Obtenha uma célula denominada célula central usando 2 e 2.
   Se a célula central estiver em branco,
     Atribua o símbolo desta máquina para a célula central;
     Ative o sinalizador;
@@ -276,7 +276,7 @@ Rotina para que se dê alguma resposta para o gambito de cantos opostos:
   Ative o sinalizador.
 
 Rotina para que se dê alguma resposta para o gambito de centro-canto:
-  Obtenha uma célula central usando 2 e 2.
+  Obtenha uma célula denominada célula central usando 2 e 2.
   Se o símbolo desta célula central não for o símbolo deste humano, retorne.
   Itere.
     Obtenha uma célula desde as células deste tabuleiro.
