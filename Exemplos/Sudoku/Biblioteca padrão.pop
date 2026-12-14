@@ -2263,7 +2263,7 @@ A canetinha magenta é uma canetinha.
 A canetinha marrom é uma canetinha.
 A canetinha negro é uma canetinha.
 A canetinha pink é uma canetinha.
-A canetinha preto é uma canetinha.
+A canetinha preta é uma canetinha.
 A canetinha rosa é uma canetinha.
 
 \CANETAS EXTRAS
@@ -19637,7 +19637,7 @@ Rotina para que se inicialize as cores:
   Atribua a cor vermelho claríssimo ao cor pink.
   Atribua a cor vermelho muito claro ao cor pink escuro.
   \ cores dos pincéis
-  Atribua a cor preta à canetinha preto.
+  Atribua a cor preta à canetinha preta.
   Atribua a cor branca à canetinha branco.
   Atribua a cor preta à canetinha negro.
   Atribua a cor cinza claríssimo à canetinha cinza claríssimo .

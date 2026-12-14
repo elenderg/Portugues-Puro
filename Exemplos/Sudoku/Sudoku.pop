@@ -1,64 +1,149 @@
-\Os Tipos de Dados
+Um número do bloco é um número.
 
-\Comecei definindo um tipo de registro vinculável para as células:
-
-Uma célula vazia é uma célula.
+Um bloco é uma lista com
+  Uma caixa e
+  Um número do bloco.
 
 Uma célula é uma lista com
   Uma caixa,
-  Um número e 
+  Um número da linha,
+  Um número da coluna,
+  Um número do bloco,
+  Um número e
   Um sinalizador denominado sinalizador de preenchimento.
 
-\Variável Global do sudoku
+Um sudoku é uma lista com
+    Uma caixa,
+    Uns blocos e
+    Umas células.
 
-\Definimos uma variável global como uma âncora para minha lista vinculada de células:
-
-O sudoku é [composto de] umas células.
-
-\A Rotina “Principal”
+O sudoku é um sudoku.
 
 Rotina para que se execute o programa:
   Inicialize os componentes.
   Use letras de tamanho médio.
-  Limpe a tela usando a cor laranja claríssimo.
+  Limpe a tela usando a canetinha bege.
   Crie o sudoku.
   Preencha o sudoku com "004103800708000601030080040390050062005030900280090073010060080803000104007908300".
-  Pinte o sudoku (inicial).
-  Escreva "Pressione ENTER para solucionar o sudoku." com a cor preta na parte inferior dessa caixa desta tela.
-  Atualize a tela.
+  Pinte o sudoku.
+  Exiba "Pressione ENTER para solucionar o sudoku.".
   Aguarde a tecla Enter.
-  Limpe a tela usando a cor laranja claríssimo.
-  Solucione o sudoku.  
-  Pinte o sudoku (final).
-  \Exiba a mensagem "Solucionado!".
-  Escreva "Solucionado!" com a cor preta na parte inferior dessa caixa desta tela.
-  Atualize a tela.
-  Aguarde a tecla Esc.
+  Exiba "Resolvendo.... Testando possibilidades...".
+  Solucione o sudoku. 
+  Exiba "Solucionado!".
   Destrua o sudoku.
+  Aguarde a tecla Esc.  
   Feche o programa.
 
-\As sub-rotinas de Criar e Preencher
-
-Rotina para que se crie o sudoku:
-  Faça uma caixa denominada caixa grande 9 polegadas por 9 polegadas.
-  Centralize a caixa grande na tela.
-  Faça uma caixa 1 polegada por 1 polegada.
-  Mova a caixa para o canto superior esquerdo desta caixa grande.
+Rotina para que se solucione um sudoku:
+  Obtenha uma célula denominada célula vazia.
+  Se a célula vazia for inexistente, retorne.
   Itere.
-    Aloque memória para uma célula. 
-    Acrescente a célula ao sudoku.
-    Atribua a caixa à caixa desta célula.
-    Mova a caixa 1 polegada para a direita.
-    Se a caixa estiver na caixa grande, reitere.
-    Mova a caixa para o lado esquerdo dessa caixa grande.
-    Mova a caixa 1 polegada para baixo.
-    Se a caixa estiver na caixa grande, reitere.
+    Adicione 1 para um número. 
+    Se o número for maior do que 9, 
+      Retorne.
+    Se o número não for válido na célula vazia,
+      Reitere.
+    Atribua o número para a célula vazia.
+    Pinte o sudoku.
+    Solucione o sudoku. 
+    Se o sudoku estiver solucionado, pare.
+    Apague a célula vazia.
+  Reitere.
+  Atualize a tela.
+  Pinte o sudoku.
 
-Rotina para que se preencha o sudoku com uma string:
+Rotina para que se obtenha uma célula denominada célula vazia:
+    Obtenha uma nova célula desde as células deste sudoku.
+    Se a nova célula for inexistente, 
+      \Escreva "Chegamos na última célula." junto com o texto CRLF para Stdout;
+      Pare.
+    Se o sinalizador de preenchimento desta nova célula estiver ativo, 
+      \Escreva "Encontrado célula inicialmente preenchida. Valor: " junto com o número desta nova célula junto com ". Prosseguindo para a próxima célula."junto com o texto CRLF para Stdout;
+      Reitere.
+    Se o número desta nova célula não for 0, 
+      \Escreva "Testando tentativa de preenchimento de célula com " junto com o número desta nova célula junto com o texto CRLF para Stdout;
+      Reitere.
+    Atribua a nova célula para a célula vazia.
+
+Função para que se determine se um número é válido em uma célula:
+  Se o número estiver previamente definido no número da linha desta célula, diga não.
+  Se o número estiver previamente definido no número da coluna desta célula, diga não.
+  Se o número estiver previamente definido no número do bloco desta célula, diga não.
+  Diga sim.
+
+Rotina para que se atribua um número para uma célula:
+  Atribua o número para o número desta célula.
+
+Rotina para que se apague uma célula:
+  Atribua 0 para o número desta célula.
+
+Função para que se determine se um número está previamente definido em um número da linha:
+    Obtenha uma célula desde as células deste sudoku.
+    Se a célula for inexistente, diga não.
+    \Escreva "Verificando bloco: " junto com o número do bloco desta célula junto com o texto CRLF para StdOut.
+    \Escreva "Linha da célula: " junto com o número da linha desta célula junto com o texto CRLF  para StdOut.
+    \Escreva "Linha procurada: " junto com o número da linha junto com o texto CRLF  para StdOut.
+    \Escreva "Número da célula: " junto com o número desta célula junto com o texto CRLF  para StdOut.
+    \Escreva "Número procurado: " junto com o número junto com o texto CRLF  para StdOut.
+    Se o número da linha desta célula não for o número da linha, reitere.
+    Se o número desta célula for o número, diga sim.
+  Reitere.
+
+Função para que se determine se um número está previamente definido em um número da coluna:
+    Obtenha uma célula desde as células deste sudoku.
+    Se a célula for inexistente, diga não.
+    Se o número da coluna desta célula não for o número da coluna, reitere.
+    Se o número desta célula for o número, diga sim.
+  Reitere.
+
+Função para que se determine se um número está em um bloco:
+    Obtenha uma célula desde as células deste sudoku.
+    Se a célula for inexistente, pare.
+    Se a célula não estiver no bloco, reitere.
+    Se o número desta célula for o número, diga sim.
+  Reitere.
+  Diga não.
+
+Função para que se determine se um número está previamente definido em um bloco:
+  Obtenha uma célula desde as células deste sudoku.
+  Se a célula for inexistente, diga não.
+  Se o número desta célula for o número, diga sim.
+
+Função para que se determine se um número está previamente definido em um número do bloco:
+    Obtenha uma célula desde as células deste sudoku.
+    Se a célula for inexistente, diga não.
+    Se o número do bloco desta célula não for o número do bloco, reitere.
+    Se o número desta célula for o número, diga sim.
+  Reitere.
+
+Função para que se determine se uma célula está em um bloco:
+  Se o número do bloco desta célula for o número do bloco deste bloco, diga sim.
+  Diga não.
+
+Função para que se determine se uma célula está vazia:
+  Se o número desta célula for 0, diga sim.
+  Diga não.
+
+Função para que se determine se uma célula está preenchida:
+  Se o número desta célula não for 0, diga sim.
+  Diga não.
+
+Função para que se determine se uma célula pode conter um número:
+  Se a célula estiver preenchida, diga não.
+  Diga sim.
+
+Função para que se determine se um sudoku está solucionado:
+    Obtenha uma célula desde as células deste sudoku.
+    Se a célula for inexistente, diga sim.
+    Se o número desta célula não estiver entre 1 e 9, diga não.
+  Reitere.
+
+Rotina para que se preencha um sudoku usando uma string:
   Preserve a string.
   Itere.
     Se a string estiver em branco, pare.
-    Obtenha uma célula desde o sudoku.
+    Obtenha uma célula desde as células deste sudoku.
     Obtenha um byte desde a string.
     Se o byte menos 48 não estiver entre 1 e 9, 
       Atribua 0 para o número desta célula;
@@ -68,155 +153,143 @@ Rotina para que se preencha o sudoku com uma string:
     Ative o sinalizador de preenchimento desta célula.
   Reitere.
 
-\As sub-rotinas de criação de caixa 
+Rotina para que se crie um sudoku:
+  Aloque memória para o sudoku.
+  Faça a caixa deste sudoku 6 polegadas por 6 polegadas.
+  Crie os blocos deste sudoku.
+  Crie as células deste sudoku.
+  Centralize o sudoku na caixa desta tela.
 
-\Para que se obtermos uma caixa para o sudoku inteiro, encontramos as menores coordenadas de cada uma das células:
-
-Rotina para que se atribua a caixa deste sudoku para uma caixa:
-  Atribua o maior número para um twip denominado esquerda.
-  Atribua o maior número para um twip denominado topo.
-  Atribua o menor número para um twip denominado direita.
-  Atribua o menor número para um twip denominado base.
+Rotina para que se crie uns blocos:
+  Atribua 1 para um número da linha.
+  Atribua 1 para um número da coluna.
+  Atribua 1 para um número do bloco.
   Itere.
-    Obtenha uma célula desde o sudoku.
-    Se a célula for inexistente, pare.
-    Se a coordenada X1 desta célula for menor do que a esquerda,
-      Atribua a coordenada X1 desta célula para a esquerda.
-    Se o coordenada Y1 desta célula for menor do que o topo,
-      Atribua o coordenada Y1 desta célula para o topo.
-    Se a coordenada X2 desta célula for maior do que a direita,
-      Atribua a coordenada X2 desta célula para a direita.
-    Se a coordenada Y2 desta célula for maior do que a base,
-      Atribua a coordenada Y2 desta célula para a base.
-  Reitere.
-  Faça a caixa usando a esquerda e o topo e a direita e a base.
+    Crie um bloco usando o número da linha e o número da coluna e o número do bloco.
+    Acrescente o bloco para os blocos.
+    Adicione 1 para o número do bloco.
+    Se o número da coluna for menor do que 3,
+      Adicione 1 para o número da coluna;
+      Reitere.
+  Atribua 1 para o número da coluna.
+  Se o número da linha for menor do que 3,
+      Adicione 1 para o número da linha;
+      Reitere.
 
-\Para obter uma caixa para a linha inteira de uma célula, fazemos isso:
+Rotina para que se crie um bloco usando um número da linha e um número da coluna e um número do bloco:
+  Atribua o x-extent deste sudoku dividido por 3 para um tamanho.
+  \Escreva "x-extent:" junto com o x-extent deste sudoku junto com o texto CRLF para Stdout.
+  Aloque memória para o bloco.
+  Atribua o número do bloco para o número do bloco deste bloco.
+  Atribua o número da linha menos 1 vezes o tamanho para a coordenada Y1 deste bloco.
+  Atribua o número da coluna menos 1 vezes o tamanho para a coordenada X1 deste bloco.
+  Atribua o canto superior esquerdo deste bloco mais o tamanho para o canto inferior direito deste bloco.
 
-Rotina para que se atribua a linha duma célula para uma caixa:
-  Atribua a caixa desta célula à caixa.
-  Atribua a coordenada X1 desta caixa deste sudoku à coordenada X1 desta caixa.
-  Atribua a coordenada X2 desta caixa deste sudoku à coordenada X2 desta caixa.
-
-\Para obter uma caixa para a coluna inteira de uma célula, fazemos isso:
-
-Rotina para que se atribua a coluna duma célula para uma caixa:
-  Atribua a caixa desta célula para a caixa.
-  Atribua o coordenada Y1 desta caixa deste sudoku para o coordenada Y1 desta caixa.
-  Atribua a coordenada Y2 desta caixa deste sudoku para a coordenada Y2 desta caixa.
-
-\Para obter uma caixa para um bloco 9x9 de uma célula, fazemos isso:
-
-Rotina para que se atribua o bloco duma célula para uma caixa:
-  Atribua a caixa deste sudoku para a caixa.
-  Atribua a coordenada X1 desta célula menos a coordenada X1 desta caixa dividido por 3 polegadas para um número denominado deslocamento.
-  Multiplique o deslocamento por 3 polegadas.
-  Adicione o deslocamento para a coordenada X1 desta caixa.
-  Atribua o coordenada Y1 desta célula menos o coordenada Y1 desta caixa dividido por 3 polegadas no deslocamento.
-  Multiplique o deslocamento por 3 polegadas.
-  Adicione o deslocamento para o coordenada Y1 desta caixa.
-  Atribua a coordenada X1 desta caixa mais 3 polegadas para a coordenada X2 desta caixa.
-  Atribua o coordenada Y1 desta caixa mais 3 polegadas para a coordenada Y2 desta caixa.
-
-\Subrotinas booleanas
-
-Rotina para que se determine se um número é válido em uma célula:
-  Se o número estiver na linha desta célula, diga não.
-  Se o número estiver na coluna desta célula, diga não.
-  Se o número estiver no bloco desta célula, diga não.
-  Diga sim.
-
-Rotina para que se determine se um número está em uma caixa:
-  [Itere.]
-    Obtenha uma célula desde o sudoku.
-    Se a célula for inexistente, diga não.
-    Se a caixa desta célula não estiver na caixa, reitere.
-    Se o número desta célula for o número, diga sim.
-  Reitere.
-
-Rotina para que se determine se uma célula está vazia:
-  Se o número desta célula for 0, diga sim.
-  Diga não.
-
-Rotina para que se determine se uma célula está cheia:
-  Se o número desta célula não for 0, diga sim.
-  Diga não.
-
-Rotina para que se determine se uma célula pode conter um número:
-  Se a célula estiver cheia, diga não.
-  Diga sim.
-
-Rotina para que se determine se o sudoku está solucionado:
-  [Itere.]
-    Obtenha uma célula desde o sudoku.
-    Se a célula for inexistente, diga sim. \ se não houver mais células
-    Se o número desta célula não estiver entre 1 e 9, diga não.
-  Reitere.
-
-\Rotinas de desenho
-
-Rotina para que se pinte o sudoku (inicial):
-  Use a canetinha grossa.
+Rotina para que se crie umas células:
+  Atribua 1 para um número da linha.
+  Atribua 1 para um número da coluna.
   Itere.
-    Obtenha uma célula desde o sudoku.
-    Se a célula for inexistente, pare.
-    Pinte a célula.
-    Pinte o bloco desta célula com a canetinha marrom escuro.
+    Crie uma célula usando o número da linha e o número da coluna.
+    Acrescente a célula para as células.
+    Se o número da coluna for menor do que 9,
+      Adicione 1 para o número da coluna;
+      Reitere.
+    Atribua 1 para o número da coluna.
+    Se o número da linha for menor do que 9,
+      Adicione 1 para o número da linha;
   Reitere.
+
+Rotina para que se crie uma célula com um número da linha e um número da coluna:
+  Atribua o x-extent deste sudoku dividido por 9 para um tamanho.
+  Aloque memória para a célula.
+  Atribua o número da coluna menos 1 vezes o tamanho para a coordenada X1 desta célula.
+  Atribua o número da linha menos 1 vezes o tamanho para a coordenada Y1 desta célula.
+  Atribua o canto superior esquerdo desta célula mais o tamanho para o canto inferior direito desta célula.
+  Atribua o número da linha para o número da linha desta célula.
+  Atribua o número da coluna para o número da coluna desta célula.
+  \Escreva "número da linha: " junto com o número da linha desta célula junto com a quebra de linha para StdOut.
+  \Escreva "número da coluna: " junto com o número da coluna desta célula junto com a quebra de linha para StdOut.
+  \Escreva "coordenada X1: " junto com a coordenada X1 desta célula junto com a quebra de linha para StdOut.
+  \Escreva "coordenada X2: " junto com a coordenada X2 desta célula junto com a quebra de linha para StdOut.
+  \Escreva "coordenada Y1: " junto com a coordenada Y1 desta célula junto com a quebra de linha para StdOut.
+  \Escreva "coordenada Y2: " junto com a coordenada Y2 desta célula junto com a quebra de linha para StdOut.
+  Encontre um número do bloco para a célula.
+
+Rotina para que se encontre um número do bloco para uma célula:
+    Obtenha um bloco desde os blocos deste sudoku.
+    Se o bloco for inexistente, pare.
+    Se a caixa desta célula não estiver na caixa deste bloco, reitere.
+    Atribua o número do bloco deste bloco para o número do bloco.
+    Atribua o número do bloco deste bloco para o número do bloco desta célula.
+  Reitere.
+
+Rotina para que se centralize um sudoku em uma caixa:
+  Centralize a caixa deste sudoku na caixa.
+  Centralize as células desse sudoku na caixa.
+  Centralize os blocos desse sudoku na caixa.
+
+Rotina para que se centralize as células de um sudoku em uma caixa:
+  Atribua a largura desta caixa menos a largura deste sudoku dividido por 2 para o número x dum par de números.
+  Atribua a altura desta caixa menos a altura deste sudoku dividido por 2 para o número y deste par de números.
+  Itere.
+    Obtenha uma célula desde as células deste sudoku.
+    Se a célula for inexistente, pare.
+    Mova a caixa desta célula usando o par de números.
+  Reitere.
+
+Rotina para que se centralize os blocos de um sudoku em uma caixa:
+  Atribua a largura desta caixa menos a largura deste sudoku dividido por 2 para o número x dum par de números.
+  Atribua a altura desta caixa menos a altura deste sudoku dividido por 2 para o número y deste par de números.
+  Itere.
+    Obtenha um bloco desde os blocos deste sudoku.
+    Se o bloco for inexistente, pare.
+    Mova a caixa deste bloco usando o par de números.
+  Reitere.
+
+Rotina para que se pinte um sudoku:
+  Pinte as células deste sudoku.
+  Pinte os blocos deste sudoku.
   Atualize a tela.
 
-Rotina para que se pinte o sudoku (final):
-  Use a canetinha grossa.
-  Itere.
-    Obtenha uma célula desde o sudoku.
+Rotina para que se pinte umas células:
+    Obtenha uma célula desde as células.
     Se a célula for inexistente, pare.
     Pinte a célula.
-    Atualize a tela.
-    Pinte o bloco desta célula com a canetinha marrom escuro.
-    Atualize a tela.
   Reitere.
-  Atualize a tela.
 
 Rotina para que se pinte uma célula:
   Pinte a caixa desta célula com a canetinha laranja muito claro e a canetinha bege.
   Se o número desta célula for 0, retorne.
-  Atribua "Brush Script MT" e 3/4 polegada para uma fonte.
+  Atribua "Brush Script MT" e 48 pixels para uma fonte.
+  Atribua "Arial Bold" e 72 pixels para uma segunda fonte.
+  Converta o número desta célula para uma string.
+  Se o sinalizador de preenchimento desta célula não estiver ativo,
+    Pinte a string na caixa desta célula com a canetinha preta e a fonte e "centralizado".
   Se o sinalizador de preenchimento desta célula estiver ativo,
-    Atribua "Arial Bold" e 3/4 polegada para a fonte.
-  Converta o número desta célula em uma string.
-  Pinte a string na caixa desta célula com a canetinha marrom e a fonte e "centralizado".
+    Pinte a string na caixa desta célula com a canetinha marrom e a segunda fonte e "centralizado".
+
+Rotina para que se pinte uns blocos:
+    Obtenha um bloco desde os blocos.
+    Se o bloco for inexistente, pare.
+    Pinte o bloco.
+  Reitere.
   Atualize a tela.
 
-\Rotinas auxiliares diversas
+Rotina para que se pinte um bloco:
+  Pinte a caixa deste bloco com a canetinha marrom.
 
-Rotina para que se apague uma célula:
-  Atribua 0 para o número desta célula.
+Rotina para que se exiba uma string:
+  Escreva a string na parte inferior dessa caixa deste sudoku.
+  Atualize a tela.
 
-Rotina para que se obtenha uma célula vazia:
-  [Itere.]
-    Obtenha uma célula desde o sudoku.
-    Se a célula for inexistente, pare.
-    Se o sinalizador de preenchimento desta célula estiver ativo, reitere.
-    Se o número desta célula não for 0, reitere.
-    Atribua a célula para a célula vazia.
+Rotina para que se escreva uma string na parte inferior de uma caixa;
+Rotina para que se escreva uma string na parte debaixo de uma caixa;
+Rotina para que se escreva uma string embaixo de uma caixa;
+Rotina para que se escreva uma string debaixo de uma caixa:
+  Preserve a caixa.  
+  Atribua "Arial Bold" e 36 pixels para uma fonte.
+  Atribua a coordenada Y2 desta caixa mais 12 pixels para a coordenada Y1 desta caixa.
+  Atribua a coordenada Y1 desta caixa mais 48 pixels para a coordenada Y2 desta caixa.
+  Pinte a caixa com a canetinha bege e a canetinha bege.
+  Pinte a string na caixa com a canetinha marrom e a fonte e "centralizado".
 
-Rotina para que se atribua um número para uma célula:
-  Atribua o número para o número desta célula.
-
-\O solucionador do sudoku
-
-\Dada essa "infraestrutura", resolver o sudoku requer apenas uma rotina recursiva notavelmente curta e simples. Basta fazer o caminho inverso:
-
-Rotina para que se solucione o sudoku:
-  Obtenha uma célula vazia.
-  Se a célula vazia for inexistente, retorne. \ para abandonar a recursão
-  Itere.
-    Adicione 1 para um número. 
-    Se o número for maior do que 9, retorne.
-    Se o número não for válido na célula vazia,
-      Reitere.
-    Atribua o número para a célula vazia.
-    Solucione o sudoku. 
-    Se o sudoku estiver solucionado, pare.
-    Apague a célula vazia.
-  Reitere.
