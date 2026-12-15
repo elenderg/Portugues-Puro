@@ -91,7 +91,7 @@ Rotina para que se crie um tabuleiro:
     Se a caixa [ainda] estiver na caixa deste tabuleiro, 
   Reitere.
 
-Rotina para que se obtenha um local usando um número da linha e um número da coluna:
+Rotina para que se obtenha um local usando um número denominado número da linha e um número denominado número da coluna:
   Se o número da linha junto com o número da coluna for "11",
     Atribua "no canto" para o local.
   Se o número da linha junto com o número da coluna for "12",
@@ -624,6 +624,4 @@ Rotina para que se atribua um símbolo para alguma célula em branco:
     Se a célula for inexistente, retorne.
     Se a célula não estiver em branco, reitere.
   Atribua o símbolo na célula.
-
-\ enquanto (célula == não_branco)
 
