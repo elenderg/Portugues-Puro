@@ -4818,7 +4818,7 @@ Rotina para que se crie uma hRgn usando um polígono:
 
 Rotina para que se crie uma hRgn usando uma caixa arredondada:
   Se o raio desta caixa arredondada for 0,
-    Crie o hRgn usando a caixa arredondada como [se fosse] uma caixa;
+    Crie o hRgn usando a caixa arredondada tal como [se fosse] uma caixa;
     Retorne.
   Atribua a caixa arredondada para uma caixa.
   Atribua o raio desta caixa arredondada vezes 2 para um diâmetro.
@@ -12358,7 +12358,7 @@ Rotina para que se envie um email:
   Se o response string começa com "5",
     Atribua o response string ao erro do fluxo de entrada/saída;
     Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut;
-    Elimine os resíduos no o erro do fluxo de entrada/saída;
+    Elimine os resíduos no erro do fluxo de entrada/saída;
     Destrua o soquete;
     Retorne.
   Envie "QUIT" junto com o texto CRLF para o soquete.
@@ -14478,7 +14478,7 @@ Rotina para que se escreva uma string para o arquivo de saída:
     Crie o arquivo de saída no sistema de arquivos.
   Leia o arquivo de saída para um trecho.
   Acrescente a string junto com o texto CRLF para o trecho.
-  Grave o trecho para o arquivo de saída.
+  Grave o trecho no arquivo de saída.
 
 Rotina para que se escreva uma string para o arquivo de saída sem passar pra próxima linha:
   Se a pasta de saída não estiver no sistema de arquivos,
@@ -14487,7 +14487,7 @@ Rotina para que se escreva uma string para o arquivo de saída sem passar pra pró
     Crie o arquivo de saída no sistema de arquivos.
   Leia o arquivo de saída para um trecho.
   Acrescente a string para o trecho.
-  Grave o trecho para o arquivo de saída.
+  Grave o trecho no arquivo de saída.
 
 Rotina para que se escreva uma string para a pasta de saída sem passar pra próxima linha:
   Escreva a string para StdOut.

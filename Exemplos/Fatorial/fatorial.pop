@@ -2,12 +2,22 @@ O fatorial é um número.
 
 Rotina para que se calcule o fatorial de um número: 
   Se o número for menor do que 0,
-    Escreva "Aviso. não existe fatorial de número negativo " junto com o texto CRLF para StdOut;
+    Escreva "Aviso. não existe fatorial de número negativo " junto com a quebra de linha para StdOut;
     Retorne.
   Atribua 1 para o fatorial.
   Se o número for menor do que 2, 
     Atribua 1 para o fatorial;
     Retorne.
+  Se o número for maior do que 21, 
+    Escreva em vermelho "Erro. Infelizmente este número é maior do que o maior inteiro que é possível representar usando 64 bits." para Stdout;
+    Escreva  "Tente um número de 1 até 12."
+    para StdOut;
+    Feche o programa.
+  Se o número for maior do que 12, 
+    Escreva em vermelho "Erro. Infelizmente este número é maior do que o maior inteiro que é possível representar usando 32 bits." para Stdout;
+    Escreva  "Tente um número de 1 até 12."
+    para StdOut;
+    Feche o programa.
   Atribua 2 para um número denominado contador.
   Itere.
     Multiplique o fatorial pelo contador.
@@ -24,6 +34,7 @@ Rotina para que se execute o programa:
   Escreva "O fatorial de " junto com o número 
     junto com " é igual a " junto com o fatorial
     junto com "." para Stdout.
+  Aguarde 1 segundo.
   Feche o programa.
 
 
