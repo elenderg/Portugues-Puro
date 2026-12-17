@@ -10382,6 +10382,12 @@ Rotina para que se lowercase o caractere depois de um índice e atribua it para u
   Atribua o conteúdo deste índice à string.
   Lowercase a string.
 
+Rotina para que se altere a grafia de uma string para letras minúsculas;
+Rotina para que se mude a grafia de uma string para letras minúsculas;
+Rotina para que se coloque a grafia de uma string em letras minúsculas;
+Rotina para que se diminua a grafia de uma string;
+Rotina para que se reduza a grafia de uma string;
+Rotina para que se rebaixe a grafia de uma string;
 Rotina para que se lowercase uma string:
   Lance um subtexto sobre a string.
   Itere.
@@ -14239,6 +14245,12 @@ Rotina para que se uppercase o caractere depois de um índice e atribua it para u
   Atribua o conteúdo deste índice à string.
   Uppercase a string.
 
+Rotina para que se altere a grafia de uma string para letras maiúsculas;
+Rotina para que se mude a grafia de uma string para letras maiúsculas;
+Rotina para que se coloque a grafia de uma string em letras maiúsculas;
+Rotina para que se aumente a grafia de uma string;
+Rotina para que se sublime a grafia de uma string;
+Rotina para que se eleve a grafia de uma string;
 Rotina para que se uppercase uma string:
   Lance um subtexto sobre a string.
   Itere.
