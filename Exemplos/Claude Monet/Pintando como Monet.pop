@@ -277,7 +277,7 @@ Rotina para que se mova um percorredor (utilizando as diretrizes do Bing Imagens
     Adicione 1 para o caractere inicial deste segmento final deste percorredor.
   Reitere.
   Atribua "src=""" para uma string.
-  Adicione 5 para o caractere inicial deste segmento final [final] deste percorredor.
+  Adicione 5 para o caractere inicial deste segmento final deste percorredor.
   Posicione o segmento inicial deste percorredor sobre o segmento final deste percorredor.
   Mova o percorredor (usando diretrizes de elementos HTML).
 
