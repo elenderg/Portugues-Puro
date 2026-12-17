@@ -13271,6 +13271,9 @@ Rotina para que se remova toda a fita crepe;
 Rotina para que se remova a fita crepe:
   Exponha tudo.
 
+Rotina para que se expurgue os espaços circunstanciais de uma string;
+Rotina para que se apague os espaços circunstanciais de uma string;
+Rotina para que se elimine os espaços circunstanciais de uma string;
 Rotina para que se elimine os resíduos em uma string:
   Remova os caracteres ignoráveis no início desde a string.
   Remova algum caractere ignorável final desde a string.
