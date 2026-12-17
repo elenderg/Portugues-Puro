@@ -8145,7 +8145,7 @@ Função para que se determine se um percorredor está sobre ("de" como preposição)
 
 Função para que se determine se um percorredor está sobre alguma locução prepositiva:
   Preserve o percorredor.
-  Se o segmento inicial deste percorredor não for alguma locução prepositiva diga não.
+  Se o segmento inicial deste percorredor não for alguma locução prepositiva, diga não.
   Mova o percorredor (usando diretrizes de compilação).
   Se o segmento inicial deste percorredor for "de", diga sim.
   Se o segmento inicial deste percorredor for "do", diga sim.\ Se o segmento inicial deste percorredor for "do", atribua "o" para o segmento inicial deste percorredor original; diga sim.
