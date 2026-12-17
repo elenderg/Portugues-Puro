@@ -42,7 +42,7 @@ Rotina para que se crie o plano de fundo:
   Pinte a caixa desta tela com a cor branca e a cor branca.
   Atribua 0 para um contador.
   Itere.
-    Escolha aleatoriamente uma localização no interior de a caixa desta tela.
+    Escolha aleatoriamente uma localização no interior dessa caixa desta tela.
     Escolha aleatoriamente uma cor entre a cor cinza claríssimo e a cor branca.
     Pincele a cor sobre a localização.
     Adicione 1 para o contador.
@@ -103,7 +103,7 @@ Rotina para que se exiba os componentes e atualize a tela:
 
 Rotina para que se pinte a caixa de status:
   Pinte a caixa desta caixa de status com a cor preta e a cor cinza claro.
-  Pinte a string desta caixa de status no centro de a caixa desta caixa de status com a cor preta.
+  Pinte a string desta caixa de status no centro dessa caixa desta caixa de status com a cor preta.
 
 Rotina para que se pinte uma string em uma caixa no centro:
   Pinte a string na caixa usando "centralizado".
@@ -328,7 +328,7 @@ Rotina para que se conclua uma obra de arte:
   Pinte a imagem.
   Atribua 0 para um contador.
   Itere.
-    Escolha aleatoriamente um localização nas proximidades de a caixa desta imagem.
+    Escolha aleatoriamente um localização nas proximidades dessa caixa desta imagem.
     Misture uma cor usando o localização.
     Pincele a cor sobre o localização.
     Adicione 1 para o contador.
@@ -345,7 +345,7 @@ Rotina para que se determine se uma obra de arte está concluída:
 Rotina para que se escolha aleatoriamente uma localização nas proximidades de uma caixa:
   Preserve a caixa.
   Recue a caixa usando 8 pixels.
-  Escolha aleatoriamente a localização no interior de a caixa. \ noodle
+  Escolha aleatoriamente a localização no interior dessa caixa. \ noodle
 
 Rotina para que se misture uma cor usando um localização:
   Obtenha o cor usando o localização.
