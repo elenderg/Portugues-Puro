@@ -2500,8 +2500,8 @@ Função para que se determine se um par de números é menor do que um segundo par 
   Diga sim.
 
 Rotina para que se obtenha o Número Identificador do Fluxo de Entrada Padrão:
-  Chame a função "GetStdHandle" da biblioteca "kernel32.dll" com
-  \Processe "kernel32.dll" "GetStdHandle" com 
+  \Chame a função "GetStdHandle" da biblioteca "kernel32.dll" com
+  Chame a função "GetStdHandle" da biblioteca "kernel32.dll" com 
     O STD_INPUT_HANDLE [nStdHandle = STD_INPUT_HANDLE]
     Solicitando o Número Identificador do Fluxo de Entrada Padrão.
   Se o Número Identificador do Fluxo de Entrada Padrão for a INVALID_HANDLE_VALUE,
@@ -2516,14 +2516,14 @@ Rotina para que se prepare o Console:
   Obtenha o Modo do Console.
 
 Rotina para que se defina o CodePage do Console:
-  Processe "kernel32.dll" "SetConsoleOutputCP" com 
+  Chame a função "SetConsoleOutputCP" da biblioteca "kernel32.dll" com 
     O codepage 
     Retornando um número denominado status de erro.
   Se o status de erro for 0 [NULL], 
     Escreva "Erro ao definir o CodePage do Console para STDOUT." junto com o texto CRLF para STDOUT.  
 
 Rotina para que se obtenha o modo do console:
-  Processe "kernel32.dll" "GetConsoleMode" com
+  Chame a função "GetConsoleMode" da biblioteca "kernel32.dll" com
     O número identificador do fluxo de entrada padrão e
     O endereçamento dum número denominado modo do console
     Retornando um status de erro.
@@ -2544,7 +2544,7 @@ Rotina para que se leia um trecho desde a STDIN:
   \Atribua "" para o trecho.
   Preencha o trecho com o caractere NULL usando 256.
   \Anexe o caractere NULL após o trecho.
-  Processe "kernel32.dll" "ReadFile" com
+  Chame a função "ReadFile" da biblioteca "kernel32.dll" com
     O número identificador do fluxo de entrada padrão [hFile] e
     O caractere inicial deste trecho [lpBuffer] e
     256 [nNumberOfBytesToRead] e 
@@ -2788,7 +2788,7 @@ Rotina para que se multiplique um número por uma fração;
 Rotina para que se redimensione proporcionalmente um número usando uma proporção;
 Rotina para que se redimensione proporcionalmente um número usando uma fração:
   Se o denominador desta fração for 0, retorne.
-  Processe "kernel32.dll" "MulDiv" com
+  Chame a função "MulDiv" da biblioteca "kernel32.dll" com
   \ Multiplica dois valores de 32 bits e, em seguida, divide o resultado de 64 bits por um terceiro valor de 32 bits.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-muldiv
     O número [nNumber]
@@ -2926,7 +2926,7 @@ Rotina para que se ajuste uma imagem (extraindo as caixas do gpBitmap):
 
 Rotina para que se ajuste espaçamento da fonte usando uma string:
   Se o contexto do dispositivo atual não for a área de impressão, retorne.
-  Processe "gdi32.dll" "SetTextCharacterExtra" com
+  Chame a função "SetTextCharacterExtra" da biblioteca "gdi32.dll" com
   \ Define o espaçamento entre caracteres
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-settextcharacterextra
     A área de impressão [hDC]
@@ -2935,7 +2935,7 @@ Rotina para que se ajuste espaçamento da fonte usando uma string:
   Se o status de erro for -2147483648 [0x80000000],
     Escreva "Erro ao invocar a Função SetTextCharacterExtra (gdi32.dll)" junto com o texto CRLF para StdOut;
     Retorne.
-  Processe "gdi32.dll" "GetCurrentObject" com
+  Chame a função "GetCurrentObject" da biblioteca "gdi32.dll" com
   \ Retorna um identificador para o objeto
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getcurrentobject
     A área de impressão [hDC]
@@ -2946,7 +2946,7 @@ Rotina para que se ajuste espaçamento da fonte usando uma string:
     " A Função GetCurrentObject (gdi32.dll) retornou NULL." 
     junto com o texto CRLF para StdOut;
     Retorne.
-  Processe "gdi32.dll" "SelectObject" com
+  Chame a função "SelectObject" da biblioteca "gdi32.dll" com
   \ Seleciona um objeto no contexto de dispositivo (DC) especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-selectobject
     O contexto de dispositivo de memória [hDC]
@@ -2958,7 +2958,7 @@ Rotina para que se ajuste espaçamento da fonte usando uma string:
   Se o novo número for 1 [NULLREGION],
     Escreva "Aviso: A Função SelectObject (gdi32.dll) retornou NULLREGION. A região selecionada não contém dados." junto com o texto CRLF para StdOut.
   Obtenha uma largura usando a string e o contexto de dispositivo de memória.
-  Processe "gdi32.dll" "SelectObject" com
+  Chame a função "SelectObject" da biblioteca "gdi32.dll" com
     O contexto de dispositivo de memória [hDC]
     e O null número da fonte [h]
     retornando o novo número.
@@ -2969,7 +2969,7 @@ Rotina para que se ajuste espaçamento da fonte usando uma string:
     Escreva "Falha ao restaurar a fonte original no contexto do dispositivo. A Função SelectObject (gdi32.dll) retornou NULL. A região restaurada está vazia." junto com o texto CRLF para StdOut.
   Obtenha uma segunda largura usando a string e a área de impressão.
   Atribua a largura menos a segunda largura dividido pela quantidade de caracteres desta string para um número.
-  Processe "gdi32.dll" "SetTextCharacterExtra" com 
+  Chame a função "SetTextCharacterExtra" da biblioteca "gdi32.dll" com 
     A área de impressão [hDC] 
     e O número
     retornando o status de erro.
@@ -2981,7 +2981,7 @@ Rotina para que se alinhe uma caixa de texto usando um alinhamento:
   Atribua o alinhamento ao alinhamento desta caixa de texto.
 
 \Rotina para que se retorne um status de erro:
-  \Processe "kernel32.dll" "GetLastError" retornando o status de erro.
+  \Chame a função "GetLastError" da biblioteca "kernel32.dll" retornando o status de erro.
 
 \ Proposta:Rotina para que se (adicione/insira/acrescente/posponha//etc) um trecho (para/em) [o (fim/final) de]  um arquivo;
 \acrescente
@@ -3010,7 +3010,7 @@ Rotina para que se inclua um trecho no final de um arquivo;
 \posponha
 Rotina para que se posponha um trecho para um arquivo:
   Limpe o erro do fluxo de entrada/saída.
-  Processe "kernel32.dll" "SetFilePointer" com
+  Chame a função "SetFilePointer" da biblioteca "kernel32.dll" com
   \ Armazena o ponteiro do arquivo em dois valores LONG.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-setfilepointer
   O arquivo [hFile]
@@ -3022,7 +3022,7 @@ Rotina para que se posponha um trecho para um arquivo:
     Atribua "Erro na função 'SetFilePointer'. Ocorreu um erro na hora de posicionar o ponteiro do arquivo." ao erro do fluxo de entrada/saída;
     Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut;
     Retorne.
-  Processe "kernel32.dll" "WriteFile" com
+  Chame a função "WriteFile" da biblioteca "kernel32.dll" com
   \ Grava dados no arquivo ou dispositivo de entrada / saída (E/S) especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-writefile
     O arquivo [hFile] e
@@ -3319,7 +3319,7 @@ Rotina para que se associe um ponteiro usando um número denominado quantidade de
     Retorne.
   Preserve a quantidade de bytes.
   Arredonde a quantidade de bytes para cima usando a próxima potência de dois.
-  Processe "kernel32.dll" "HeapAlloc" com
+  Chame a função "HeapAlloc" da biblioteca "kernel32.dll" com
   \ Aloca um bloco de memória de um heap.
   \ Documentação: ->  https://learn.microsoft.com/pt-br/windows/win32/api/heapapi/nf-heapapi-heapalloc
     O endereço heap [hHeap]
@@ -3367,7 +3367,7 @@ Rotina para que se reproduza um bipe;
 Rotina para que se bipe;
 Rotina para que se emita um bipe:
   Atribua 0 ao bipe.
-  Processe "user32.dll" "MessageBeep" com
+  Chame a função "MessageBeep" da biblioteca "user32.dll" com
   \ Reproduz um som waveform
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-messagebeep
   O bipe [uType]\O valor 0 é o som especificado como o som Beep padrão do Windows.
@@ -3375,7 +3375,7 @@ Rotina para que se emita um bipe:
   Se o número for 0 [NULL],
     Escreva "Erro ao invocar a função MessageBeep (user32.dll). Para obter informações de erro estendidas, chame GetLastError." junto com o texto CRLF para StdOut;
     Retorne.
-  Processe "user32.dll" "MessageBeep" com o bipe retornando o número.
+  Chame a função "MessageBeep" da biblioteca "user32.dll" com o bipe retornando o número.
   Se o número for 0 [NULL],
     Escreva "Erro ao invocar a função MessageBeep (user32.dll). Para obter informações de erro estendidas, chame GetLastError." junto com o texto CRLF para StdOut;
     Retorne.
@@ -3393,7 +3393,7 @@ Rotina para que se inicie a impressão:
   Inicialize a área de impressão.
   Atribua a magnitude dum DOCINFO ao cbSize deste DOCINFO.
   Atribua o caractere inicial deste nome deste módulo ao lpszDocName deste DOCINFO.
-  Processe "gdi32.dll" "StartDocA" com
+  Chame a função "StartDocA" da biblioteca "gdi32.dll" com
   \ Inicia uma nova impressão.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-startdoca
     A área de impressão [hDC]
@@ -3427,7 +3427,7 @@ Rotina para que se avance um percorredor por um número:
   Adicione o número para o caractere inicial deste segmento final deste percorredor.
 
 Rotina para que se assobie:
-  Processe "kernel32.dll" "Beep" com
+  Chame a função "Beep" da biblioteca "kernel32.dll" com
   \ Gera tons simples no alto-falante.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/utilapiset/nf-utilapiset-beep
     220 [dwFreq]
@@ -3716,7 +3716,7 @@ Rotina para que se limpe uma word:
   Atribua 0 para a word.
 
 Rotina para que se feche um arquivo:
-  Processe "kernel32.dll" "CloseHandle" com
+  Chame a função "CloseHandle" da biblioteca "kernel32.dll" com
   \ Invalida um identificador de um objeto aberto.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/handleapi/nf-handleapi-closehandle
   O arquivo. [hObject]
@@ -3789,7 +3789,7 @@ Rotina para que se compativelmente gerencie as mensagens do Windows usando uma j
     Atribua 0 para EAX;
     Retorne.
   [Caso o valor da mensagem seja outro:]
-  Processe "user32.dll" "DefWindowProcA" com
+  Chame a função "DefWindowProcA" da biblioteca "user32.dll" com
   \Chama o procedimento de janela padrão para  processamento das mensagens de janela que um aplicativo não processa.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-defwindowproca
     A janela do programa [hWnd]
@@ -3798,28 +3798,28 @@ Rotina para que se compativelmente gerencie as mensagens do Windows usando uma j
     e O lParam. [lParam]
 
 Rotina para que se compativelmente aguarde por um ponteiro de processo:
-  Processe "kernel32.dll" "WaitForSingleObject" com
+  Chame a função "WaitForSingleObject" da biblioteca "kernel32.dll" com
   \ Espera até que o objeto esteja no estado sinalizado ou o intervalo de tempo delimite expire.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject
     O conteúdo deste ponteiro de processo [hHandle]
     e -1. [dwMilliseconds]
-  Processe "kernel32.dll" "CloseHandle" com
+  Chame a função "CloseHandle" da biblioteca "kernel32.dll" com
   \ Fecha um identificador de objeto aberto.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/handleapi/nf-handleapi-closehandle
     O conteúdo deste ponteiro de processo. [hObject]
   Atribua 0 ao conteúdo deste ponteiro de processo.
-  Processe "user32.dll" "GetForegroundWindow" \ Recupera um identificador para a janela do primeiro plano (a janela com a qual o usuário está trabalhando atualmente).
+  Chame a função "GetForegroundWindow" da biblioteca "user32.dll" \ Recupera um identificador para a janela do primeiro plano (a janela com a qual o usuário está trabalhando atualmente).
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-getforegroundwindow
   Retornando uma janela do programa.
   Se a janela do programa for a janela principal do programa,
     Atribua 0 para EAX;
     Retorne.
-  Processe "user32.dll" "ShowWindow" com
+  Chame a função "ShowWindow" da biblioteca "user32.dll" com
   \ Define o estado de exibição da janela especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-showwindow
     A janela principal do programa [hWnd]
     e 6 [nCmdShow SW_MINIMIZE].
-  Processe "user32.dll" "ShowWindow" com
+  Chame a função "ShowWindow" da biblioteca "user32.dll" com
     A janela principal do programa [hWnd]
     e 9 [nCmdShow SW_RESTORE].
   Atribua 0 para EAX. \ Abre o valor de retorno da thread
@@ -3902,7 +3902,7 @@ Rotina para que se converta uma cor para um código da cor:
   Delimite a luminosidade desta cor para 1 e 239.
   Redimensione proporcionalmente a matiz desta cor usando 240/3600.
   Delimite a matiz desta cor para 1 e 239.
-  Processe "shlwapi.dll" "ColorHLSToRGB" com
+  Chame a função "ColorHLSToRGB" da biblioteca "shlwapi.dll" com
   \ Converte cores HLS para o formato RGB.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/shlwapi/nf-shlwapi-colorhlstorgb
     A matiz desta cor [wHue]
@@ -3915,7 +3915,7 @@ Rotina para que se converta uma cor para um espaço de cor RGB:
   Converta o código da cor para o espaço de cor RGB.
 
 Rotina para que se converta um código da cor para uma cor:
-  Processe "shlwapi.dll" "ColorRGBToHLS" com
+  Chame a função "ColorRGBToHLS" da biblioteca "shlwapi.dll" com
   \ Convert RGB p/ HSL
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/shlwapi/nf-shlwapi-colorrgbtohls
     O código da cor e [clrRGB]
@@ -3943,7 +3943,7 @@ Rotina para que se converta um código da cor para um espaço de cor RGB:
 
 Rotina para que se converta um filetime para uma string:
   Limpe a string.
-  Processe "kernel32.dll" "FileTimeToSystemTime" com
+  Chame a função "FileTimeToSystemTime" da biblioteca "kernel32.dll" com
   \ Converte a hora do arquivo em formato de hora do sistema. (UTC).
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/timezoneapi/nf-timezoneapi-filetimetosystemtime
     O endereçamento deste filetime [*lpFileTime]
@@ -3968,7 +3968,7 @@ Rotina para que se converta um sinalizador para um texto hexadecimal:
 Rotina para que se converta uma fonte para um número da fonte:
   Preserve a fonte.
   Anexe o caractere NULL após o nome desta fonte.
-  Processe "gdi32.dll" "CreateFontA" com
+  Chame a função "CreateFontA" da biblioteca "gdi32.dll" com
   \ Cria uma fonte lógica com as características especificadas.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-createfonta
    - A altura desta fonte vezes 3 dividido por 4 [cHeight] \ × ÷
@@ -4037,7 +4037,7 @@ Rotina para que se converta um lParam para uma tecla:
   Desloque a tecla 16 bits para a direita .
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/inputdev/virtual-key-codes
   Conjuncione logicamente a tecla com 255. \11111111 ou FF
-  Processe "user32.dll" "MapVirtualKeyA" com
+  Chame a função "MapVirtualKeyA" da biblioteca "user32.dll" com
   \ Mapeia um código de tecla virtual em um código de varredura e vice-versa
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-mapvirtualkeya
     A tecla [uCode]
@@ -4331,7 +4331,7 @@ Rotina para que se converta uma string para umas linhas de texto:
 
 Rotina para que se converta uma string para um UUID:
   Converta a string para uma string de caracteres amplos e anexe o caractere NULL nela.
-  Processe "ole32.dll" "CLSIDFromString" com
+  Chame a função "CLSIDFromString" da biblioteca "ole32.dll" com
   \Converte uma string gerada pela função StringFromCLSID de volta pro CLSID original.
   \ Documentação https://learn.microsoft.com/pt-br/windows/win32/api/combaseapi/nf-combaseapi-clsidfromstring
     O caractere inicial desta string de caracteres amplos [lpsz] \A representação da seqüência de caracteres do CLSID.
@@ -4359,7 +4359,7 @@ Rotina para que se converta uma URL para uma URL simplificada:
   Atribua 1 ao dwHostNameLength destes URL_COMPONENTS.
   Atribua 1 ao dwUrlPathLength destes URL_COMPONENTS.
   Atribua 1 ao dwExtraInfoLength destes URL_COMPONENTS.
-  Processe "wininet.dll" "InternetCrackUrlA" com
+  Chame a função "InternetCrackUrlA" da biblioteca "wininet.dll" com
   \ Divide uma URL em suas partes componentes.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wininet/nf-wininet-internetcrackurla
     O caractere inicial desta URL [lpszUrl]
@@ -4396,7 +4396,7 @@ Rotina para que se copie um gpBitmap Para um segundo gpBitmap: \verificar
   Se o gpBitmap for inexistente,
     Esvazie o segundo gpBitmap;
     Retorne.
-  Processe "gdiplus.dll" "GdipCloneBitmapAreaI" com
+  Chame a função "GdipCloneBitmapAreaI" da biblioteca "gdiplus.dll" com
   \ Cria um clone de um objeto Bitmap a partir das coordenadas e formato especificados
   \ Documentação: ->https://learn.microsoft.com/pt-br/windows/win32/api/gdiplusheaders/nf-gdiplusheaders-bitmap-clone(int_int_int_int_pixelformat)
     0 [x] \ A coordenada x do canto superior esquerdo do retângulo deste bitmap
@@ -4492,7 +4492,7 @@ Rotina para que se copie uns vértices Para uns segundo vértices:
 Rotina para que se crie o identificador de conexão de uma requisição WinHTTP usando uma URL simplificada:
   Se a requisição WinHTTP for inexistente, retorne.
   Converta o nome de host desta URL simplificada para uma string de caracteres amplos denominada nome amplificado do host e anexe o caractere NULL nela.
-  Processe "winhttp.dll" "WinHttpConnect" com
+  Chame a função "WinHttpConnect" da biblioteca "winhttp.dll" com
   \ Especifica o servidor de uma solicitação HTTP e retorna um identificador HINTERNET de uma sessão HTTP do destino inicial
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/WinHTTP/nf-WinHTTP-winhttpconnect
     O número identificador de sessão desta requisição WinHTTP [hSession]
@@ -4531,7 +4531,7 @@ Rotina para que se crie uma sessão criptografada com uma palavra-passe:
   Aloque memória para a Sessão Criptografada.
   Atribua "Microsoft Enhanced Cryptographic Provider v1.0" ao nome do provedor criptográfico. [MS_ENHANCED_PROV]
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/seccertenroll/cryptoapi-cryptographic-service-providers
-  Processe "advapi32.dll" "CryptAcquireContextA" com
+  Chame a função "CryptAcquireContextA" da biblioteca "advapi32.dll" com
   \ Adquire um contêiner de chave específica a partir do provedor de serviços criptográficos (CSP).
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-cryptacquirecontexta
     O endereçamento deste hCryptProv desta Sessão Criptografada [*phProv]
@@ -4545,7 +4545,7 @@ Rotina para que se crie uma sessão criptografada com uma palavra-passe:
     Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut;
     Destrua a Sessão Criptografada;
     Retorne.
-  Processe "advapi32.dll" "CryptCreateHash" com
+  Chame a função "CryptCreateHash" da biblioteca "advapi32.dll" com
   \ Inicializa o hash de um fluxo de dados.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-cryptcreatehash
     O hCryptProv desta Sessão Criptografada [hProv]
@@ -4559,7 +4559,7 @@ Rotina para que se crie uma sessão criptografada com uma palavra-passe:
     Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut;
     Destrua a Sessão Criptografada;
     Retorne.
-  Processe "advapi32.dll" "CryptHashData" com
+  Chame a função "CryptHashData" da biblioteca "advapi32.dll" com
   \ Adiciona dados para um hash.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-crypthashdata
     O hCryptHash desta Sessão Criptografada [hHash]
@@ -4572,7 +4572,7 @@ Rotina para que se crie uma sessão criptografada com uma palavra-passe:
     Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut;
     Destrua a Sessão Criptografada;
     Retorne.
-  Processe "advapi32.dll" "CryptDeriveKey" com
+  Chame a função "CryptDeriveKey" da biblioteca "advapi32.dll" com
   \ Gera chaves de sessão criptográficas
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-cryptderivekey
     O hCryptProv desta Sessão Criptografada [hProv]
@@ -4623,7 +4623,7 @@ Rotina para que se crie umas larguras de fonte usando uma fonte:
   Associe o data destas larguras de fonte usando a contagem destas larguras de fonte vezes a magnitude dum número.
   Crie o número da fonte desse contexto de dispositivo de memória usando a fonte.  
   Associe um endereço do ABC denominado original endereço do ABC usando 256 vezes a magnitude dum ABC.
-  Processe "gdi32.dll" "GetCharABCWidthsA" com
+  Chame a função "GetCharABCWidthsA" da biblioteca "gdi32.dll" com
   \ Recupera as larguras de caracteres de uma fonte
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getcharabcwidthsa
     O contexto de dispositivo de memória [hDC]
@@ -4654,7 +4654,7 @@ Rotina para que se crie umas larguras de fonte usando uma fonte e uma string:
   Atribua a quantidade de caracteres desta string ao nglyphs destes GcpResults.
   Associe o lpDX destes GcpResults usando a quantidade de caracteres desta string vezes a magnitude dum número.
   Crie o número da fonte desse contexto de dispositivo de memória usando a fonte.
-  Processe "gdi32.dll" "GetCharacterPlacementA" com
+  Chame a função "GetCharacterPlacementA" da biblioteca "gdi32.dll" com
   \ Recupera informações sobre uma string ASCII
   \ https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getcharacterplacementa
   \ Função substituída pela funcionalidade do módulo Uniscribe. Consulte https://learn.microsoft.com/pt-br/windows/desktop/Intl/uniscribe
@@ -4669,28 +4669,28 @@ Rotina para que se crie umas larguras de fonte usando uma fonte e uma string:
 
 Rotina para que se crie um gpBitmap usando um trecho:
   Limpe o erro do fluxo de entrada/saída.
-  Processe "kernel32.dll" "GlobalAlloc" com
+  Chame a função "GlobalAlloc" da biblioteca "kernel32.dll" com
   \ Aloca a partir do heap um número especificado de bytes
  \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globalalloc
     2 [uFlags GMEM_MOVEABLE]
     e A quantidade de caracteres deste trecho [dwBytes]
   Retornando um número identificador.
-  Processe "kernel32.dll" "GlobalLock" com
+  Chame a função "GlobalLock" da biblioteca "kernel32.dll" com
   \ Bloqueia um objeto de memória global
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globallock
     O número identificador [hMem]
   Retornando um ponteiro.
   Copie bytes desde o caractere inicial deste trecho para o ponteiro pela quantidade de caracteres deste trecho.
-  Processe "kernel32.dll" "GlobalUnlock" com  \Diminui a contagem de bloqueios associada para um objeto de memória
+  Chame a função "GlobalUnlock" da biblioteca "kernel32.dll" com  \Diminui a contagem de bloqueios associada para um objeto de memória
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globalunlock
     O número identificador. [hMem]
-  Processe "ole32.dll" "CreateStreamOnHGlobal" com
+  Chame a função "CreateStreamOnHGlobal" da biblioteca "ole32.dll" com
   \A função CreateStreamOnHGlobal cria um objeto de fluxo
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/combaseapi/nf-combaseapi-createstreamonhglobal
     O número identificador [hGlobal]
     e 1 [fDeleteOnRelease = TRUE]
     e O endereçamento dum IStream. [*ppstm]
-  Processe "gdiplus.dll" "GdipCreateBitmapFromStream" com
+  Chame a função "GdipCreateBitmapFromStream" da biblioteca "gdiplus.dll" com
   \Cria um objeto Bitmapbaseado em um um stream.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/objidl/nn-objidl-istream
   \ https://learn.microsoft.com/pt-br/windows/win32/api/gdiplusheaders/nf-gdiplusheaders-bitmap-bitmap(istream_bool)
@@ -4704,12 +4704,12 @@ Rotina para que se crie um gpBitmap usando um trecho:
   Processe o Release deste VTable deste IStream com o IStream. \ monet
 
 Rotina para que se crie um GpImageAttributes (escala de cinza):
-  Processe "gdiplus.dll" "GdipCreateImageAttributes" com
+  Chame a função "GdipCreateImageAttributes" da biblioteca "gdiplus.dll" com
   \ Contém informações sobre como as cores de bitmap e metarquivo são manipuladas durante a renderização.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/gdiplus/-gdiplus-imageattributes-flat
   \ https://learn.microsoft.com/pt-br/windows/win32/api/gdiplusimageattributes/nl-gdiplusimageattributes-imageattributes
     O endereçamento destes GpImageAttributes. [**imageattr]
-  Processe "gdiplus.dll" "GdipSetImageAttributesColorMatrix" com
+  Chame a função "GdipSetImageAttributesColorMatrix" da biblioteca "gdiplus.dll" com
     O GpImageAttributes [ imageattr]
    e 0 [tipo = ColorAdjustTypeDefault]
    e 1 [enableFlag]
@@ -4720,11 +4720,12 @@ Rotina para que se crie um GpImageAttributes (escala de cinza):
 Rotina para que se crie o hBrush de um canvas usando uma cor:
   Converta a cor para um código da cor.
   Se a cor for clear, atribua o null hBrush para um hBrush.
-  Se a cor não for clear, Processe "gdi32.dll" "CreateSolidBrush" com   \ Cria um pincel usando a cor
+  Se a cor não for clear, 
+    Chame a função "CreateSolidBrush" da biblioteca "gdi32.dll" com   \ Cria um pincel usando a cor
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-createsolidbrush
     O código da cor [color]
   Retornando o hBrush.
-  Processe "gdi32.dll" "SelectObject" com
+  Chame a função "SelectObject" da biblioteca "gdi32.dll" com
   \ Seleciona um objeto no contexto de dispositivo (DC) especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-selectobject
     O canvas [hDC]
@@ -4732,7 +4733,7 @@ Rotina para que se crie o hBrush de um canvas usando uma cor:
 
 Rotina para que se crie o número da fonte de um canvas usando uma fonte:
   Converta a fonte para um número da fonte.
-  Processe "gdi32.dll" "SelectObject" com
+  Chame a função "SelectObject" da biblioteca "gdi32.dll" com
     O canvas [hDC]
     e O número da fonte. [h]
 
@@ -4741,14 +4742,14 @@ Rotina para que se crie o hPen de um canvas usando uma cor:
   Se a cor estiver clear, atribua o null hPen para um hPen.
   Atribua a quantidade de twips/pixel vezes o grossura da canetinha para um número.
   Se o canvas for a área de impressão, atribua 1 pixel vezes o grossura da canetinha ao número.
-  Se a cor não estiver clear, Processe "gdi32.dll" "CreatePen" com
+  Se a cor não estiver clear, Chame a função "CreatePen" da biblioteca "gdi32.dll" com
   \A função CreatePen cria uma caneta
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-createpen
     0 [iStyle = PS_SOLID]
     e O número [cWidth]
     e O código da cor [color]
   Retornando o hPen.
-  Processe "gdi32.dll" "SelectObject" com
+  Chame a função "SelectObject" da biblioteca "gdi32.dll" com
     O canvas [hDC]
     e O hPen. [h]
 
@@ -4756,11 +4757,11 @@ Rotina para que se crie uma hRgn usando uma caixa:
   \ hRgn = número identificador da região que será desenhada na tela
   Preserve a caixa.
   Adicione a quantidade de twips/pixel para o canto inferior direito desta caixa.
-  Processe "gdi32.dll" "BeginPath" com
+  Chame a função "BeginPath" da biblioteca "gdi32.dll" com
   \ Começa um caminho no contexto de dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-beginpath
     O contexto do dispositivo atual.[hDC]
-  Processe "gdi32.dll" "Rectangle" com
+  Chame a função "Rectangle" da biblioteca "gdi32.dll" com
   \ Desenha um retângulo.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-rectangle
     O contexto do dispositivo atual [hDC]
@@ -4768,11 +4769,11 @@ Rotina para que se crie uma hRgn usando uma caixa:
     e A coordenada Y1 desta caixa
     e A coordenada X2 desta caixa
     e A coordenada Y2 desta caixa.
-  Processe "gdi32.dll" "EndPath" com
+  Chame a função "EndPath" da biblioteca "gdi32.dll" com
   \ Termina caminho e seleciona o caminho definido pelo suporte no contexto de dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-endpath
     O contexto do dispositivo atual. [hDC]
-  Processe "gdi32.dll" "PathToRegion" com
+  Chame a função "PathToRegion" da biblioteca "gdi32.dll" com
   \ Cria uma região do caminho que é selecionado no contexto de dispositivo especificado.
   \ Documentação: ->  https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-pathtoregion
     O contexto do dispositivo atual [hDC]
@@ -4780,9 +4781,9 @@ Rotina para que se crie uma hRgn usando uma caixa:
 
 Rotina para que se crie uma hRgn usando uma elipse:
   Atribua a caixa desta elipse para uma caixa.
-  Processe "gdi32.dll" "BeginPath" com
+  Chame a função "BeginPath" da biblioteca "gdi32.dll" com
     O contexto do dispositivo atual.[hDC]
-  Processe "gdi32.dll" "Ellipse" com
+  Chame a função "Ellipse" da biblioteca "gdi32.dll" com
   \ Desenha uma elipse.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-ellipse
     O contexto do dispositivo atual [hDC]
@@ -4790,9 +4791,9 @@ Rotina para que se crie uma hRgn usando uma elipse:
     e A coordenada Y1 desta caixa
     e A coordenada X2 desta caixa
     e A coordenada Y2 desta caixa.
-  Processe "gdi32.dll" "EndPath" com
+  Chame a função "EndPath" da biblioteca "gdi32.dll" com
     O contexto do dispositivo atual. [hDC]
-  Processe "gdi32.dll" "PathToRegion" com
+  Chame a função "PathToRegion" da biblioteca "gdi32.dll" com
     O contexto do dispositivo atual [hDC]
    Retornando o hRgn.
 
@@ -4802,13 +4803,13 @@ Rotina para que se crie uma hRgn usando um polígono:
     Retorne.
   [Caso o polígono exista, então:]
   Crie uma série de vértices usando os vértices deste polígono.
-  Processe "gdi32.dll" "LPtoDP" com
+  Chame a função "LPtoDP" da biblioteca "gdi32.dll" com
   \ Converte coordenadas lógicas em coordenadas de dispositivo.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-lptodp
     O contexto do dispositivo atual [hDC]
     e O ponteiro da localização desta série de vértices [lppt]
     e A quantidade de vértices desta série de vértices. [c]
-  Processe "gdi32.dll" "CreatePolygonRgn" com
+  Chame a função "CreatePolygonRgn" da biblioteca "gdi32.dll" com
   \ Cria uma região poligonal.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-createpolypolygonrgn
     O ponteiro da localização desta série de vértices  [*pptl]
@@ -4823,9 +4824,9 @@ Rotina para que se crie uma hRgn usando uma caixa arredondada:
     Retorne.
   Atribua a caixa arredondada para uma caixa.
   Atribua o raio desta caixa arredondada vezes 2 para um diâmetro.
-  Processe "gdi32.dll" "BeginPath" com
+  Chame a função "BeginPath" da biblioteca "gdi32.dll" com
     O contexto do dispositivo atual.[hDC]
-  Processe "gdi32.dll" "RoundRect" com
+  Chame a função "RoundRect" da biblioteca "gdi32.dll" com
   \ Desenha um retângulo com cantos arredondados.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-roundrect
     O contexto do dispositivo atual [hDC]
@@ -4835,9 +4836,9 @@ Rotina para que se crie uma hRgn usando uma caixa arredondada:
     e A coordenada Y2 desta caixa
     e O diâmetro [width]
     e O diâmetro. [height]
-  Processe "gdi32.dll" "EndPath" com
+  Chame a função "EndPath" da biblioteca "gdi32.dll" com
     O contexto do dispositivo atual. [hDC]
-  Processe "gdi32.dll" "PathToRegion" com
+  Chame a função "PathToRegion" da biblioteca "gdi32.dll" com
     O contexto do dispositivo atual [hDC]
    Retornando o hRgn.
 
@@ -4856,7 +4857,7 @@ Rotina para que se crie o dicionário léxico:
 Rotina para que se crie o número identificador de abertura de uma requisição WinHTTP:
   Se a requisição WinHTTP for inexistente, retorne.
   Converta o nome deste módulo para uma string de caracteres amplos denominada nome amplificado e anexe o caractere NULL nela.
-  Processe "winhttp.dll" "WinHttpOpen" com
+  Chame a função "WinHttpOpen" da biblioteca "winhttp.dll" com
   \ Inicializao uso de funções WinHTTP
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/nf-winhttp-winhttpopen
     O caractere inicial deste nome amplificado [pszAgentW]
@@ -4882,7 +4883,7 @@ Rotina para que se crie um endereço completo no sistema de arquivos (pasta):
   Preserve o endereço completo.
   Remova alguma barra invertida final desde o endereço completo.
   Anexe o caractere NULL após o endereço completo.
-  Processe "kernel32.dll" "CreateDirectoryA" com   \Cria um novo diretório/pasta.
+  Chame a função "CreateDirectoryA" da biblioteca "kernel32.dll" com   \Cria um novo diretório/pasta.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-createdirectorya
     O caractere inicial deste endereço completo [lpPathName]
   \Para obter mais informações, consulte https://learn.microsoft.com/pt-br/windows/desktop/FileIO/naming-a-file
@@ -4897,7 +4898,7 @@ Rotina para que se crie um endereço completo no sistema de arquivos (pasta):
 Rotina para que se crie um endereço completo no sistema de arquivos (arquivo):
   Preserve o endereço completo.
   Anexe o caractere NULL após o endereço completo.
-  Processe "kernel32.dll" "CreateFileA" com
+  Chame a função "CreateFileA" da biblioteca "kernel32.dll" com
   \Cria ou abre um arquivo ou dispositivo de E/S.
   \ https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-createfilea
     O caractere inicial deste endereço completo [lpFileName]
@@ -4915,7 +4916,7 @@ Rotina para que se crie um endereço completo no sistema de arquivos (arquivo):
     \  https://learn.microsoft.com/pt-br/windows/desktop/FileIO/file-attribute-constants
     e 0 [hTemplateFile]
   Retornando um número identificador.
-  Processe "kernel32.dll" "CloseHandle" com
+  Chame a função "CloseHandle" da biblioteca "kernel32.dll" com
   \Fecha um identificador de objeto
   \ https://learn.microsoft.com/pt-br/windows/win32/api/handleapi/nf-handleapi-closehandle
     O número identificador. [hObject]
@@ -4964,7 +4965,7 @@ Rotina para que se crie o número identificador da requisição de uma requisição W
   Converta "POST" para uma string de caracteres amplos denominado comando POST e anexe o caractere NULL nela.
   Se o nome do protocolo desta URL simplificada for "https", 
     Atribua 8388608 [WINHTTP_FLAG_SECURE] para um número denominado número seguro.
-  Processe "winhttp.dll" "WinHttpOpenRequest" com
+  Chame a função "WinHttpOpenRequest" da biblioteca "winhttp.dll" com
   \ Cria uma solicitação HTTP.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/nf-winhttp-winhttpopenrequest
     O número identificador de conexão desta requisição WinHTTP [hConnect]
@@ -4998,7 +4999,7 @@ Rotina para que se crie um soquete usando uma host string e um número de porta:
   Se o erro do fluxo de entrada/saída não estiver em branco, retorne.
   Atribua 2 [AF_INET ] ao SIn_Family deste SOCKADDR.
   Atribua o port ao SIn_Port deste SOCKADDR.
-  Processe "ws2_32.dll" "socket" com
+  Chame a função "socket" da biblioteca "ws2_32.dll" com
   \ Cria um soquete (encaixe/tomada) vinculado para um provedor de serviços de transporte específico.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winsock2/nf-winsock2-socket
     2 [af = AF_INET ]
@@ -5009,7 +5010,7 @@ Rotina para que se crie um soquete usando uma host string e um número de porta:
     Atribua "Erro na função socket (ws2_32.dll). O soquete retornado é inválido." ao erro do fluxo de entrada/saída;
     Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut;
     Retorne.
-  Processe "ws2_32.dll" "connect" com
+  Chame a função "connect" da biblioteca "ws2_32.dll" com
   \ Estabelece uma conexão com um soquete especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winsock2/nf-winsock2-connect
     O soquete [s]
@@ -5021,7 +5022,7 @@ Rotina para que se crie um soquete usando uma host string e um número de porta:
     Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut;
     Retorne.
   Atribua 30 segundos para um tempo limite de envio. \ timeout
-  Processe "ws2_32.dll" "setsockopt" com
+  Chame a função "setsockopt" da biblioteca "ws2_32.dll" com
   \ Define as opções do soquete.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winsock/nf-winsock-setsockopt
     O soquete [s]
@@ -5036,7 +5037,7 @@ Rotina para que se crie um soquete usando uma host string e um número de porta:
     Retorne.
   \ abra receba timeout 30 segundos
   Atribua 30 segundos para um tempo limite de recepção.
-  Processe "ws2_32.dll" "setsockopt" com
+  Chame a função "setsockopt" da biblioteca "ws2_32.dll" com
     O soquete [s]
     e 65535 [level]
     e 4102 [optname SO_RCVTIMEO  0x00001006]
@@ -5286,7 +5287,7 @@ Rotina para que se produza o relatório de informações usando um relatório:
   Preserve o relatório.
   Anexe o caractere NULL após o relatório.
   Atribua "Detalhes: " para um relatório de erros.
-  Processe "user32.dll" "MessageBoxA" com
+  Chame a função "MessageBoxA" da biblioteca "user32.dll" com
   \Exibe uma caixa de diálogo com uma mensagem
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-messageboxa
     0 [hWnd]
@@ -5784,7 +5785,7 @@ Função para que se determine se uma tecla está sendo pressionado; [ou botão do m
 Função para que se determine se uma tecla [específica] está sendo pressionada:
 \Se a tecla não estiver sendo pressionada, reitere.
 \If the key is not down, repeat.
-  Processe "user32.dll" "GetAsyncKeyState" com
+  Chame a função "GetAsyncKeyState" da biblioteca "user32.dll" com
   \ Determina se uma tecla está ativada ou desativada no momento em que a função é chamada e se a tecla foi pressionada após uma chamada anterior para GetAsyncKeyState.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-getasynckeystate
     A tecla [vKey] \ Consulte https://learn.microsoft.com/pt-br/windows/desktop/inputdev/virtual-key-codes
@@ -5814,7 +5815,7 @@ Rotina para que se aguarde sobre that there tecla com o ESC sobre it:
 \ To decide if a key was down:
 Função para que se determine se uma tecla está para baixo:
 \ foi pressionada \ estava pra baixo
-  Processe "user32.dll" "GetKeyState" com
+  Chame a função "GetKeyState" da biblioteca "user32.dll" com
   \Recupera o status da tecla virtual especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-getkeystate
     A tecla [nVirtKey]
@@ -5826,7 +5827,7 @@ Função para que se determine se uma tecla está para baixo:
 Função para que se determine se uma tecla está ligada;
 Função para que se determine se uma tecla está alternada;
 Função para que se determine se uma tecla está ativada:
-  Processe "user32.dll" "GetKeyState" com
+  Chame a função "GetKeyState" da biblioteca "user32.dll" com
     A tecla [nVirtKey]
   Retornando uma word.
   Atribua a word para um número.
@@ -5982,7 +5983,7 @@ Função para que se determine se um endereço completo é do tipo arquivo:
 Função para que se determine se um endereço completo está no sistema de arquivos:
   Preserve o endereço completo.
   Anexe o caractere NULL após o endereço completo.
-  Processe "kernel32.dll" "GetFileAttributesA" com
+  Chame a função "GetFileAttributesA" da biblioteca "kernel32.dll" com
   \Obtém atributos do sistema de arquivos para um arquivo ou diretório especificado.
   \ https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-getfileattributesa
     O caractere inicial deste endereço completo [lpFileName] \ Consulte https://learn.microsoft.com/pt-br/windows/desktop/FileIO/naming-a-file
@@ -5994,7 +5995,7 @@ Função para que se determine se um endereço completo está protegido contra grava
 Função para que se determine se um endereço completo é somente leitura:
   Preserve o endereço completo.
   Anexe o caractere NULL após o endereço completo.
-  Processe "kernel32.dll" "GetFileAttributesA" com
+  Chame a função "GetFileAttributesA" da biblioteca "kernel32.dll" com
     O caractere inicial deste endereço completo [lpFileName]
   Retornando um número.
   Conjuncione logicamente o número com 1 [FILE_ATTRIBUTE_READONLY].
@@ -6098,7 +6099,7 @@ Função para que se determine se uma localização está em uma elipse:
   Crie uma hRgn usando a elipse.
   Preserve a localização.
   Divida a localização pela quantidade de twips/pixel .
-  Processe "gdi32.dll" "PtInRegion" com
+  Chame a função "PtInRegion" da biblioteca "gdi32.dll" com
   \ Determina se o ponto especificado está dentro da região especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-ptinregion
     O hRgn [hrgn]
@@ -6117,21 +6118,21 @@ Função para que se determine se uma localização está em uma imagem:
 Função para que se determine se uma localização está em um polígono:
   Se o polígono for inexistente, diga não.
   Crie uma série de vértices usando os vértices deste polígono.
-  Processe "gdi32.dll" "CreatePolygonRgn" com
+  Chame a função "CreatePolygonRgn" da biblioteca "gdi32.dll" com
   \ Cria uma região poligonal.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-createpolypolygonrgn
     O ponteiro da localização desta série de vértices  [*pptl]
     e A quantidade de vértices desta série de vértices [cPoint]
     e 2 [iMode = WINDING] \ -> https://learn.microsoft.com/pt-br/windows/win32/gdi/images/csrgn-03.png
   Retornando uma hRgn.
-  Processe "gdi32.dll" "PtInRegion" com
+  Chame a função "PtInRegion" da biblioteca "gdi32.dll" com
   \Determina se o ponto especificado está dentro da região especificada.
   \ Documentação: ->  https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-ptinregion
     O hRgn [hrgn]
     e A coordenada X desta localização [x]
     e A coordenada Y desta localização [y]
   Retornando um número.
-  Processe "gdi32.dll" "DeleteObject" com
+  Chame a função "DeleteObject" da biblioteca "gdi32.dll" com
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-deleteobject
     O hRgn. [ho]
   Destrua a série de vértices.
@@ -6151,7 +6152,7 @@ Função para que se determine se uma localização está em uma caixa arredondada:
   Atribua o raio desta caixa arredondada vezes 2 para um diâmetro.
   Atribua o diâmetro para uma largura.
   Atribua o diâmetro para uma altura.
-  Processe "gdi32.dll" "CreateRoundRectRgn" com
+  Chame a função "CreateRoundRectRgn" da biblioteca "gdi32.dll" com
   \ Cria uma região retangular com cantos arredondados.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-createroundrectrgn
     A coordenada X1 desta caixa arredondada [x1]
@@ -6161,14 +6162,14 @@ Função para que se determine se uma localização está em uma caixa arredondada:
     e A largura [w]
     e A altura [h]
   Retornando uma hRgn.
-  Processe "gdi32.dll" "PtInRegion" com
+  Chame a função "PtInRegion" da biblioteca "gdi32.dll" com
   \ Determina se um ponto está dentro de uma região
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-ptinregion
     O hRgn [hrgn]
     e A coordenada X desta localização [x]
     e A coordenada Y desta localização [y]
   Retornando um número.
-  Processe "gdi32.dll" "DeleteObject" com
+  Chame a função "DeleteObject" da biblioteca "gdi32.dll" com
   \ Exclui a região
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-deleteobject
     O hRgn. [ho]
@@ -6529,7 +6530,7 @@ Função para que se determine se existe something para remover em uma caixa de te
 
 Função para que se determine se há caixa de texto na área de transferência do Windows;
 Função para que se determine se existe caixa de texto sobre a área de transferência do Windows:
-  Processe "user32.dll" "IsClipboardFormatAvailable" com
+  Chame a função "IsClipboardFormatAvailable" da biblioteca "user32.dll" com
   \Determina se a área de transferência contém dados com o formato especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-isclipboardformatavailable
   1 [format = CF_TEXT]  \ Consulte https://learn.microsoft.com/pt-br/windows/win32/dataxchg/standard-clipboard-formats
@@ -6655,7 +6656,7 @@ Rotina para que se decifre um trecho usando uma palavra-passe:
   Se a Sessão Criptografada for inexistente, retorne.
   Converta o trecho tal como uma cifra hexadecimal para um texto hexadecimal.
   Atribua a quantidade de caracteres deste texto hexadecimal para uma quantidade de caracteres.
-  Processe "advapi32.dll" "CryptDecrypt" com
+  Chame a função "CryptDecrypt" da biblioteca "advapi32.dll" com
   \ Descriptografa os dados criptografados anteriormente usando a função CryptEncrypt.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-cryptdecrypt Importante: Esta API está obsoleta.
     A hCryptKey desta Sessão Criptografada [hKey]  \ Consulte:
@@ -6685,15 +6686,15 @@ Rotina para que se solte uma caixa de texto:
 
 Rotina para que se destrua um Sessão Criptografada:
   Se a Sessão Criptografada for inexistente, retorne.
-  Processe "advapi32.dll" "CryptDestroyKey" com
+  Chame a função "CryptDestroyKey" da biblioteca "advapi32.dll" com
   \ Libera a chave criptográfica de uma sessão criptografada
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-cryptdestroykey
     A hCryptKey desta Sessão Criptografada.[hKey]
-  Processe "advapi32.dll" "CryptDestroyHash" com
+  Chame a função "CryptDestroyHash" da biblioteca "advapi32.dll" com
   \ Destrói o objeto hash referenciado pelo parâmetro hHash.
   \\ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-cryptdestroyhash
     O hCryptHash desta Sessão Criptografada. [hHash]
-  Processe "advapi32.dll" "CryptReleaseContext" com
+  Chame a função "CryptReleaseContext" da biblioteca "advapi32.dll" com
   \ Libera o identificador de um provedor de serviços criptográficos (CSP) e um contêiner de chave.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-cryptreleasecontext
   \Importante: Esta API está obsoleta. O softwares deveriam começar a usar APIs de criptografia de última geração. A Microsoft pode remover esta API em versões futuras.
@@ -6703,35 +6704,35 @@ Rotina para que se destrua um Sessão Criptografada:
 
 Rotina para que se destrua um GpImage:
   Se o GpImage for inexistente, retorne.
-  Processe "gdiplus.dll" "GdipDisposeImage" com o GpImage. [*image] \ Descarta o objeto Image
+  Chame a função "GdipDisposeImage" da biblioteca "gdiplus.dll" com o GpImage. [*image] \ Descarta o objeto Image
   Esvazie o GpImage.
 
 Rotina para que se destrua um GpImageAttributes: \ destrua/descarte
   Se o GpImageAttributes for inexistente, retorne.
-  Processe "gdiplus.dll" "GdipDisposeImageAttributes" com o GpImageAttributes. [*imageattr]
+  Chame a função "GdipDisposeImageAttributes" da biblioteca "gdiplus.dll" com o GpImageAttributes. [*imageattr]
   Esvazie o GpImageAttributes.
 
 Rotina para que se destrua o hBrush de um canvas:
-  Processe "gdi32.dll" "SelectObject" com  \ Seleciona um objeto no contexto de dispositivo (DC) especificado.
+  Chame a função "SelectObject" da biblioteca "gdi32.dll" com  \ Seleciona um objeto no contexto de dispositivo (DC) especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-selectobject
     O canvas [hDC]
     e O null hBrush  [h]
   Retornando um hBrush.
-  Processe "gdi32.dll" "DeleteObject" com
+  Chame a função "DeleteObject" da biblioteca "gdi32.dll" com
   \ Exclui o hBrush
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-deleteobject
     O hBrush.
 
 Rotina para que se destrua o número da fonte de um canvas:
-  Processe "gdi32.dll" "SelectObject" com o canvas e o null número da fonte retornando um número da fonte.
-  Processe "gdi32.dll" "DeleteObject" com o número da fonte.
+  Chame a função "SelectObject" da biblioteca "gdi32.dll" com o canvas e o null número da fonte retornando um número da fonte.
+  Chame a função "DeleteObject" da biblioteca "gdi32.dll" com o número da fonte.
 
 Rotina para que se destrua o hPen de um canvas:
-  Processe "gdi32.dll" "SelectObject" com o canvas [hDC] e o null hPen [h] retornando um hPen.
-  Processe "gdi32.dll" "DeleteObject" com o hPen.
+  Chame a função "SelectObject" da biblioteca "gdi32.dll" com o canvas [hDC] e o null hPen [h] retornando um hPen.
+  Chame a função "DeleteObject" da biblioteca "gdi32.dll" com o hPen.
 
 Rotina para que se destrua uma hRgn:
-  Processe "gdi32.dll" "DeleteObject" com o hRgn. [ho]
+  Chame a função "DeleteObject" da biblioteca "gdi32.dll" com o hRgn. [ho]
 
 Rotina para que se destrua um catálogo:
   Se o catálogo for inexistente, retorne.
@@ -6761,7 +6762,7 @@ Rotina para que se destrua um endereço completo no sistema de arquivos (pasta):
   Reitere.
   Preserve o endereço completo.
   Anexe o caractere NULL após o endereço completo.
-  Processe "kernel32.dll" "RemoveDirectoryA" com
+  Chame a função "RemoveDirectoryA" da biblioteca "kernel32.dll" com
   \ Exclui um diretório vazio.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-removedirectorya
     O caractere inicial deste endereço completo [lpPathName]
@@ -6773,7 +6774,7 @@ Rotina para que se destrua um endereço completo no sistema de arquivos (pasta):
 Rotina para que se destrua uma endereço completo no sistema de arquivos (arquivo):
   Preserve o endereço completo.
   Anexe o caractere NULL após o endereço completo.
-  Processe "kernel32.dll" "DeleteFileA" com
+  Chame a função "DeleteFileA" da biblioteca "kernel32.dll" com
   \ Exclui um arquivo
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-deletefilea
     O caractere inicial deste endereço completo [lpFileName]
@@ -6788,7 +6789,7 @@ Rotina para que se destrua uma imagem:
   Desaloque a imagem.
 
 Rotina para que se destrua um soquete:
-  Processe "ws2_32.dll" "closesocket" com
+  Chame a função "closesocket" da biblioteca "ws2_32.dll" com
   \ Fecha um soquete existente.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winsock/nf-winsock-closesocket
     O soquete.[s]
@@ -6802,13 +6803,13 @@ Rotina para que se destrua um vértice usando um polígono:
 
 Rotina para que se destrua uma requisição WinHTTP:
   Se a requisição WinHTTP for inexistente, retorne.
-  Processe "winhttp.dll" "WinHttpCloseHandle" com
+  Chame a função "WinHttpCloseHandle" da biblioteca "winhttp.dll" com
   \Fecha um identificador HINTERNET.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/nf-winhttp-winhttpclosehandle
   \Para mais detalhes, consulte https://learn.microsoft.com/pt-br/windows/win32/winhttp/hinternet-handles-in-winhttp
     O número identificador de requisição [hInternet] desta requisição WinHTTP.
-  Processe "winhttp.dll" "WinHttpCloseHandle" com o número identificador de conexão [hInternet] desta requisição WinHTTP.
-  Processe "winhttp.dll" "WinHttpCloseHandle" com o número identificador de sessão [hInternet] desta requisição WinHTTP.
+  Chame a função "WinHttpCloseHandle" da biblioteca "winhttp.dll" com o número identificador de conexão [hInternet] desta requisição WinHTTP.
+  Chame a função "WinHttpCloseHandle" da biblioteca "winhttp.dll" com o número identificador de sessão [hInternet] desta requisição WinHTTP.
   Desaloque a requisição WinHTTP.
 
 Rotina para que se divida uma fração por uma segunda fração:
@@ -6871,30 +6872,30 @@ Rotina para que se pinte uma caixa:
 Rotina para que se pinte uma caixa (focus style):
   Preserve a caixa.
   Adicione a quantidade de twips/pixel para o canto inferior direito desta caixa.
-  Processe "gdi32.dll" "LPtoDP" com
+  Chame a função "LPtoDP" da biblioteca "gdi32.dll" com
   \ Converte coordenadas lógicas em coordenadas de dispositivo.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-lptodp
     O contexto do dispositivo atual [hdc]
     e O endereçamento desta caixa [lppt] \ Consulte https://learn.microsoft.com/pt-br/windows/win32/api/windef/ns-windef-point
     e 2. [c]
   Converta a cor branca para um código da cor. \ sugestão de termo: código de tonalidade
-  Processe "gdi32.dll" "SetBkColor" com
+  Chame a função "SetBkColor" da biblioteca "gdi32.dll" com
   \ Define a cor de fundo atual para o valor da cor especificada
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setbkcolor
     O contexto do dispositivo atual [hdc]
     e O código da cor. [color] \ Para criar um valor COLORREF, use a macro RGB.
   Converta a cor preta para um segundo código da cor.
-  Processe "gdi32.dll" "SetTextColor" com
+  Chame a função "SetTextColor" da biblioteca "gdi32.dll" com
   \ Define a cor do texto para o contexto de dispositivo especificado para a cor especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-settextcolor
     O contexto do dispositivo atual [hdc]
     e O segundo código da cor. [color]
-  Processe "gdi32.dll" "SetMapMode" com
+  Chame a função "SetMapMode" da biblioteca "gdi32.dll" com
   \ Define o modo de mapeamento do contexto de dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setmapmode
     O contexto do dispositivo atual [hdc]
     e 1 [iMode = MM_TEXT].
-  Processe "user32.dll" "DrawFocusRect" com
+  Chame a função "DrawFocusRect" da biblioteca "user32.dll" com
   \ Desenha um retângulo estilizado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-drawfocusrect
     O contexto do dispositivo atual [hdc]
@@ -7117,7 +7118,7 @@ Rotina para que se pinte uma imagem sobre um gpGraphic sob uma coordenada denomi
   Se a imagem for inexistente, retorne.
   Se o sinalizador de escala de cinza desta imagem estiver ativo, 
     Crie um GpImageAttributes (escala de cinza).
-  Processe "gdiplus.dll" "GdipDrawImageRectRectI" com
+  Chame a função "GdipDrawImageRectRectI" da biblioteca "gdiplus.dll" com
   \ Usada para desenhar imagens com cores ou faixas de cores transparentes.
   \Observações: a parte da imagem de origem a ser desenhada é redimensionada para caber no retângulo.
     O gpGraphic [*graphics]
@@ -7149,7 +7150,7 @@ Rotina para que se pinte um polígono com uma cor (apenas na borda):
   Crie o hPen desse contexto do dispositivo atual usando a cor.
   Obtenha um vértice desde os vértices deste polígono.
   Se o vértice for inexistente, retorne.
-  Processe "gdi32.dll" "MoveToEx" com
+  Chame a função "MoveToEx" da biblioteca "gdi32.dll" com
   \ Atualiza a posição atual para o ponto especificado e, opcionalmente, retorna a posição anterior.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-movetoex
     O contexto do dispositivo atual [hdc]
@@ -7159,7 +7160,7 @@ Rotina para que se pinte um polígono com uma cor (apenas na borda):
   Itere.
     Obtenha o vértice desde os vértices deste polígono.
     Se o vértice for inexistente, pare.
-    Processe "gdi32.dll" "LineTo" com
+    Chame a função "LineTo" da biblioteca "gdi32.dll" com
   \ Desenha uma linha da posição atual até, mas não incluindo, o ponto especificado.
     \ Documentação: -> \https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-lineto
       O contexto do dispositivo atual [hdc]
@@ -7169,7 +7170,7 @@ Rotina para que se pinte um polígono com uma cor (apenas na borda):
   Destrua o hPen desse contexto do dispositivo atual.
   Se a localização deste primeiro vértice destes vértices deste polígono for a localização deste último vértice destes vértices deste polígono, retorne.
   Converta a cor para um código da cor.
-  Processe "gdi32.dll" "SetPixelV" com  \ Define o pixel nas coordenadas especificadas para a aproximação mais próxima da cor especificada.
+  Chame a função "SetPixelV" da biblioteca "gdi32.dll" com  \ Define o pixel nas coordenadas especificadas para a aproximação mais próxima da cor especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setpixelv
     O contexto do dispositivo atual [hdc]
     e A coordenada X deste último vértice destes vértices deste polígono [x]
@@ -7181,13 +7182,13 @@ Rotina para que se pinte um polígono com uma cor (apenas no interior):
   Se a cor estiver clear, retorne.
   Crie o hPen desse contexto do dispositivo atual usando a cor preta.
   Crie o hBrush desse contexto do dispositivo atual usando a cor.
-  Processe "gdi32.dll" "SetPolyFillMode" com
+  Chame a função "SetPolyFillMode" da biblioteca "gdi32.dll" com
   \Define o modo de preenchimento do polígono para funções que preenchem polígonos.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setpolyfillmode
     O contexto do dispositivo atual [hdc]
     e 2 [mode = WINDING].
   Crie uma série de vértices usando os vértices deste polígono.
-  Processe "gdi32.dll" "Polygon" com
+  Chame a função "Polygon" da biblioteca "gdi32.dll" com
   \ Desenha um polígono que consiste em dois ou mais vértices conectados por linhas retas.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-polygon
     O contexto do dispositivo atual [hdc]
@@ -7284,7 +7285,7 @@ Rotina para que se pinte uma localização:
 
 Rotina para que se pinte uma localização com uma cor:
   Converta a cor para um código da cor.
-  Processe "gdi32.dll" "SetPixelV" com
+  Chame a função "SetPixelV" da biblioteca "gdi32.dll" com
   \ Define o pixel nas coordenadas especificadas para a aproximação mais próxima da cor especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setpixelv
     O contexto do dispositivo atual [hdc]
@@ -7436,7 +7437,7 @@ Rotina para que se duplique um endereço completo para um segundo endereço comple
   Anexe o caractere NULL após o endereço completo.
   Preserve o segundo endereço completo.
   Anexe o caractere NULL após o segundo endereço completo.
-  Processe "kernel32.dll" "CopyFileA" com
+  Chame a função "CopyFileA" da biblioteca "kernel32.dll" com
   \ Copia um arquivo existente para um novo arquivo.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-copyfilea
     O caractere inicial deste endereço completo [lpExistingFileName]
@@ -7456,7 +7457,7 @@ Rotina para que se encrypt um trecho usando um palavra-passe:
   Se a Sessão Criptografada for inexistente, retorne.
   Atribua o trecho para um temp trecho.
   Atribua a quantidade de caracteres deste temp trecho para uma quantidade de caracteres.
-  Processe "advapi32.dll" "CryptEncrypt" com
+  Chame a função "CryptEncrypt" da biblioteca "advapi32.dll" com
   \ Criptografa os dados.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wincrypt/nf-wincrypt-cryptencrypt
   \Importante Esta API está obsoleta.
@@ -7609,7 +7610,7 @@ Rotina para que se extraia um nome do arquivo s/ extensão desde um endereço comp
 Rotina para que se extraia uma imagem usando uma caixa:
   Atribua a largura desta caixa dividido pela quantidade de twips/pixel para uma largura.
   Atribua a altura desta caixa dividido pela quantidade de twips/pixel para uma altura.
-  Processe "gdiplus.dll" "GdipCreateBitmapFromScan0" com
+  Chame a função "GdipCreateBitmapFromScan0" da biblioteca "gdiplus.dll" com
   \ Cria um objeto Bitmap com base em uma matriz de bytes junto com informações de tamanho e formato.
   \ Documentação: -> https://learn.microsoft.com/en-us/windows/win32/gdiplus/-gdiplus-bitmap-flat
     A largura [width]
@@ -7618,16 +7619,16 @@ Rotina para que se extraia uma imagem usando uma caixa:
     e 137224 [0x21808 format = PixelFormat24bppRGB]
     e 0 [scan0]
     e O endereçamento dum gpBitmap. [*bitmap]
-  Processe "gdiplus.dll" "GdipGetImageGraphicsContext" com
+  Chame a função "GdipGetImageGraphicsContext" da biblioteca "gdiplus.dll" com
   \ Usada para criar um objeto Graphics associado para um objeto de imagem.
     O gpBitmap [*image]
     e O endereçamento dum gpGraphic. [**graphics]
-  Processe "gdiplus.dll" "GdipGetDC" com
+  Chame a função "GdipGetDC" da biblioteca "gdiplus.dll" com
   \ Usada para encontrar o identificador do contexto do dispositivo associado ao gráfico.
     O gpGraphic [graphics]
     e O endereçamento dum bitmap canvas.[hdc]
   Normalize o bitmap canvas.
-  Processe "gdi32.dll" "BitBlt" com
+  Chame a função "BitBlt" da biblioteca "gdi32.dll" com
   \ Executa uma transferência de bloco de bits dos dados de cor
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-bitblt
     O bitmap canvas [hdc]
@@ -7639,11 +7640,11 @@ Rotina para que se extraia uma imagem usando uma caixa:
     e a coordenada X1 desta caixa [x1]
     e a coordenada Y1 desta caixa [y1]
     e 13369376 [0xCC0020 rop = SRCCOPY].
-  Processe "gdiplus.dll" "GdipReleaseDC" com
+  Chame a função "GdipReleaseDC" da biblioteca "gdiplus.dll" com
   \ Libera o identificador de contexto de dispositivo
     O gpGraphic [graphics]
     e O bitmap canvas. [hdc]
-  Processe "gdiplus.dll" "GdipDeleteGraphics" com
+  Chame a função "GdipDeleteGraphics" da biblioteca "gdiplus.dll" com
   \ Exclui o objeto Graphics especificado.
     O gpGraphic. [*graphics]
   Crie a imagem usando o gpBitmap.
@@ -7717,13 +7718,13 @@ Rotina para que se finalize os contextos de dispositivo:
   \Finalize o canvas da tela. -> Rotina ainda não criada.
 
 Rotina para que se finalize o CGI:
-  Processe "kernel32.dll" "FreeConsole".  \ Desanexa o processo chamador de seu respectivo console.
+  Chame a função "FreeConsole" da biblioteca "kernel32.dll".  \ Desanexa o processo chamador de seu respectivo console.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/console/freeconsole
 
 \Rotina para que se finalize as cores:
 
 Rotina para que se finalize o Component Object Model:
-  Processe "ole32.dll" "CoUninitialize". \ Fecha a biblioteca COM no thread atual
+  Chame a função "CoUninitialize" da biblioteca "ole32.dll". \ Fecha a biblioteca COM no thread atual
   \ Descarrega todas as DLLs carregadas pelo thread,
   \ Libera quaisquer outros recursos que o thread mantém e
   \ Força o fechamento de todas as conexões RPC no thread.
@@ -7736,41 +7737,41 @@ Rotina para que se finalize um contexto:
   Destrua o contexto.
 
 Rotina para que se finalize os cursors:
-  Processe "user32.dll" "DestroyCursor" com
+  Chame a função "DestroyCursor" da biblioteca "user32.dll" com
   \A função DestroyCursor destrói um cursor e libera qualquer memória ocupada por ele.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-destroycursor
     O cursor de digitação. [hCursor] \ O identificador do cursor a ser destruída.
-  Processe "user32.dll" "DestroyCursor" com
+  Chame a função "DestroyCursor" da biblioteca "user32.dll" com
     O cursor de mão. [hCursor]
-  Processe "user32.dll" "DestroyCursor" com
+  Chame a função "DestroyCursor" da biblioteca "user32.dll" com
     A seta do mouse. [hCursor]
 
 Rotina para que se finalize as fontes:
-  Processe "gdi32.dll" "RemoveFontMemResourceEx" com o recurso de fonte osmosiana.
-  \Processe "gdi32.dll" "RemoveFontMemResourceEx" com o Segoe UI resource.
-  \Processe "gdi32.dll" "RemoveFontMemResourceEx" com
+  Chame a função "RemoveFontMemResourceEx" da biblioteca "gdi32.dll" com o recurso de fonte osmosiana.
+  \Chame a função "RemoveFontMemResourceEx" da biblioteca "gdi32.dll" com o Segoe UI resource.
+  \Chame a função "RemoveFontMemResourceEx" da biblioteca "gdi32.dll" com
   \Remove as fontes que foram adicionadas a partir de um arquivo de imagem de memória.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-RemoveFontMemResourceEx
     \O recurso de fonte Tahoma. [h]
 
 Rotina para que se finalize gdi+:
-  Processe "gdiplus.dll" "GdiplusShutdown" com
+  Chame a função "GdiplusShutdown" da biblioteca "gdiplus.dll" com
   \ Llimpa os recursos usados pelo Windows GDI +.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/gdiplusinit/nf-gdiplusinit-gdiplusshutdown
     O gpToken. [token]
 
 Rotina para que se finalize o contexto de dispositivo de memória:
-  Processe "gdi32.dll" "SelectObject" com
+  Chame a função "SelectObject" da biblioteca "gdi32.dll" com
   \A função SelectObject seleciona um objeto no contexto de dispositivo (Device Context) especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-selectobject
     O contexto de dispositivo de memória [HDC]
     e O identificador do objeto BitMap [hGdiObj ]
   Retornando um hBitMap. [hGdiObj]
-  Processe "gdi32.dll" "DeleteObject" com
+  Chame a função "DeleteObject" da biblioteca "gdi32.dll" com
   \ Exclui o canvas, liberando todos os recursos do sistema associados ao objeto.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-deleteobject
     O hBitMap. [hGdiObj ]
-  Processe "gdi32.dll" "DeleteDC" com
+  Chame a função "DeleteDC" da biblioteca "gdi32.dll" com
   \ Exclui o contexto de dispositivo especificado (DC).
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-deletedc
     O contexto de dispositivo de memória. [hdc]
@@ -7780,7 +7781,7 @@ Rotina para que se finalize o contexto de dispositivo de memória:
 \Rotina para que se finalize o mouse: \ vazio
 
 Rotina para que se finalize a área de impressão:
-  Processe "kernel32.dll" "GlobalFree" com
+  Chame a função "GlobalFree" da biblioteca "kernel32.dll" com
   \ Libera um objeto de memória global e invalida seu identificador.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globalfree
     O número identificador do modo de dispositivo da impressora.[hMem]
@@ -7795,12 +7796,12 @@ Rotina para que se finalize um sintetizador de voz:
   Atribua nil ao sintetizador de voz.
 
 Rotina para que se finalize a janela do programa:
-  Processe "user32.dll" "DestroyWindow" com
+  Chame a função "DestroyWindow" da biblioteca "user32.dll" com
   \ Destrói a janela especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-destroywindow
     A janela principal do programa. [hWnd]
   Itere.
-    Processe "user32.dll" "GetMessageA" com
+    Chame a função "GetMessageA" da biblioteca "user32.dll" com
   \ Obtém uma mensagem da fila de mensagens do thread de chamada.
       \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-getmessagea
       O endereçamento duma MSG [lpMsg] \ Consulte https://learn.microsoft.com/pt-br/windows/desktop/api/winuser/ns-winuser-MSG
@@ -7809,11 +7810,11 @@ Rotina para que se finalize a janela do programa:
       e 0 [wMsgFilterMax]
       Retornando um número.
     Se o número for menor do que 1, pare.
-    Processe "user32.dll" "TranslateMessage" com
+    Chame a função "TranslateMessage" da biblioteca "user32.dll" com
   \ Traduz mensagens de teclas virtuais em mensagens de caracteres.
     \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-translatemessage
       O endereçamento desta MSG. [*lpMsg]
-    Processe "user32.dll" "DispatchMessageA" com
+    Chame a função "DispatchMessageA" da biblioteca "user32.dll" com
   \ Usado para despachar uma mensagem obtida pela função GetMessage.
     \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-dispatchmessagea
       O endereçamento desta MSG.[*lpMsg]
@@ -7822,7 +7823,7 @@ Rotina para que se finalize a janela do programa:
   Destrua o evento atual.
 
 Rotina para que se finalize winsock:
-  Processe "ws2_32.dll" "WSACleanup". \ Encerra o uso da DLL Winsock 2 (Ws2_32.dll).
+  Chame a função "WSACleanup" da biblioteca "ws2_32.dll". \ Encerra o uso da DLL Winsock 2 (Ws2_32.dll).
   \ Documentação: ->https://learn.microsoft.com/pt-br/windows/win32/api/winsock/nf-winsock-wsacleanup
 
 Rotina para que se encontre uma alternativa usando uma localização:
@@ -7999,7 +8000,7 @@ Rotina para que se encontre um valor da díade usando as variáveis de ambiente e 
   Anexe o caractere NULL após o nome.
   Atribua 32767 para uma quantidade de caracteres. \ tamanho máximo da variável de ambiente
   Reaponte o caractere inicial deste valor da díade usando a quantidade de caracteres.
-  Processe "kernel32.dll" "GetEnvironmentVariableA" com
+  Chame a função "GetEnvironmentVariableA" da biblioteca "kernel32.dll" com
   \ Recupera o conteúdo da variável especificada do bloco de ambiente do processo de chamada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/processenv/nf-processenv-getenvironmentvariablea
     O caractere inicial deste nome [lpName]
@@ -8019,7 +8020,7 @@ Rotina para que se inverta verticalmente o gpBitmap em uma imagem:
   Inverta verticalmente o gpBitmap desta imagem.
 
 Rotina para que se inverta verticalmente um GpImage:
-  Processe "gdiplus.dll" "GdipImageRotateFlip" com
+  Chame a função "GdipImageRotateFlip" da biblioteca "gdiplus.dll" com
   \Gira e/ou inverte uma imagem.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/gdiplusheaders/nf-gdiplusheaders-image-rotateflip
     O GpImage [*image]
@@ -8050,7 +8051,7 @@ Rotina para que se desmanche todos os eventos:
   Desmanche a fila de eventos.
 
 Rotina para que se desmanche algumas mensagens:
-  Processe "user32.dll" "PeekMessageA" com
+  Chame a função "PeekMessageA" da biblioteca "user32.dll" com
   \ Despacha mensagens de entrada não enfileiradas,
   \ Verifica a fila de mensagens de thread de uma mensagem postada,
   \ e recupera a mensagem (se houver alguma).
@@ -8063,7 +8064,7 @@ Rotina para que se desmanche algumas mensagens:
   Retornando um número.
   Se o número for 0, retorne.
   Se a mensagem desta MSG for 15 [WM_PAINT],
-    Processe "user32.dll" "ValidateRect" com
+    Chame a função "ValidateRect" da biblioteca "user32.dll" com
   \ Valida a área do cliente dentro de um retângulo removendo o retângulo da região de atualização da janela especificada.
     \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-validaterect
       A janela principal do programa [hWnd]
@@ -8090,7 +8091,7 @@ Rotina para que se obtenha um abcA e um abcC usando uma string e um canvas:
   Atribua 0 ao abcA.
   Atribua 0 ao abcC.
   Se a quantidade de caracteres desta string for menor do que 1, retorne.
-  Processe "gdi32.dll" "GetCharABCWidthsA" com 
+  Chame a função "GetCharABCWidthsA" da biblioteca "gdi32.dll" com 
   \ Obtém as larguras, em unidades lógicas, de caracteres consecutivos em um intervalo especificado da fonte TrueType atual.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getcharabcwidthsa
     O canvas [hdc]
@@ -8098,7 +8099,7 @@ Rotina para que se obtenha um abcA e um abcC usando uma string e um canvas:
     e O conteúdo deste caractere inicial desta string [wLast]
     e O endereçamento dum ABC. [lpABC]
   Atribua o abcA deste ABC ao abcA.
-  Processe "gdi32.dll" "GetCharABCWidthsA" com
+  Chame a função "GetCharABCWidthsA" da biblioteca "gdi32.dll" com
     O canvas
     e O conteúdo deste caractere final desta string
     e O conteúdo deste caractere final desta string
@@ -8108,7 +8109,7 @@ Rotina para que se obtenha um abcA e um abcC usando uma string e um canvas:
 Rotina para que se obtenha um abcA usando uma string e um canvas:
   Atribua 0 ao abcA.
   Se a quantidade de caracteres desta string for menor do que 1, retorne.
-  Processe "gdi32.dll" "GetCharABCWidthsA" com
+  Chame a função "GetCharABCWidthsA" da biblioteca "gdi32.dll" com
     O canvas
     e O conteúdo deste caractere inicial desta string
     e O conteúdo deste caractere inicial desta string
@@ -8118,7 +8119,7 @@ Rotina para que se obtenha um abcA usando uma string e um canvas:
 Rotina para que se obtenha umas rotinas da função AddrInfo:
   Limpe o erro do fluxo de entrada/saída.
   Atribua "ws2_32.dll" para uma nome de dll.
-  Processe "kernel32.dll" "LoadLibraryA" com
+  Chame a função "LoadLibraryA" da biblioteca "kernel32.dll" com
   \ Carrega o módulo especificado no espaço de endereço do processo de chamada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibrarya
     O caractere inicial desta nome de dll [lpLibFileName]
@@ -8128,7 +8129,7 @@ Rotina para que se obtenha umas rotinas da função AddrInfo:
     Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut;
     Retorne.
   Atribua "getaddrinfo" para uma nome de função.
-  Processe "kernel32.dll" "GetProcAddress" com
+  Chame a função "GetProcAddress" da biblioteca "kernel32.dll" com
   \ Recupera o endereço de uma função ou variável exportada da biblioteca de vínculo dinâmico (DLL) especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/libloaderapi/nf-libloaderapi-getprocaddress
     O número identificador [hModule]
@@ -8140,7 +8141,7 @@ Rotina para que se obtenha umas rotinas da função AddrInfo:
     Retorne.
   Atribua o ponteiro ao ponteiro da função GetAddrInfo destas rotinas da função AddrInfo.
   Atribua "freeaddrinfo" para um nome de processo.
-  Processe "kernel32.dll" "GetProcAddress" com
+  Chame a função "GetProcAddress" da biblioteca "kernel32.dll" com
     O número identificador [hModule]
     e o caractere inicial deste nome de processo [lpProcName]
   Retornando o ponteiro.
@@ -8243,7 +8244,7 @@ Rotina para que se obtenha um centro localização usando uma localização e uma se
   Atribua o centro desta linha reta ao centro. \ calculated field
 
 Rotina para que se obtenha uma cor usando uma localização:
-  Processe "gdi32.dll" "GetPixel" com
+  Chame a função "GetPixel" da biblioteca "gdi32.dll" com
   \ Recupera o valor COLORREF do pixel nas coordenadas especificadas.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getpixel
     O contexto do dispositivo atual [hdc]
@@ -8327,7 +8328,7 @@ Rotina para que se obtenha uma distância entre uma localização e uma segunda loc
 Rotina para que se obtenha um categoria da unidade de disco por um endereço completo:
   Preserve o endereço completo.
   Anexe o caractere NULL após o endereço completo.
-  Processe "kernel32.dll" "GetDriveTypeA" com
+  Chame a função "GetDriveTypeA" da biblioteca "kernel32.dll" com
   \ Determina se uma unidade de disco é removível, fixa, CD-ROM, disco RAM ou unidade de rede.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-getdrivetypea
     O caractere inicial deste endereço completo [lpRootPathName]
@@ -8354,7 +8355,7 @@ Rotina para que se obtenha um nome da unidade de disco por um endereço completo:
   Anexe o caractere NULL após o endereço completo.
   Atribua 512 para uma quantidade de caracteres.
   Reaponte o caractere inicial dum trecho usando a quantidade de caracteres.
-  Processe "kernel32.dll" "GetVolumeInformationA" com
+  Chame a função "GetVolumeInformationA" da biblioteca "kernel32.dll" com
   \ Recupera informações sobre o sistema de arquivos e o volume associado ao diretório raiz especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-getvolumeinformationa
     O caractere inicial deste endereço completo [lpRootPathName]
@@ -8408,7 +8409,7 @@ Rotina para que se obtenha um Endereço IP usando um host string:
   Obtenha um SOCKADDR usando o host string.
   Se o erro do fluxo de entrada/saída não estiver em branco, retorne.
   Atribua o S_Addr deste SIn_Addr deste SOCKADDR ao número deste Endereço IP.
-  Processe "ws2_32.dll" "inet_ntoa" com
+  Chame a função "inet_ntoa" da biblioteca "ws2_32.dll" com
   \ Converte um endereço de rede da Internet (Ipv4) em uma string ASCII no formato decimal com pontos padrão da Internet.
   \ INet_NtoA => INet Number to ASCII
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winsock/nf-winsock-inet_ntoa
@@ -8418,7 +8419,7 @@ Rotina para que se obtenha um Endereço IP usando um host string:
 
 Rotina para que se obtenha um item (novamente):
   Limpe o erro do fluxo de entrada/saída.
-  Processe "kernel32.dll" "FindNextFileA" com
+  Chame a função "FindNextFileA" da biblioteca "kernel32.dll" com
   \ Continua uma pesquisa de arquivo
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-findsubsequentefilea
     O número identificador deste item [hFindFile]
@@ -8428,7 +8429,7 @@ Rotina para que se obtenha um item (novamente):
     Ajuste o item;
     Retorne.
   Limpe a categoria deste item.
-  Processe "kernel32.dll" "FindClose" com
+  Chame a função "FindClose" da biblioteca "kernel32.dll" com
   \Fecha um identificador de pesquisa de arquivo
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-findclose
     O número identificador deste item. [hFindFile]
@@ -8447,7 +8448,7 @@ Rotina para que se obtenha um item desde um endereço completo (pela primeira vez
   Acrescente "*.*" para o endereço completo.
   Anexe o caractere NULL após o endereço completo.
   Limpe a categoria deste item.
-  Processe "kernel32.dll" "FindFirstFileA" com
+  Chame a função "FindFirstFileA" da biblioteca "kernel32.dll" com
   \ Pesquisa um diretório por um arquivo ou subdiretório
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-findfirstfilea
     O caractere inicial deste endereço completo [lpFileName]
@@ -8458,7 +8459,7 @@ Rotina para que se obtenha um item desde um endereço completo (pela primeira vez
 
 Rotina para que se obtenha um mínimo múltiplo comum usando um número e um segundo número:
   Obtenha um máximo divisor comum usando o número e o segundo número.
-  Processe "kernel32.dll" "MulDiv" com
+  Chame a função "MulDiv" da biblioteca "kernel32.dll" com
   \ Multiplica dois valores de 32 bits e, em seguida, divide o resultado de 64 bits por um terceiro valor de 32 bits.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-muldiv
     O número [nNumber]
@@ -8493,7 +8494,7 @@ Rotina para que se obtenha um deslocamento de coordenadas usando uma string e um
     Obtenha o número X deste deslocamento de coordenadas usando a string e a caixa (rápido - direita).
   Se o alinhamento for "centralizado", 
     Obtenha o número X deste deslocamento de coordenadas usando a string e a caixa (rápido - centralizado).
-  Processe "gdi32.dll" "GetTextMetricsA" com
+  Chame a função "GetTextMetricsA" da biblioteca "gdi32.dll" com
   \ Preenche o buffer especificado com as métricas para a fonte atualmente selecionada.
   \https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-gettextmetricsa
     O contexto de dispositivo de memória [hdc]
@@ -8741,7 +8742,7 @@ Rotina para que se obtenha um tamanho usando um endereço completo no sistema de 
 Rotina para que se obtenha um tamanho usando um endereço completo no sistema de arquivos (arquivo):
   Preserve o endereço completo.
   Anexe o caractere NULL após o endereço completo.
-  Processe "kernel32.dll" "GetFileAttributesExA" com
+  Chame a função "GetFileAttributesExA" da biblioteca "kernel32.dll" com
   \ Recupera atributos de um arquivo ou de um diretório especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-getfileattributesexa
     O caractere inicial deste endereço completo [lpFileName]
@@ -8824,30 +8825,30 @@ Rotina para que se obtenha uma string desde a stack:
 
 Rotina para que se obtenha uma string desde a área de transferência do Windows:
   Limpe a string.
-  Processe "user32.dll" "OpenClipboard" com
+  Chame a função "OpenClipboard" da biblioteca "user32.dll" com
   \ Abre a área de transferência para exame e impede que outros aplicativos modifiquem o conteúdo da área de transferência.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-openclipboard
     A janela principal do programa. [hWndNewOwner]
-  Processe "user32.dll" "GetClipboardData" com
+  Chame a função "GetClipboardData" da biblioteca "user32.dll" com
   \ Pega os dados da área de transferência
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-getclipboarddata
   1 [uFormat = CF_TEXT] \ Consulte https://learn.microsoft.com/pt-br/windows/desktop/dataxchg/clipboard-formats
   Retornando um número identificador.
   Se o número identificador for 0,
-    Processe "user32.dll" "CloseClipboard"; \ Fecha a área de transferência.
+    Chame a função "CloseClipboard" da biblioteca "user32.dll"; \ Fecha a área de transferência.
     \ Documentação: -> https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-closeclipboard
     Retorne.
-  Processe "kernel32.dll" "GlobalLock" com
+  Chame a função "GlobalLock" da biblioteca "kernel32.dll" com
   \ Bloqueia um objeto de memória global e retorna um ponteiro para o primeiro byte do bloco de memória do objeto.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globallock
     O número identificador [hMem]
   Retornando um endereço do caractere.
   Converta o endereço do caractere para a string.
-  Processe "kernel32.dll" "GlobalUnlock" com
+  Chame a função "GlobalUnlock" da biblioteca "kernel32.dll" com
   \ Diminui a contagem de bloqueios associada para um objeto de memória que foi alocado com GMEM_MOVEABLE.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globalunlock
     O número identificador. [hMem]
-  Processe "user32.dll" "CloseClipboard".
+  Chame a função "CloseClipboard" da biblioteca "user32.dll".
 
 Rotina para que se obtenha uma lista a partir de umas listas;
 Rotina para que se pegue uma lista de umas listas;
@@ -8882,7 +8883,7 @@ Rotina para que se obtenha um segmento inicial desde um texto retornado:
   Reitere.
 
 Rotina para que se obtenha uma largura usando um byte e um canvas:
-  Processe "gdi32.dll" "GetTextExtentPoint32A" com
+  Chame a função "GetTextExtentPoint32A" da biblioteca "gdi32.dll" com
   \ Calcula a largura e a altura da seqüência de caracteres de texto especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-gettextextentpoint32a
     O canvas [hdc]
@@ -8906,7 +8907,7 @@ Rotina para que se obtenha uma largura usando um número e uns larguras de fonte:
 
 Rotina para que se obtenha uma largura usando uma string e um canvas:
   \ presume que a fonte já esteja selecionada no canvas
-  Processe "gdi32.dll" "GetTextExtentPoint32A" com 
+  Chame a função "GetTextExtentPoint32A" da biblioteca "gdi32.dll" com 
   \ Calcula a largura e a altura de uma seqüência de caracteres.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-gettextextentpoint32a
     O canvas [hdc]
@@ -8970,11 +8971,11 @@ Rotina para que se execute algum WM_ACTIVATE com um wParam:
   Execute algum WM_ACTIVATE com o wParam (activate).
 
 Rotina para que se execute algum WM_ACTIVATE com um wParam (activate):
-  Processe "user32.dll" "SetFocus" com
+  Chame a função "SetFocus" da biblioteca "user32.dll" com
   \ Define o foco do teclado para a janela especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-setfocus
     A janela principal do programa.[hWnd]
-  Processe "user32.dll" "ClipCursor" com
+  Chame a função "ClipCursor" da biblioteca "user32.dll" com
   \ Limita o cursor para uma área retangular na tela.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-clipcursor
   0. [*lpRect]
@@ -8983,7 +8984,7 @@ Rotina para que se execute algum WM_ACTIVATE com um wParam (activate):
   Crie um evento.
   Atribua "activate" à categoria deste evento.
   Enfileire o evento.
-  Processe "user32.dll" "PostMessageA" com
+  Chame a função "PostMessageA" da biblioteca "user32.dll" com
   \ Coloca uma mensagem na fila de mensagens
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-postmessagea
     A janela principal do programa [hWnd]
@@ -8995,7 +8996,7 @@ Rotina para que se execute algum WM_ACTIVATE com um wParam (deactivate):
   Crie um evento.
   Atribua "deactivate" à categoria deste evento.
   Enfileire o evento.
-  Processe "user32.dll" "PostMessageA" com
+  Chame a função "PostMessageA" da biblioteca "user32.dll" com
   \ Consulte https://learn.microsoft.com/pt-br/windows/win32/winmsg/about-messages-and-message-queues
     A janela principal do programa [hWnd]
     e 0 [Msg = WM_NULL]
@@ -9019,7 +9020,7 @@ Rotina para que se execute algum WM_CREATE com uma janela do programa:
   Atribua a janela do programa à janela principal do programa.
 
 Rotina para que se execute algum WM_DESTROY:
-  Processe "user32.dll" "PostQuitMessage" com
+  Chame a função "PostQuitMessage" da biblioteca "user32.dll" com
   \ Indica ao sistema que uma thread fez uma solicitação para encerrar (sair).
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-postquitmessage
   \ Usado em questão para uma mensagem WM_DESTROY.
@@ -9050,12 +9051,12 @@ Rotina para que se execute algum WM_LBUTTONDOWN com um lParam:
   Enfileire o evento.
 
 Rotina para que se execute algum WM_PAINT com uma janela do programa:
-  Processe "user32.dll" "BeginPaint" com
+  Chame a função "BeginPaint" da biblioteca "user32.dll" com
   \ Prepara uma janela para pintura e preenche uma estrutura PAINTSTRUCT com informações sobre a pintura.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-beginpaint
     A janela do programa [hWnd]
     e O endereçamento dum PAINTSTRUCT.[lpPaint] \ Consulte https://learn.microsoft.com/pt-br/windows/win32/api/winuser/ns-winuser-PAINTSTRUCT
-  Processe "user32.dll" "EndPaint" com
+  Chame a função "EndPaint" da biblioteca "user32.dll" com
   \ Marca o fim da pintura na janela especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-endpaint
     A janela do programa [hWnd]
@@ -9523,7 +9524,7 @@ Rotina para que se mude o texto selecionado para maiúsculas usando uma caixa de 
 
 Rotina para que se oculte o cursor:
   [Itere.]
-    Processe "user32.dll" "ShowCursor" com
+    Chame a função "ShowCursor" da biblioteca "user32.dll" com
   \ Exibe (ou oculta) o cursor.
       \ https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-showcursor
       0 [bShow]
@@ -9717,20 +9718,23 @@ Rotina para que se inicialize o terminal:
 
 Rotina para que se obtenha o ponto de entrada do aplicativo;
 Rotina para que se inicialize antes da execução:
-  Processe "user32.dll" "DisableProcessWindowsGhosting". \ Desativa o recurso de imagem fantasma da janela para o processo de chamada da GUI.
+  Chame a função "DisableProcessWindowsGhosting" da biblioteca "user32.dll".
+  \Chame a função "DisableProcessWindowsGhosting" da biblioteca "user32.dll". \ Desativa o recurso de imagem fantasma da janela para o processo de chamada da GUI.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-disableprocesswindowsghosting
-  Processe "kernel32.dll" "GetProcessHeap" \ Recupera um identificador para o heap padrão do processo de chamada.
+  Chame a função "GetProcessHeap" da biblioteca "kernel32.dll" \ Recupera um identificador para o heap padrão do processo de chamada.
+  \Chame a função "GetProcessHeap" da biblioteca "kernel32.dll" \ Recupera um identificador para o heap padrão do processo de chamada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/heapapi/nf-heapapi-getprocessheap
-    Retornando o endereço heap.
+    Solicitando o endereço heap.
   Atribua "kernel32.dll" para um nome da biblioteca.
   Atribua "HeapSetInformation" para um nome do processo.
-  Processe "kernel32.dll" "LoadLibraryA" com
+  Chame a função "LoadLibraryA" da biblioteca "kernel32.dll"  com
+  \Chame a função "LoadLibraryA" da biblioteca "kernel32.dll" com
   \ Carrega o módulo especificado no espaço de endereço do processo de chamada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibrarya
     O caractere inicial deste nome da biblioteca [lpLibFileName]
   Retornando um número identificador do processo.
   Se o número identificador do processo não for 0,
-    Processe "kernel32.dll" "GetProcAddress" com
+    Chame a função "GetProcAddress" da biblioteca "kernel32.dll" com
   \ Recupera o endereço de uma função ou variável exportada da biblioteca de vínculo dinâmico (DLL) especificada.
     \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/libloaderapi/nf-libloaderapi-getprocaddress
       O número identificador do processo [hModule]
@@ -9751,19 +9755,19 @@ Rotina para que se inicialize os contextos de dispositivo:
   Atribua o contexto de dispositivo de memória ao contexto do dispositivo atual.
 
 Rotina para que se inicialize o CGI:
-  Processe "kernel32.dll" "AllocConsole". \ Aloca um novo console para o processo de chamada.
+  Chame a função "AllocConsole" da biblioteca "kernel32.dll". \ Aloca um novo console para o processo de chamada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/console/allocconsole
-  Processe "kernel32.dll" "GetStdHandle" com
+  Chame a função "GetStdHandle" da biblioteca "kernel32.dll" com
   \ Recupera um identificador para o dispositivo padrão especificado (entrada padrão, saída padrão ou erro padrão).
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/console/getstdhandle
   -10 [nStdHandle = STD_INPUT_HANDLE]
   Retornando o número identificador do fluxo de entrada padrão.
-  Processe "kernel32.dll" "GetStdHandle" com
+  Chame a função "GetStdHandle" da biblioteca "kernel32.dll" com
   -11 [nStdHandle = STD_OUTPUT_HANDLE]
   Retornando o número identificador do fluxo de saída padrão.
 
 Rotina para que se inicialize o Component Object Model:
-  Processe "ole32.dll" "CoInitializeEx" com
+  Chame a função "CoInitializeEx" da biblioteca "ole32.dll" com
   \ Inicializa a biblioteca COM
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/combaseapi/nf-combaseapi-coinitializeex
     0 [pvReserved]
@@ -9797,7 +9801,7 @@ Rotina para que se inicialize os cursores (seta do mouse):
   Acrescente $10FFFFFF30FFFFFF787FFFFFF87FFFFF para a máscara de conjunção lógica.
   Acrescente $FC3FFFFFFC3FFFFFFE7FFFFFFFFFFFFF para a máscara de conjunção lógica.
   Acrescente $FF para a máscara de conjunção lógica usando 48.
-  Processe "user32.dll" "CreateCursor" com
+  Chame a função "CreateCursor" da biblioteca "user32.dll" com
   \ Cria um cursor com o tamanho, padrões de bits e ponto de acesso especificados.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-createcursor
     O número identificador deste módulo [hInst]
@@ -9820,7 +9824,7 @@ Rotina para que se inicialize os cursores (cursor de mão):
   Acrescente $0001FFFF8001FFFFC001FFFFC003FFFF para a máscara de conjunção lógica.
   Acrescente $E003FFFFF007FFFFF807FFFFF807FFFF para a máscara de conjunção lógica.
   Acrescente $FF para a máscara de conjunção lógica usando 64.
-  Processe "user32.dll" "CreateCursor" com
+  Chame a função "CreateCursor" da biblioteca "user32.dll" com
     O número identificador deste módulo
     e 2 [xHotSpot]
     e 1 [yHotSpot]
@@ -9837,7 +9841,7 @@ Rotina para que se inicialize os cursores (cursor de digitação):
   Acrescente $100000001000000010000000EE000000 para o máscara de disjunção exclusiva.
   Acrescente $00 para o máscara de disjunção exclusiva usando 64.
   Acrescente $FF para um máscara de conjunção lógica usando 128.
-  Processe "user32.dll" "CreateCursor" com
+  Chame a função "CreateCursor" da biblioteca "user32.dll" com
     O número identificador deste módulo [hInst]
     e 3 [xHotSpot]
     e 7 [yHotSpot]
@@ -9848,19 +9852,19 @@ Rotina para que se inicialize os cursores (cursor de digitação):
   Retornando o cursor de digitação.
 
 Rotina para que se inicialize as fontes:
-  Processe "gdi32.dll" "GetStockObject" com
+  Chame a função "GetStockObject" da biblioteca "gdi32.dll" com
   \ Recupera um identificador para uma das canetas, pincéis, fontes ou paletas de estoque.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getstockobject
   11 [i = ANSI_FIXED_FONT 0x0000000B]
   Retornando o null número da fonte.
-  Processe "gdi32.dll" "AddFontMemResourceEx" com 
+  Chame a função "AddFontMemResourceEx" da biblioteca "gdi32.dll" com 
   o caractere inicial desta fonte osmosiana
   e a quantidade de caracteres desta fonte osmosiana
   e 0 
   e o endereçamento dum número 
   retornando o recurso de fonte osmosiana.
-  \Processe "gdi32.dll" "AddFontMemResourceEx" com o caractere inicial desta fonte Segoe UI e a quantidade de caracteres desta fonte Segoe UI e 0 e o endereçamento dum número retornando o Segoe UI resource.
-  \Processe "gdi32.dll" "AddFontMemResourceEx" com
+  \Chame a função "AddFontMemResourceEx" da biblioteca "gdi32.dll" com o caractere inicial desta fonte Segoe UI e a quantidade de caracteres desta fonte Segoe UI e 0 e o endereçamento dum número retornando o Segoe UI resource.
+  \Chame a função "AddFontMemResourceEx" da biblioteca "gdi32.dll" com
   \ Adiciona o recurso de fonte de uma imagem de memória ao sistema.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-addfontmemresourceex
     \O caractere inicial desta fonte Tahoma [pFileView]
@@ -9878,7 +9882,7 @@ Rotina para que se inicialize as fontes:
 
 Rotina para que se inicialize gdi+:
   Atribua 1 ao GdiplusVersion dum GdiplusStartupInput.
-  Processe "gdiplus.dll" "GdiplusStartup" com
+  Chame a função "GdiplusStartup" da biblioteca "gdiplus.dll" com
   \ Inicializa o Windows GDI +.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/gdiplusinit/nf-gdiplusinit-gdiplusstartup
     O endereçamento deste gpToken [*token] \ Consulte https://learn.microsoft.com/pt-br/windows/desktop/api/gdiplusinit/nf-gdiplusinit-gdiplusshutdown
@@ -9886,25 +9890,25 @@ Rotina para que se inicialize gdi+:
     e 0. [*output] \ https://learn.microsoft.com/pt-br/windows/win32/api/gdiplusinit/ns-gdiplusinit-gdiplusstartupoutput
 
 Rotina para que se inicialize o contexto de dispositivo de memória:
-  Processe "gdi32.dll" "CreateCompatibleDC" com
+  Chame a função "CreateCompatibleDC" da biblioteca "gdi32.dll" com
   \ Cria um contexto de dispositivo de memória (DC) compatível com o dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-createcompatibledc
     O canvas da tela [hdc]
   Retornando o contexto de dispositivo de memória.
-  Processe "gdi32.dll" "GetCurrentObject" com
+  Chame a função "GetCurrentObject" da biblioteca "gdi32.dll" com
   \ Retorna um identificador do objeto atual
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getcurrentobject
     O contexto de dispositivo de memória [hDC]
     e 7 [OBJ_BITMAP]
   Retornando o identificador do objeto BitMap. [h]
-  Processe "gdi32.dll" "CreateCompatibleBitmap" com
+  Chame a função "CreateCompatibleBitmap" da biblioteca "gdi32.dll" com
   \ Cria um bitmap compatível com o dispositivo que está associado ao contexto de dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-createcompatiblebitmap
     O canvas da tela [hdc]
     e A largura do pixel desta tela [cx]
     e A altura do pixel desta tela [xy]
   Retornando um hBitMap.
-  Processe "gdi32.dll" "SelectObject" com
+  Chame a função "SelectObject" da biblioteca "gdi32.dll" com
   \ Seleciona um objeto no contexto de dispositivo (DC) especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-selectobject
     O contexto de dispositivo de memória [hdc]
@@ -9914,7 +9918,7 @@ Rotina para que se inicialize o contexto de dispositivo de memória:
 Rotina para que se inicialize o módulo:
   Atribua 512 para uma quantidade de caracteres.
   Reaponte o caractere inicial deste temp endereço completo usando a quantidade de caracteres.
-  Processe "kernel32.dll" "GetTempPathA" com
+  Chame a função "GetTempPathA" da biblioteca "kernel32.dll" com
   \ Recupera o caminho do diretório designado para arquivos temporários.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-gettemppatha
     A quantidade de caracteres [nBufferLength]
@@ -9922,14 +9926,14 @@ Rotina para que se inicialize o módulo:
   Retornando a quantidade de caracteres.
   Atribua o caractere inicial deste temp endereço completo mais a quantidade de caracteres menos 1 ao caractere final deste temp endereço completo.
   Anexe o caractere NULL após o temp endereço completo.
-  Processe "kernel32.dll" "GetModuleHandleA" com
+  Chame a função "GetModuleHandleA" da biblioteca "kernel32.dll" com
   \Recupera um identificador de módulo para o módulo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlea
   0 [lpModuleName]
   Retornando o número identificador deste módulo.
   Atribua 512 à quantidade de caracteres.
   Reaponte o caractere inicial deste endereço completo deste módulo usando a quantidade de caracteres.
-  Processe "kernel32.dll" "GetModuleFileNameA" com
+  Chame a função "GetModuleFileNameA" da biblioteca "kernel32.dll" com
   \ Recupera o caminho totalmente qualificado para o arquivo que contém o módulo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamea
     O número identificador deste módulo [hModule]
@@ -9950,7 +9954,7 @@ Rotina para que se inicialize o módulo:
 Rotina para que se inicialize o mouse:
   Atribua 1 ao botão esquerdo deste mouse.
   Atribua 2 ao botão direito deste mouse.
-  Processe "user32.dll" "GetSystemMetrics" com
+  Chame a função "GetSystemMetrics" da biblioteca "user32.dll" com
   \Recupera a métrica do sistema especificada ou a definição de configuração do sistema.
   \ https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-getsystemmetrics
   23 [nIndex = SM_SWAPBUTTON]
@@ -9968,11 +9972,11 @@ Rotina para que se inicialize a área de impressão:
   \ O significado de cada valor está descrito em: https://learn.microsoft.com/pt-br/windows/win32/api/commdlg/ns-commdlg-printdlga
  Aos Flags deste PrintDlgEx.
   Atribua -1 [START_PAGE_GENERAL] ao nStartPage deste PrintDlgEx.
-  Processe "comdlg32.dll" "PrintDlgExA" com
+  Chame a função "PrintDlgExA" da biblioteca "comdlg32.dll" com
   \ Exibe a folha de propriedades de impressão
   \ Documentação: -> https://learn.microsoft.com/pt-br/previous-versions/windows/desktop/legacy/ms646942(v=vs.85)
     O endereçamento deste PrintDlgEx. [lppd]
-  Processe "kernel32.dll" "GlobalFree" com
+  Chame a função "GlobalFree" da biblioteca "kernel32.dll" com
   \A função GlobalFree libera o objeto de memória global especificado e invalida seu identificador
   \ Documentação https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globalfree
     O hDevNames deste PrintDlgEx.[hMem]
@@ -9980,12 +9984,12 @@ Rotina para que se inicialize a área de impressão:
   Atribua o hDC deste PrintDlgEx à área de impressão.
 
 Rotina para que se inicialize a tela:
-  Processe "user32.dll" "GetSystemMetrics" com
+  Chame a função "GetSystemMetrics" da biblioteca "user32.dll" com
   \ Obtém o tamanho da tela, em pixels
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-getsystemmetrics
   0 [nIndex = SM_CXSCREEN]
   Retornando a largura do pixel desta tela.
-  Processe "user32.dll" "GetSystemMetrics" com
+  Chame a função "GetSystemMetrics" da biblioteca "user32.dll" com
   1 [nIndex = SM_CYSCREEN]
   Retornando a altura do pixel desta tela.
   Atribua 96 ao ppi.
@@ -9996,7 +10000,7 @@ Rotina para que se inicialize a tela:
   Subtraia a quantidade de twips/pixel desde o canto inferior direito desta tela.
 
 Rotina para que se inicialize o canvas da tela:
-  Processe "user32.dll" "GetDC" com
+  Chame a função "GetDC" da biblioteca "user32.dll" com
   \ Retorna o identificador do "contexto de dispositivo" (DC) de uma janela da tela inteira.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-getdc
     A janela principal do programa [hWnd]
@@ -10006,7 +10010,7 @@ Rotina para que se inicialize o canvas da tela:
 Rotina para que se inicialize um sintetizador de voz:
   Converta "{96749377-3391-11D2-9EE3-00C04F797396}" [CLSID_SpVoice] para um CLSID.
   Converta "{6C44DF74-72B9-4992-A1EC-EF996E0422D4}" [IID_ISpVoice] para um IID.
-  Processe "ole32.dll" "CoCreateInstance" com
+  Chame a função "CoCreateInstance" da biblioteca "ole32.dll" com
   \ Cria e inicializa um objeto da classe associada para um CLSID especificado
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstance
     O endereçamento deste CLSID [rclsid]
@@ -10027,10 +10031,10 @@ Rotina para que se inicialize a janela do programa:
   \ Define o procedimento da classe da janela como sendo WndProc
   Atribua o número identificador deste módulo ao hInstance desta classe da janela.
   Atribua o caractere inicial deste nome deste módulo ao lpszClassName desta classe da janela.
-  Processe "user32.dll" "RegisterClassExA" \ Registra uma classe de janela.
+  Chame a função "RegisterClassExA" da biblioteca "user32.dll" \ Registra uma classe de janela.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-registerclassexa
   com o endereçamento desta classe da janela. [*unnamedParam1]
-  Processe "user32.dll" "CreateWindowExA" com
+  Chame a função "CreateWindowExA" da biblioteca "user32.dll" com
   \ Cria a janela
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-createwindowexa
   \https://learn.microsoft.com/pt-br/windows/desktop/api/winuser/nf-winuser-createwindowa
@@ -10050,14 +10054,14 @@ Rotina para que se inicialize a janela do programa:
     e O número identificador deste módulo [hInstance]
     e 0. [lpParam]
   Se o tipo da aplicação não for "console",
-    Processe "user32.dll" "ShowWindow" com
+    Chame a função "ShowWindow" da biblioteca "user32.dll" com
   \ Define o estado de exibição da janela especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-showwindow
       A janela principal do programa [hWnd]
       e 1. [nCmdShow = SW_SHOWNORMAL]
 
 Rotina para que se inicialize a infraestrutura WinSock:
-  Processe "ws2_32.dll" "WSAStartup" com
+  Chame a função "WSAStartup" da biblioteca "ws2_32.dll" com
   \ Inicia o uso da DLL Winsock por um processo.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winsock/nf-winsock-wsastartup
     2 [wVersionRequired]
@@ -10353,7 +10357,7 @@ Rotina para que se localize uma localização usando um par de números:
 
 Rotina para que se lock um gpBitmap usando um BitmapData (espaço de cor RGB de 24 bits):
   Atribua o GpRect deste gpBitmap para um GpRect.
-  Processe "gdiplus.dll" "GdipBitmapLockBits" com
+  Chame a função "GdipBitmapLockBits" da biblioteca "gdiplus.dll" com
   \ Bloqueia uma parte retangular dum bitmap e fornece um buffer temporário que você pode usar para ler ou gravar dados de pixel em um formato especificado.
   \ Documentação: -. https://learn.microsoft.com/pt-br/windows/win32/api/gdiplusheaders/nf-gdiplusheaders-bitmap-lockbits
    O gpBitmap [bitmap]
@@ -10428,7 +10432,7 @@ Rotina para que se cubra internamente uma elipse:
   Destrua o hRgn.
 
 Rotina para que se cubra internamente uma hRgn:
-  Processe "gdi32.dll" "ExtSelectClipRgn" com
+  Chame a função "ExtSelectClipRgn" da biblioteca "gdi32.dll" com
   \ Combina umaa região especificada com a região de recorte atual usando o modo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-extselectcliprgn
     O contexto do dispositivo atual [hdc]
@@ -10488,7 +10492,7 @@ Rotina para que se cubra externamente uma elipse:
   Destrua o hRgn.
 
 Rotina para que se cubra externamente uma hRgn:
-  Processe "gdi32.dll" "ExtSelectClipRgn" com
+  Chame a função "ExtSelectClipRgn" da biblioteca "gdi32.dll" com
     O contexto do dispositivo atual [hdc]
     e O hRgn [hrgn]
     e 1. [mode = RGN_AND]
@@ -10504,7 +10508,7 @@ Rotina para que se cubra externamente uma caixa arredondada:
   Destrua o hRgn.
 
 Rotina para que se minimize um janela do programa:
-  Processe "user32.dll" "ShowWindow" com
+  Chame a função "ShowWindow" da biblioteca "user32.dll" com
   \Define o estado de exibição da janela especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-showwindow
     A janela do programa [hWnd]
@@ -10516,7 +10520,7 @@ Rotina para que se inverta horizontalmente o gpBitmap em uma imagem:
   Inverta horizontalmente o gpBitmap desta imagem.
 
 Rotina para que se inverta horizontalmente um GpImage:
-  Processe "gdiplus.dll" "GdipImageRotateFlip" com
+  Chame a função "GdipImageRotateFlip" da biblioteca "gdiplus.dll" com
   \ Gira e vira a imagem.
   \ https://learn.microsoft.com/pt-br/windows/win32/api/gdiplusheaders/nf-gdiplusheaders-image-rotateflip
     O GpImage [*image]
@@ -10707,13 +10711,13 @@ Rotina para que se mova umas listas para umas outras listas:
 
 Rotina para que se mova para a esquerda uma janela do programa;
 Rotina para que se mova uma janela do programa para a esquerda:
-  Processe "user32.dll" "GetWindowRect" com
+  Chame a função "GetWindowRect" da biblioteca "user32.dll" com
   \ Recupera as dimensões do retângulo delimitador da janela especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-getwindowrect
     A janela principal do programa [hWnd]
     e O endereçamento duma caixa. [lpRect] \ Consulte https://learn.microsoft.com/pt-br/windows/win32/api/windef/ns-windef-rect
   Subtraia a largura do pixel desta tela desde a coordenada X1 desta caixa.
-  Processe "user32.dll" "MoveWindow" com
+  Chame a função "MoveWindow" da biblioteca "user32.dll" com
   \ Altera a posição e as dimensões da janela especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-movewindow
     A janela do programa [hWnd]
@@ -10725,11 +10729,11 @@ Rotina para que se mova uma janela do programa para a esquerda:
 
 Rotina para que se mova para a direita uma janela do programa;
 Rotina para que se mova uma janela do programa para a direita:
-  Processe "user32.dll" "GetWindowRect" com
+  Chame a função "GetWindowRect" da biblioteca "user32.dll" com
     A janela principal do programa [hWnd]
     e O endereçamento duma caixa. [lpRect]
   Adicione a largura do pixel desta tela para a coordenada X1 desta caixa.
-  Processe "user32.dll" "MoveWindow" com
+  Chame a função "MoveWindow" da biblioteca "user32.dll" com
     A janela do programa [hWnd]
     e A coordenada X1 desta caixa [X]
     e A coordenada Y1 desta caixa [Y]
@@ -10765,41 +10769,41 @@ Rotina para que se normalize uma caixa:
     Permute a coordenada Y1 desta caixa com a coordenada Y2 desta caixa.
 
 Rotina para que se normalize um canvas:
-  Processe "gdi32.dll" "SetGraphicsMode" com
+  Chame a função "SetGraphicsMode" da biblioteca "gdi32.dll" com
   \ Define o modo gráfico para o contexto de dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setgraphicsmode
     O canvas [hdc]
     e 2. [iMode = GM_ADVANCED]
-  Processe "gdi32.dll" "SetBkMode" com
+  Chame a função "SetBkMode" da biblioteca "gdi32.dll" com
   \ Define o modo de mistura de plano de fundo do contexto de dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setbkmode
     O canvas [hdc]
     e 1. [mode = TRANSPARENT]
-  Processe "gdi32.dll" "SetMapMode" com
+  Chame a função "SetMapMode" da biblioteca "gdi32.dll" com
   \ Define o modo de mapeamento do contexto de dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setmapmode
     O canvas [hdc]
     e 8. [iMode = MM_ANISOTROPIC ]
-  Processe "gdi32.dll" "SetViewportOrgEx" com
+  Chame a função "SetViewportOrgEx" da biblioteca "gdi32.dll" com
   \ Especifica qual ponto do dispositivo mapeia para a origem da janela (0,0).
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setviewportorgex
     O canvas [hdc]
     e 0 [x]
     e 0 [y]
     e nil. [lppt] \ Consulte https://learn.microsoft.com/pt-br/windows/win32/api/windef/ns-windef-point
-  Processe "gdi32.dll" "SetViewportExtEx" com
+  Chame a função "SetViewportExtEx" da biblioteca "gdi32.dll" com
   \ Define a extensão horizontal e vertical da janela de visualização de um contexto de dispositivo
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setviewportextex
     O canvas [hdc]
     e O ppi [x]
     e O ppi [y]
     e nil. [lpsz] \ Consulte https://learn.microsoft.com/pt-br/previous-versions/dd145106(v=vs.85)
-  Processe "gdi32.dll" "SetWindowOrgEx" com
+  Chame a função "SetWindowOrgEx" da biblioteca "gdi32.dll" com
     O canvas [hdc]
     e 0 [x]
     e 0 [y]
     e nil. [lppt]
-  Processe "gdi32.dll" "SetWindowExtEx" com
+  Chame a função "SetWindowExtEx" da biblioteca "gdi32.dll" com
   \ Define a extensão horizontal e vertical da janela de um contexto de dispositivo
   \ https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setwindowextex
     O canvas [hdc]
@@ -10965,7 +10969,7 @@ Rotina para que se escolha aleatoriamente um número dentre uma quantia em um seg
   Atribua o número ao número deste contexto.
 
 Rotina para que se toque um wave:
-  Processe "winmm.dll" "PlaySound" com
+  Chame a função "PlaySound" da biblioteca "winmm.dll" com
   \ Reproduz um som especificado pelo nome de arquivo, recurso ou evento do sistema fornecido.
   \ Documentação: -> https://learn.microsoft.com/pt-br/previous-versions//dd743680(v=vs.85)
     O caractere inicial desta wave [pszSound]
@@ -10973,7 +10977,7 @@ Rotina para que se toque um wave:
     e 5. [fdwSound = SND_MEMORY+SND_ASYNC]
 
 Rotina para que se toque um wave e espere:
-  Processe "winmm.dll" "PlaySound" com
+  Chame a função "PlaySound" da biblioteca "winmm.dll" com
     O caractere inicial desta wave [pszSound]
     e 0 [hmod]
     e 4. [fdwSound = SND_MEMORY+SND_SYNC]
@@ -10983,7 +10987,7 @@ Rotina para que se reproduza um arquivo de som;
 Rotina para que se toque um arquivo de som:
   Preserve o arquivo de som.
   Anexe o caractere NULL após o arquivo de som.
-  Processe "winmm.dll" "PlaySound" com
+  Chame a função "PlaySound" da biblioteca "winmm.dll" com
     O caractere inicial deste arquivo de som [pszSound]
     e 0 [hmod]
     e 131073. [fdwSound = SND_FILENAME+SND_ASYNC]
@@ -10993,7 +10997,7 @@ Rotina para que se reproduza um arquivo de som e espere;
 Rotina para que se toque um arquivo de som e espere:
   Preserve o arquivo de som.
   Anexe o caractere NULL após o arquivo de som.
-  Processe "winmm.dll" "PlaySound" com
+  Chame a função "PlaySound" da biblioteca "winmm.dll" com
     O caractere inicial deste arquivo de som [pszSound]
     e 0 [hmod]
     e 131072. [fdwSound = SND_FILENAME+SND_SYNC]
@@ -11140,37 +11144,37 @@ Rotina para que se atribua uma string para uma caixa de texto:
 
 Rotina para que se envie uma string para a área de transferência do Windows;
 Rotina para que se atribua uma string sobre a área de transferência do Windows:
-  Processe "user32.dll" "OpenClipboard" com
+  Chame a função "OpenClipboard" da biblioteca "user32.dll" com
   \ Abre a área de transferência para exame e impede que outros aplicativos modifiquem o conteúdo da área de transferência.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-openclipboard
     A janela principal do programa. [hWndNewOwner]
-  Processe "user32.dll" "EmptyClipboard". \ Esvazia a área de transferência e libera identificadores para os dados da área de transferência.
+  Chame a função "EmptyClipboard" da biblioteca "user32.dll". \ Esvazia a área de transferência e libera identificadores para os dados da área de transferência.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-emptyclipboard
   Atribua a quantidade de caracteres desta string mais 1 para um número.
-  Processe "kernel32.dll" "GlobalAlloc" com
+  Chame a função "GlobalAlloc" da biblioteca "kernel32.dll" com
     \ Aloca o número especificado de bytes do heap.
     \ Documentação: ->  https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globalalloc
     66 [uFlags = GHND - 0x0042 - unifica GMEM_MOVEABLE e GMEM_ZEROINIT.]
     e O número [dwBytes]
     Retornando um número identificador.
-  Processe "kernel32.dll" "GlobalLock" com
+  Chame a função "GlobalLock" da biblioteca "kernel32.dll" com
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globallock
     O número identificador [hMem]
     Retornando um ponteiro.
   \Copie os bytes presentes entre [intervalo inicial] e o [intervalo final] para o [endereço de destino] .
   Copie bytes desde o caractere inicial desta string para o ponteiro pela quantidade de caracteres desta string.
-  Processe "kernel32.dll" "GlobalUnlock" com
+  Chame a função "GlobalUnlock" da biblioteca "kernel32.dll" com
   \ Diminui a contagem de bloqueios associada para um objeto de memória que foi alocado com GMEM_MOVEABLE.
   \ Documentação: ->  https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globalunlock
     O número identificador. [hMem] \Um identificador para o objeto de memória global
-  Processe "user32.dll" "SetClipboardData" com
+  Chame a função "SetClipboardData" da biblioteca "user32.dll" com
   \ Coloca dados na área de transferência em um formato de área de transferência especificado.
   \ https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-setclipboarddata
     1 [uFormat = CF_TEXT]
     \Para obter mais informações, consulte https://learn.microsoft.com/pt-br/windows/desktop/dataxchg/clipboard-formats
     \e https://learn.microsoft.com/pt-br/windows/desktop/dataxchg/clipboard-formats
     e O número identificador. [hMem]
-  Processe "user32.dll" "CloseClipboard". \Fecha a área de transferência.
+  Chame a função "CloseClipboard" da biblioteca "user32.dll". \Fecha a área de transferência.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-closeclipboard
 
 Função para que se atribua a largura duma string para uma largura: \ unidade "e.m"?
@@ -11181,7 +11185,7 @@ Rotina para que se atribua um subtexto para um segundo subtexto:
   Copie bytes desde o endereçamento deste subtexto para o endereçamento deste segundo subtexto pela magnitude deste subtexto.
 
 Função para que se atribua o grupo data-hora deste sistema para um grupo data-hora:
-  Processe "kernel32.dll" "GetLocalTime" com
+  Chame a função "GetLocalTime" da biblioteca "kernel32.dll" com
   \ Recupera a data e hora atuais no horário local.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/sysinfoapi/nf-sysinfoapi-getlocaltime
     O endereçamento dum SYSTEMTIME. [lpSystemTime]
@@ -11197,16 +11201,16 @@ Função para que se atribua o grupo data-hora deste sistema para um grupo data-ho
 O sistema é uma estrutura.
 
 Função para que se atribua o último erro deste sistema para um número:
-  Processe "kernel32.dll" "GetLastError" retornando o número. \ Recupera o valor do código do último erro do segmento de chamada.
+  Chame a função "GetLastError" da biblioteca "kernel32.dll" retornando o número. \ Recupera o valor do código do último erro do segmento de chamada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/errhandlingapi/nf-errhandlingapi-getlasterror
 
 Função para que se atribua o último erro do windows sockets deste sistema para um número:
-  Processe "ws2_32.dll" "WSAGetLastError" retornando o número. \ Retorna o status de erro da última operação do Windows Sockets que falhou.
+  Chame a função "WSAGetLastError" da biblioteca "ws2_32.dll" retornando o número. \ Retorna o status de erro da última operação do Windows Sockets que falhou.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winsock/nf-winsock-wsagetlasterror
 
 Função para que se atribua a contagem de intervalos deste sistema para uns intervalos:
   \ reinicia a cada 24 dias, 19 horas e 12 minutos aproximadamente (32 bits)
-  Processe "kernel32.dll" "GetTickCount" retornando os intervalos. \Recupera o número de milissegundos decorridos desde que o sistema foi iniciado, até 49 dias, 16 horas e 48 minutos
+  Chame a função "GetTickCount" da biblioteca "kernel32.dll" retornando os intervalos. \Recupera o número de milissegundos decorridos desde que o sistema foi iniciado, até 49 dias, 16 horas e 48 minutos
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount
   Conjuncione logicamente os intervalos com o maior número.
 
@@ -11380,7 +11384,7 @@ Rotina para que se renuncie para o controle:
   Enfileire o evento.
 
 Rotina para que se atualize a tela usando uma caixa:
-  Processe "gdi32.dll" "BitBlt" com
+  Chame a função "BitBlt" da biblioteca "gdi32.dll" com
   \ Executa uma transferência de bloco de bits dos dados de cor
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-bitblt
     O canvas da tela [hdc]
@@ -11575,7 +11579,7 @@ Rotina para que se rename um endereço completo para um segundo endereço completo
   Preserve o segundo endereço completo.
   Remova alguma barra invertida final desde o segundo endereço completo.
   Anexe o caractere NULL após o segundo endereço completo.
-  Processe "kernel32.dll" "MoveFileA" com
+  Chame a função "MoveFileA" da biblioteca "kernel32.dll" com
   \ Move um arquivo ou um diretório existente
   \ Documentação: ->  https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-movefilea
     O caractere inicial deste endereço completo [lpExistingFileName]
@@ -11682,7 +11686,7 @@ Rotina para que se redimensione uma imagem para uma largura por uma altura:
   Se a imagem for inexistente, retorne.
   Atribua a largura dividido pela quantidade de twips/pixel para uma largura denominada largura do pixel.
   Atribua a altura dividido pela quantidade de twips/pixel para uma altura denominada altura do pixel.
-  Processe "gdiplus.dll" "GdipCreateBitmapFromScan0" com
+  Chame a função "GdipCreateBitmapFromScan0" da biblioteca "gdiplus.dll" com
   \Cria um objeto Bitmap com base em uma matriz de bytes junto com informações de tamanho e formato.
     A largura do pixel [width] e 
     A altura do pixel [height]
@@ -11690,11 +11694,11 @@ Rotina para que se redimensione uma imagem para uma largura por uma altura:
     e 137224 [0x21808 = format = PixelFormat24bppRGB] \ Consulte https://learn.microsoft.com/pt-br/windows/desktop/gdiplus/-gdiplus-constant-image-pixel-format-constants
     e 0 [*scan0] \
     e O endereçamento dum gpBitmap. [*bitmap] \
-  Processe "gdiplus.dll" "GdipGetImageGraphicsContext" com
+  Chame a função "GdipGetImageGraphicsContext" da biblioteca "gdiplus.dll" com
   \ Cria um objeto Graphics associado para um objeto Image.
     O gpBitmap [*image] \ Consulte https://learn.microsoft.com/pt-br/windows/desktop/api/gdiplusheaders/nl-gdiplusheaders-image
     e O endereçamento dum gpGraphic. [**graphics]
-  Processe "gdiplus.dll" "GdipDrawImageRectRectI" com
+  Chame a função "GdipDrawImageRectRectI" da biblioteca "gdiplus.dll" com
   \ Desenha uma imagem em um local especificado.
    O gpGraphic [*graphics]
    e O gpBitmap desta imagem [*image] \ https://learn.microsoft.com/pt-br/windows/desktop/api/gdiplusheaders/nl-gdiplusheaders-image
@@ -11708,7 +11712,7 @@ Rotina para que se redimensione uma imagem para uma largura por uma altura:
    e 2 [srcUnit = UnitPixel]
    e nil [*imageAttributes]  \ https://learn.microsoft.com/pt-br/windows/desktop/api/gdiplusimageattributes/nl-gdiplusimageattributes-imageattributes
    e nil [callback] e 0. [*callbackData]
-  Processe "gdiplus.dll" "GdipDeleteGraphics" com
+  Chame a função "GdipDeleteGraphics" da biblioteca "gdiplus.dll" com
   \ Exclui o objeto Graphics especificado.
    O gpGraphic. [*graphics]
   Destrua o gpBitmap desta imagem.
@@ -11753,7 +11757,7 @@ Rotina para que se reinicie um temporizador:
   Atribua a contagem de intervalos deste sistema aos intervalos iniciais deste temporizador.
 
 Rotina para que se restaure um canvas:
-  Processe "gdi32.dll" "RestoreDC" com
+  Chame a função "RestoreDC" da biblioteca "gdi32.dll" com
   \ Restaura um contexto de dispositivo (DC) para o estado especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-restoredc
     O canvas [hDC]
@@ -11771,7 +11775,7 @@ Rotina para que se restaure um contexto:
   Destrua o novo contexto.
 
 Rotina para que se restaure uma janela do programa:
-  Processe "user32.dll" "ShowWindow" com
+  Chame a função "ShowWindow" da biblioteca "user32.dll" com
   \ Define o estado de exibição de uma janela
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-showwindow
     A janela do programa [hWnd] e 9. [nCmdShow = SW_RESTORE]
@@ -11839,7 +11843,7 @@ Rotina para que se rotacione uma elipse:
 
 Rotina para que se rotacione um GpImage:
   Se o GpImage for inexistente, retorne.
-  Processe "gdiplus.dll" "GdipImageRotateFlip" com
+  Chame a função "GdipImageRotateFlip" da biblioteca "gdiplus.dll" com
   \ Gira e/ou inverte a imagem.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/gdiplusheaders/nf-gdiplusheaders-image-rotateflip
     O GpImage  [*image] e 1 [Rotate90FlipNone]. \ Consulte https://learn.microsoft.com/pt-br/windows/win32/api/gdiplusimaging/ne-gdiplusimaging-rotatefliptype
@@ -11854,7 +11858,7 @@ Rotina para que se rotacione um GpImage usando um ângulo:
     Atribua 2 [Rotate180FlipNone ] ao número.
   Se o ângulo for 2700, 
     Atribua 3 [Rotate270FlipNone ] ao número.
-  Processe "gdiplus.dll" "GdipImageRotateFlip" com
+  Chame a função "GdipImageRotateFlip" da biblioteca "gdiplus.dll" com
     O GpImage  [*image]
     e O número.
 
@@ -11951,7 +11955,7 @@ Rotina para que se arredonde um par de números usando o múltiplo imediato de um 
   Arredonde o número Y deste par de números usando o múltiplo imediato desse número.
 
 Rotina para que se salve um canvas:
-  Processe "gdi32.dll" "SaveDC" com
+  Chame a função "SaveDC" da biblioteca "gdi32.dll" com
   \ Salva o estado atual do contexto de dispositivo especificado (DC)
   \ Documentação: ->  https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-savedc
     O canvas. [hdc]
@@ -12251,7 +12255,7 @@ Rotina para que se envie um trecho para um soquete:
   Atribua a quantidade de caracteres deste trecho para uma quantidade de caracteres.
   Itere.
     Se a quantidade de caracteres for 0, pare.
-    Processe "ws2_32.dll" "send" com
+    Chame a função "send" da biblioteca "ws2_32.dll" com
   \ Envia dados para um soquete conectado.
     \ https://learn.microsoft.com/pt-br/windows/win32/api/winsock2/nf-winsock2-envie
       O soquete [s]
@@ -12270,7 +12274,7 @@ Rotina para que se envie um trecho para um soquete:
 
 Rotina para que se envie uma data string para uma requisição WinHTTP:
   Se a requisição WinHTTP for inexistente, retorne.
-  Processe "winhttp.dll" "WinHttpSendRequest" com
+  Chame a função "WinHttpSendRequest" da biblioteca "winhttp.dll" com
   \ Envia uma solicitação para um servidor HTTP.
   \ https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/nf-winhttp-winhttpsendrequest
     O número identificador de requisição desta requisição WinHTTP [hRequest]
@@ -12421,27 +12425,27 @@ Rotina para que se envie uma string para um soquete e receba uma response string
 
 Rotina para que se defina o código da cor de um canvas usando uma cor:
   Converta a cor para um código da cor.
-  Processe "gdi32.dll" "SetTextColor" com
+  Chame a função "SetTextColor" da biblioteca "gdi32.dll" com
   \ Define a cor do texto para o contexto de dispositivo especificado para a cor especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-settextcolor
     O canvas [hdc]
     e O código da cor.
 
 Rotina para que se defina o drawing origem para uma localização:
-  Processe "gdi32.dll" "GetDeviceCaps" com
+  Chame a função "GetDeviceCaps" da biblioteca "gdi32.dll" com
   \ Recupera informações específicas do dispositivo para o dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getdevicecaps
     O contexto do dispositivo atual [hdc]
     e 112 [index = PhysicalOffsetX]
   Retornando o número X dum par de números.
-  Processe "gdi32.dll" "GetDeviceCaps" com
+  Chame a função "GetDeviceCaps" da biblioteca "gdi32.dll" com
     O contexto do dispositivo atual
     e 113 [PhysicalOffsetY ]
   Retornando o número Y deste par de números.
   Inverta o sinal desse par de números.
   Se o contexto do dispositivo atual não for a área de impressão, 
     Limpe o par de números.
-  Processe "gdi32.dll" "SetViewportOrgEx" com
+  Chame a função "SetViewportOrgEx" da biblioteca "gdi32.dll" com
   \ Especifica qual ponto do dispositivo mapeia para a origem da janela (0,0).
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setviewportorgex
     O contexto do dispositivo atual [hdc]
@@ -12449,13 +12453,13 @@ Rotina para que se defina o drawing origem para uma localização:
     e O número Y deste par de números  [y]
     e nil. [lppt] \ Consulte https://learn.microsoft.com/pt-br/windows/win32/api/windef/ns-windef-point
   Preserve a localização.
-  Processe "gdi32.dll" "LPtoDP" com
+  Chame a função "LPtoDP" da biblioteca "gdi32.dll" com
   \ Converte coordenadas lógicas em coordenadas de dispositivo.
   \ https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-lptodp
     O contexto do dispositivo atual [hDC]
     e O endereçamento desta localização [lppt]
     e 1. [c]
-  Processe "gdi32.dll" "SetViewportOrgEx" com
+  Chame a função "SetViewportOrgEx" da biblioteca "gdi32.dll" com
     O contexto do dispositivo atual
     e A coordenada X desta localização e A coordenada Y desta localização
     e nil.
@@ -12468,13 +12472,13 @@ Rotina para que se ligue um sinalizador:
 Rotina para que se defina um endereço completo para modo de leitura&gravação:
   Preserve o endereço completo.
   Anexe o caractere NULL após o endereço completo.
-  Processe "kernel32.dll" "GetFileAttributesA" com
+  Chame a função "GetFileAttributesA" da biblioteca "kernel32.dll" com
   \ Obtém os atributos de um arquivo ou pasta presente no sistema de arquivos
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-getfileattributesavo.
     O caractere inicial deste endereço completo [lpFileName]
   Retornando um número.\ Consulte https://learn.microsoft.com/pt-br/windows/desktop/FileIO/file-attribute-constants
   Conjuncione logicamente o número com -2 [todos os atributos com exceção de FILE_ATTRIBUTE_READONLY].
-  Processe "kernel32.dll" "SetFileAttributesA" com
+  Chame a função "SetFileAttributesA" da biblioteca "kernel32.dll" com
   \ Define os atributos de um arquivo ou diretório.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-setfileattributesa
     O caractere inicial deste endereço completo [lpFileName]
@@ -12488,11 +12492,11 @@ Rotina para que se mostre um console:
   Restaure o contexto do dispositivo atual.
 
 Rotina para que se mostre um cursor:
-  Processe "user32.dll" "SetCursor" com
+  Chame a função "SetCursor" da biblioteca "user32.dll" com
   \ Define o formato do cursor.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-setcursor
     O cursor. [hCursor]
-  Processe "user32.dll" "ShowCursor" com
+  Chame a função "ShowCursor" da biblioteca "user32.dll" com
   \ Exibe ou oculta o cursor.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-showcursor
     1 [bShow]
@@ -13113,7 +13117,7 @@ Rotina para que se comece um processo usando um endereço completo:
   Extraia um endereço da pasta desde o endereço completo.
   Anexe o caractere NULL após o endereço da pasta.
   Preserve o endereço completo. Anexe o caractere NULL após o endereço completo.
-  Processe "kernel32.dll" "CreateProcessA" com
+  Chame a função "CreateProcessA" da biblioteca "kernel32.dll" com
   \ Cria um novo processo e seu thread principal.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessa
     O caractere inicial deste endereço completo [lpApplicationName]
@@ -13138,12 +13142,12 @@ Rotina para que se comece um processo usando um endereço completo:
     Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut;
     Retorne.
   Atribua o hprocess deste PROCESS_INFORMATION ao processo.
-  Processe "kernel32.dll" "CloseHandle" com
+  Chame a função "CloseHandle" da biblioteca "kernel32.dll" com
   \ Fecha um identificador de objeto aberto.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/handleapi/nf-handleapi-closehandle
     O hthread deste PROCESS_INFORMATION. [hObject]
   Direcione um ponteiro para a rotina Aguarde por um ponteiro de processo.
-  Processe "kernel32.dll" "CreateThread" com
+  Chame a função "CreateThread" da biblioteca "kernel32.dll" com
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/processthreadsapi/nf-processthreadsapi-createthread
   \ Cria um thread a ser executado no espaço de endereço virtual do processo de chamada.
     0 [lpThreadAttributes] \ Consulte https://learn.microsoft.com/pt-br/previous-versions/windows/desktop/legacy/aa379560(v=vs.85)
@@ -13153,7 +13157,7 @@ Rotina para que se comece um processo usando um endereço completo:
     e 0 [dwCreationFlags]
     e O endereçamento dum segundo número [lpThreadId]
   Retornando um número identificador.
-  Processe "kernel32.dll" "CloseHandle" com
+  Chame a função "CloseHandle" da biblioteca "kernel32.dll" com
   \ Fecha um identificador de objeto aberto.
   \ https://learn.microsoft.com/pt-br/windows/win32/api/handleapi/nf-handleapi-closehandle
     O número identificador. [hObject]\ não finaliza a thread, apenas devolve o número
@@ -13241,7 +13245,7 @@ Rotina para que se comece com nada em um ponteiro:
 
 Rotina para que se suspenda um processo:
   Se o processo for 0, retorne.
-  Processe "kernel32.dll" "TerminateProcess" com
+  Chame a função "TerminateProcess" da biblioteca "kernel32.dll" com
   \ Encerra o processo especificado e todos os seus threads.
   \ Documentação: ->  https://learn.microsoft.com/pt-br/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminateprocess
     O processo [hProcess] \ Consulte https://learn.microsoft.com/pt-br/windows/desktop/ProcThread/process-security-and-access-rights
@@ -13346,7 +13350,7 @@ Rotina para que se vire para a direita uns pontos osmosianos:
   Vire para a fração.
 
 Rotina para que se exponha tudo:
-  Processe "gdi32.dll" "SelectClipRgn" com
+  Chame a função "SelectClipRgn" da biblioteca "gdi32.dll" com
   \ Seleciona uma região como a região de recorte atual para um contexto de dispositivo
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-selectcliprgn
     O contexto do dispositivo atual [hdc]
@@ -13363,7 +13367,7 @@ Rotina para que se exponha conteúdo de uma elipse:
   Destrua o hRgn.
 
 Rotina para que se exponha conteúdo de uma hRgn:
-  Processe "gdi32.dll" "ExtSelectClipRgn" com
+  Chame a função "ExtSelectClipRgn" da biblioteca "gdi32.dll" com
   \ Combina a região especificada com a região de recorte atual usando o modo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-extselectcliprgn
     O contexto do dispositivo atual e [hdc]
@@ -13392,7 +13396,7 @@ Rotina para que se exponha exterior de uma elipse:
 
 Rotina para que se exponha exterior de uma hRgn:
   Crie uma old hRgn usando o retângulo abstrato.
-  Processe "gdi32.dll" "GetClipRgn" com
+  Chame a função "GetClipRgn" da biblioteca "gdi32.dll" com
   \ Recupera um identificador que identifica a região de recorte definida pelo aplicativo atual para o contexto de dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getcliprgn
     O contexto do dispositivo atual e [hdc]
@@ -13400,18 +13404,18 @@ Rotina para que se exponha exterior de uma hRgn:
   Retornando um número.
   Se o número não for 1, 
     Limpe a old hRgn.
-  Processe "gdi32.dll" "SelectClipRgn" com
+  Chame a função "SelectClipRgn" da biblioteca "gdi32.dll" com
   \ Seleciona uma região como a região de recorte atual para o contexto de dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-selectcliprgn
     O contexto do dispositivo atual [hdc]
     e 0. [hrgn]
-  Processe "gdi32.dll" "ExtSelectClipRgn" com
+  Chame a função "ExtSelectClipRgn" da biblioteca "gdi32.dll" com
   \ Combina a região especificada com a região de recorte atual usando o modo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-extselectcliprgn
     O contexto do dispositivo atual e [hdc]
     O hRgn [hrgn]
     e 4. [RGN_DIFF]
-  Processe "gdi32.dll" "ExtSelectClipRgn" com
+  Chame a função "ExtSelectClipRgn" da biblioteca "gdi32.dll" com
     O contexto do dispositivo atual e [hdc]
     A old hRgn [hrgn]
     e 2. [mode = RGN_OR]
@@ -13458,7 +13462,7 @@ Rotina para que se espere por uns milissegundos;
 Rotina para que se pause por uns milissegundos;
 Rotina para que se aguarde por uns milissegundos:
   Se os milissegundos forem menor do que ou igual a 0, retorne.
-  Processe "kernel32.dll" "Sleep" com
+  Chame a função "Sleep" da biblioteca "kernel32.dll" com
   \ Suspende a execução do thread atual até que o intervalo de tempo delimite expire.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/synchapi/nf-synchapi-sleep
     Os milissegundos. [dwMilliseconds]
@@ -13500,7 +13504,7 @@ Rotina para que se armazene um trecho em um arquivo;
 Rotina para que se grave um trecho em um arquivo;
 Rotina para que se escreva um trecho para um arquivo:
   Limpe o erro do fluxo de entrada/saída.
-  Processe "kernel32.dll" "SetFilePointer" com
+  Chame a função "SetFilePointer" da biblioteca "kernel32.dll" com
   \ Move o ponteiro de arquivo do arquivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-setfilepointer
     O arquivo [hFile]
@@ -13512,7 +13516,7 @@ Rotina para que se escreva um trecho para um arquivo:
     Atribua "Erro na função SetFilePointer. Não foi possível posicionar o ponteiro no início do arquivo solicitado." ao erro do fluxo de entrada/saída;
     Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut;
     Retorne.
-  Processe "kernel32.dll" "WriteFile" com
+  Chame a função "WriteFile" da biblioteca "kernel32.dll" com
   \ Serve pra gravar dados no arquivo
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-writefile
     O arquivo [hFile]
@@ -13539,7 +13543,7 @@ Rotina para que se escreva um trecho para um endereço completo:
   Defina o endereço completo para modo de leitura&gravação.
   Preserve o endereço completo.
   Anexe o caractere NULL após o endereço completo.
-  Processe "kernel32.dll" "CreateFileA" com
+  Chame a função "CreateFileA" da biblioteca "kernel32.dll" com
   \Cria ou abre um arquivo ou dispositivo de E/S.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-createfilea
     O caractere inicial deste endereço completo [lpFileName]
@@ -13559,7 +13563,7 @@ Rotina para que se escreva um trecho para um endereço completo:
     Atribua "Erro ao tentar abrir o arquivo: " junto com o endereço completo seguido de "." ao erro do fluxo de entrada/saída;
     Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut;
     Retorne.
-  Processe "kernel32.dll" "WriteFile" com
+  Chame a função "WriteFile" da biblioteca "kernel32.dll" com
   \ Grava dados no arquivo ou dispositivo de entrada / saída (E/S) especificada
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-writefile
     O número identificador [hFile]
@@ -13568,7 +13572,7 @@ Rotina para que se escreva um trecho para um endereço completo:
     e O endereçamento dum número [lpNumberOfBytesWritten]
     e 0 [lpOverlapped]
   Retornando o número.
-  Processe "kernel32.dll" "CloseHandle" com
+  Chame a função "CloseHandle" da biblioteca "kernel32.dll" com
   \Fecha um identificador de objeto aberto.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/handleapi/nf-handleapi-closehandle
     O número identificador. [hObject]
@@ -13586,7 +13590,7 @@ Rotina para que se escreva um número para StdOut:
 Rotina para que se escreva um byte para o console do NppExec;
 Rotina para que se escreva um byte para o console do Notepad++;
 Rotina para que se escreva um byte para StdOut:
-  Processe "kernel32.dll" "WriteFile" com
+  Chame a função "WriteFile" da biblioteca "kernel32.dll" com
     O número identificador do fluxo de saída padrão [hFile]
     e O endereçamento deste byte [lpBuffer]
     e 1 [nNumberOfBytesToWrite]
@@ -13923,10 +13927,10 @@ Rotina para que se escreva uma string na saída padrão;
 Rotina para que se escreva uma string no console do NppExec;
 Rotina para que se escreva uma string no console do Notepad++;
 Rotina para que se escreva uma string para StdOut:
-  Processe "kernel32.dll" "GetStdHandle" com
+  Chame a função "GetStdHandle" da biblioteca "kernel32.dll" com
   -11 [nStdHandle = STD_OUTPUT_HANDLE]
   Retornando o número identificador do fluxo de saída padrão.
-  Processe "kernel32.dll" "WriteFile" com
+  Chame a função "WriteFile" da biblioteca "kernel32.dll" com
     O número identificador do fluxo de saída padrão [hFile]
     e O caractere inicial desta string [lpBuffer]
     e a quantidade de caracteres desta string [nNumberOfBytesToWrite]
@@ -13986,7 +13990,7 @@ Rotina para que se escreva uns quoras em uma caixa:
 
 Rotina para que se Solicite o evento para o Windows:
   Se a fila de eventos não estiver vazia, retorne.
-  Processe "user32.dll" "GetMessageA" com
+  Chame a função "GetMessageA" da biblioteca "user32.dll" com
   \ Obtém uma mensagem da fila de mensagens do thread de chamada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-getmessagea
     O endereçamento duma MSG [lpMsg]
@@ -13995,10 +13999,10 @@ Rotina para que se Solicite o evento para o Windows:
       e 0 [wMsgFilterMax]
   Retornando um número.
   Se o número for 0, retorne.
-  Processe "user32.dll" "TranslateMessage" com
+  Chame a função "TranslateMessage" da biblioteca "user32.dll" com
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-translatemessage
       O endereçamento desta MSG. [*lpMsg]
-  Processe "user32.dll" "DispatchMessageA" com
+  Chame a função "DispatchMessageA" da biblioteca "user32.dll" com
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-dispatchmessagea
       O endereçamento desta MSG.[*lpMsg]
 
@@ -14031,7 +14035,7 @@ Função para que se atribua a adjusted altura duma fonte para uma altura:
 Rotina para que se atribua o actual data de uma fonte para um trecho:
   \ só funciona com fontes true tipo e open tipo
   Crie o número da fonte desse contexto de dispositivo de memória usando a fonte.
-  Processe "gdi32.dll" "GetFontData" com
+  Chame a função "GetFontData" da biblioteca "gdi32.dll" com
   \ Recupera dados métricos de fonte para uma fonte TrueType.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getfontdata
     O contexto de dispositivo de memória [hDC]
@@ -14041,7 +14045,7 @@ Rotina para que se atribua o actual data de uma fonte para um trecho:
     e 0 [cjBuffer]
   Retornando uma contagem.
   Reaponte o caractere inicial deste trecho usando a contagem. \ realoque memória para
-  Processe "gdi32.dll" "GetFontData" com
+  Chame a função "GetFontData" da biblioteca "gdi32.dll" com
     O contexto de dispositivo de memória [hDC]
     e 0 [dwTable]
     e 0 [dwOffset]
@@ -14052,7 +14056,7 @@ Rotina para que se atribua o actual data de uma fonte para um trecho:
 
 Rotina para que se obtenha um OutlineTextmetric usando uma fonte:
   Crie o número da fonte desse contexto de dispositivo de memória usando a fonte.
-  Processe "gdi32.dll" "GetOutlineTextMetricsA" com
+  Chame a função "GetOutlineTextMetricsA" da biblioteca "gdi32.dll" com
   \A função GetOutlineTextMetrics recupera métricas de texto para fontes TrueType.
   \ Documentação> -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getoutlinetextmetricsa
     O contexto de dispositivo de memória [hDC]
@@ -14060,7 +14064,7 @@ Rotina para que se obtenha um OutlineTextmetric usando uma fonte:
     e 0 [potm]
   Retornando um número resultante.
   Associe um POutlineTextmetric usando o número resultante. \ Endereçe / Associe / Defina \ Designe / Institua / Constitua / Estabeleça
-  Processe "gdi32.dll" "GetOutlineTextMetricsA" com
+  Chame a função "GetOutlineTextMetricsA" da biblioteca "gdi32.dll" com
     O contexto de dispositivo de memória [hDC]
     e O número resultante [cjCopy]
     e O POutlineTextmetric. [potm]
@@ -14534,7 +14538,7 @@ Rotina para que se atribua stdin para um trecho:
   Converta o valor da díade para uma quantidade de caracteres.
   Se a quantidade de caracteres for 0, retorne.
   Reaponte o caractere inicial deste trecho usando a quantidade de caracteres.
-  Processe "kernel32.dll" "ReadFile" com
+  Chame a função "ReadFile" da biblioteca "kernel32.dll" com
   \Lê dados do arquivo especificado ou dispositivo de entrada / saída (E / S).
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-readfile
     O número identificador do fluxo de entrada padrão [hFile]
@@ -14580,7 +14584,7 @@ Rotina para que se leia um endereço completo para um trecho:
     Avise o usuário;
     Retorne.
   \ coloca o endereço no modo de leitura/gravação.
-  Processe "kernel32.dll" "CreateFileA" com
+  Chame a função "CreateFileA" da biblioteca "kernel32.dll" com
   \Cria ou abre um arquivo ou dispositivo de E/S.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-createfilea
     O caractere inicial deste endereço completo [lpFileName]
@@ -14596,7 +14600,7 @@ Rotina para que se leia um endereço completo para um trecho:
     Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut;
     Avise o usuário;
     Retorne.
-  Processe "kernel32.dll" "GetFileSize" com
+  Chame a função "GetFileSize" da biblioteca "kernel32.dll" com
   \ Recupera o tamanho do arquivo especificado, em bytes.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-getfilesize
     O número identificador [hFile]
@@ -14604,7 +14608,7 @@ Rotina para que se leia um endereço completo para um trecho:
   Retornando um tamanho.
   Reaponte o caractere inicial deste trecho usando o tamanho.
   Atribua o caractere inicial deste trecho mais o tamanho menos 1 ao caractere final deste trecho.
-  Processe "kernel32.dll" "ReadFile" com
+  Chame a função "ReadFile" da biblioteca "kernel32.dll" com
   \Lê dados do arquivo especificado ou dispositivo de entrada / saída (E / S).
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-readfile
     O número identificador [hFile]
@@ -14613,7 +14617,7 @@ Rotina para que se leia um endereço completo para um trecho:
     e O endereçamento dum número [lpNumberOfBytesRead]
     e 0 [lpOverlapped]
   Retornando o número.
-  Processe "kernel32.dll" "CloseHandle" com
+  Chame a função "CloseHandle" da biblioteca "kernel32.dll" com
   \Fecha um identificador de objeto aberto.
   \Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/handleapi/nf-handleapi-closehandle
     O número identificador.[hObject]
@@ -14676,7 +14680,7 @@ Rotina para que se carregue um arquivo para um trecho;
 Rotina para que se atribua um arquivo para um trecho;
 Rotina para que se leia um arquivo para um trecho:
   Limpe o erro do fluxo de entrada/saída.
-  Processe "kernel32.dll" "GetFileSize" com
+  Chame a função "GetFileSize" da biblioteca "kernel32.dll" com
   \ Recupera o tamanho do arquivo especificado, em bytes.
   \ Documentação: -. https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-getfilesize
     O arquivo [hFile]
@@ -14684,7 +14688,7 @@ Rotina para que se leia um arquivo para um trecho:
   Retornando um tamanho. \ o valor de retorno é o tamanho do arquivo
   Reaponte o caractere inicial deste trecho usando o tamanho.
   Atribua o caractere inicial deste trecho mais o tamanho menos 1 ao caractere final deste trecho.
-  Processe "kernel32.dll" "ReadFile" com
+  Chame a função "ReadFile" da biblioteca "kernel32.dll" com
   \ Lê dados do arquivo especificado ou dispositivo de entrada/saída (E/S).
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/fileapi/nf-fileapi-readfile
     O arquivo [hFile]
@@ -14752,17 +14756,17 @@ Rotina para que se leia um console para uma string:
   Atualize o cursor.
 
 Função para que se atribua a localização deste mouse para uma localização:
-  Processe "user32.dll" "GetCursorPos" com
+  Chame a função "GetCursorPos" da biblioteca "user32.dll" com
   \ Recupera a posição do cursor do mouse, retornando as coordenadas da tela.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-getcursorpos
     O endereçamento desta localização. [lpPoint] \ Uma estrutura POINT que contém as coordenadas da tela do cursor.
     \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/windef/ns-windef-point
-  Processe "user32.dll" "ScreenToClient" com
+  Chame a função "ScreenToClient" da biblioteca "user32.dll" com
   \ Converte as coordenadas de um ponto na tela  em coordenadas da área do cliente.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-screentoclient
     A janela principal do programa [hWnd] \ A janela cuja área do cliente será usada para a conversão.
     e O endereçamento desta localização. \ Necessário caso a janela esteja em um segundo monitor.
-  Processe "gdi32.dll" "DPtoLP" com
+  Chame a função "DPtoLP" da biblioteca "gdi32.dll" com
   \ Converte as coordenadas do dispositivo em coordenadas lógicas.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-dptolp
     O canvas da tela [hdc] \ Um identificador para o contexto do dispositivo.
@@ -14787,7 +14791,7 @@ Rotina para que se abra um arquivo usando um endereço completo:
   Defina o endereço completo para modo de leitura&gravação.
   Preserve o endereço completo.
   Anexe o caractere NULL após o endereço completo.
-  Processe "kernel32.dll" "CreateFileA" com
+  Chame a função "CreateFileA" da biblioteca "kernel32.dll" com
   \ Também serve pra abrir um arquivo
     O caractere inicial deste endereço completo  [lpFileName]
     e -1073741824 [dwDesiredAccess = GENERIC_READ+GENERIC_WRITE]
@@ -14808,7 +14812,7 @@ Rotina para que se leia uma response string desde uma requisição WinHTTP:
   Atribua 8 kilobytes para um tamanho denominado trecho tamanho.
   Itere.
     Atribua 0 para um tamanho.
-    Processe "winhttp.dll" "WinHttpqueryDataAvailable" com
+    Chame a função "WinHttpqueryDataAvailable" da biblioteca "winhttp.dll" com
   \Retorna a quantidade de dados, em bytes, disponíveis para serem lidos pela função WinHttpReadData.
     \ Documentação> -> https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/nf-winhttp-winhttpquerydataavailable
       O número identificador de requisição desta requisição WinHTTP [hRequest] \ Consulte https://learn.microsoft.com/pt-br/windows/win32/winhttp/hinternet-handles-in-winhttp
@@ -14822,7 +14826,7 @@ Rotina para que se leia uma response string desde uma requisição WinHTTP:
     Atribua a quantidade de caracteres desta response string para uma quantidade de caracteres denominada quantidade de caracteres armazenados.
     Reaponte o caractere inicial desta response string usando a quantidade de caracteres armazenados mais o trecho tamanho.
     Atribua o caractere inicial desta response string mais a quantidade de caracteres armazenados para um ponteiro.
-    Processe "winhttp.dll" "WinHttpReadData" com
+    Chame a função "WinHttpReadData" da biblioteca "winhttp.dll" com
   \ Lê dados de um identificador aberto pela função WinHttpOpenRequest.
     \ Documentação> -> https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/nf-winhttp-winhttpreaddata
       O número identificador de requisição desta requisição WinHTTP [hRequest]
@@ -14843,7 +14847,7 @@ Rotina para que se leia uma response string desde uma requisição WinHTTP:
 Rotina para que se leia uma URL para um trecho:
   Limpe o trecho.
   Limpe o erro do fluxo de entrada/saída.
-  Processe "wininet.dll" "InternetOpenA" com
+  Chame a função "InternetOpenA" da biblioteca "wininet.dll" com
   \ Inicializa o uso das funções WinINet de um aplicativo.
   \ Documentação> -> https://learn.microsoft.com/pt-br/windows/win32/api/wininet/nf-wininet-internetopena
     O caractere inicial deste nome deste módulo [lpszAgent]
@@ -14859,7 +14863,7 @@ Rotina para que se leia uma URL para um trecho:
     Retorne.
   Preserve a URL.
   Anexe o caractere NULL após a URL.
-  Processe "wininet.dll" "InternetOpenUrlA" com
+  Chame a função "InternetOpenUrlA" da biblioteca "wininet.dll" com
   \ Abre um recurso especificado por uma URL FTP/HTTP completa.
   \ Documentação> -> https://learn.microsoft.com/pt-br/windows/win32/api/wininet/nf-wininet-internetopenurla
     O número identificador da conexão de internet [hInternet]
@@ -14873,7 +14877,7 @@ Rotina para que se leia uma URL para um trecho:
     Avise o usuário;
     Atribua "Erro. Não foi possível abrir a seguinte URL: " junto com a URL seguido de "." ao erro do fluxo de entrada/saída;
     Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut;
-    Processe "wininet.dll" "InternetCloseHandle" com
+    Chame a função "InternetCloseHandle" da biblioteca "wininet.dll" com
   \Fecha um identificador de Internet único.
     \ Documentação> -> https://learn.microsoft.com/pt-br/windows/win32/api/wininet/nf-wininet-internetclosehandle
       O número identificador da conexão de internet; [hInternet]
@@ -14884,7 +14888,7 @@ Rotina para que se leia uma URL para um trecho:
     Atribua a quantidade de caracteres deste trecho para uma quantidade de caracteres denominada quantidade de caracteres armazenados.
     Reaponte o caractere inicial deste trecho usando a quantidade de caracteres armazenados mais o trecho tamanho.
     Atribua o caractere inicial deste trecho mais a quantidade de caracteres armazenados para um ponteiro.
-    Processe "wininet.dll" "InternetReadFile" com
+    Chame a função "InternetReadFile" da biblioteca "wininet.dll" com
   \ Lê dados de um identificador aberto pela função InternetOpenUrl, FtpOpenFile ou HttpOpenRequest.
     \ Documentação -> https://learn.microsoft.com/pt-br/windows/win32/api/wininet/nf-wininet-internetreadfile
       O número identificador da URL [hFile]
@@ -14900,15 +14904,15 @@ Rotina para que se leia uma URL para um trecho:
     Se a contagem for 0, pare.
   Reitere.
   \ clean up
-  Processe "wininet.dll" "InternetCloseHandle" com
+  Chame a função "InternetCloseHandle" da biblioteca "wininet.dll" com
   \Fecha um identificador de Internet único.
   \ Documentação -> https://learn.microsoft.com/pt-br/windows/win32/api/wininet/nf-wininet-internetclosehandle
     O número identificador da URL. [hInternet]
-  Processe "wininet.dll" "InternetCloseHandle" com o número identificador da conexão de internet.
+  Chame a função "InternetCloseHandle" da biblioteca "wininet.dll" com o número identificador da conexão de internet.
 
 Rotina para que se receba o response string desde uma requisição WinHTTP:
   Se a requisição WinHTTP for inexistente, retorne.
-  Processe "winhttp.dll" "WinHttpReceiveResponse" com
+  Chame a função "WinHttpReceiveResponse" da biblioteca "winhttp.dll" com
   \ Recebe a questão para uma solicitação HTTP iniciada por WinHttpSendRequest.
   \ Documentação -> https://learn.microsoft.com/pt-br/windows/win32/api/winhttp/nf-winhttp-winhttpreceiveresponse
     O número identificador de requisição desta requisição WinHTTP [hRequest]
@@ -14928,7 +14932,7 @@ Rotina para que se receba um trecho desde um soquete:
     Atribua a quantidade de caracteres deste trecho para um número denominado quantidade de caracteres armazenados.
     Reaponte o caractere inicial deste trecho usando a quantidade de caracteres armazenados mais o trecho tamanho.
     Atribua o caractere inicial deste trecho mais a quantidade de caracteres armazenados para um ponteiro.
-    Processe "ws2_32.dll" "recv" com
+    Chame a função "recv" da biblioteca "ws2_32.dll" com
   \ Recebe dados de um soquete conectado ou um soquete vinculado sem conexão.
     \ Documentação -> https://learn.microsoft.com/pt-br/windows/win32/api/winsock/nf-winsock-recv
     \ Usado para ler dados de entrada em soquetes orientados à conexão ou soquetes sem conexão.
@@ -14940,7 +14944,7 @@ Rotina para que se receba um trecho desde um soquete:
     Se a contagem não for -1 [SOCKET_ERROR],
       Atribua o ponteiro mais a contagem menos 1 ao caractere final deste trecho;
       Retorne.
-    Processe "ws2_32.dll" "WSAGetLastError"
+    Chame a função "WSAGetLastError" da biblioteca "ws2_32.dll"
     Retornando um número denominado último erro do Windows Sockets.
     Se o último erro do windows sockets não for 10040 [WSAMSGSIZE], \ originalmente era um campo calculado
       Atribua "Erro ao receber os dados da Função 'recv' da lib 'ws2_32.dll'." ao erro do fluxo de entrada/saída;
@@ -18268,7 +18272,7 @@ Função para que se atribua a altura dum GpImage para uma altura:
   Se o GpImage for inexistente,
     Atribua 0 à altura;
     Retorne.
-  Processe "gdiplus.dll" "GdipGetImageHeight" com
+  Chame a função "GdipGetImageHeight" da biblioteca "gdiplus.dll" com
   \Obtém a altura da imagem, em pixels, desta imagem.
     O GpImage [*image] \Ponteiro para o objeto Imagem.
     e O endereçamento desta altura. [*height] \Ponteiro para uma variável que recebe a altura, em pixels, desta imagem.
@@ -18277,7 +18281,7 @@ Função para que se atribua a largura dum GpImage para uma largura:
   Se o GpImage for inexistente,
     Atribua 0 à largura;
     Retorne.
-  Processe "gdiplus.dll" "GdipGetImageWidth" com
+  Chame a função "GdipGetImageWidth" da biblioteca "gdiplus.dll" com
   \Obtém a largura, em pixels, desta imagem.
     O GpImage [*image]
     e O endereçamento desta largura. [*width]
@@ -19016,7 +19020,7 @@ Rotina para que se acabe de imprimir:
   Se o sinalizador de documentos deste pdf state estiver ativo,
     Acabe de imprimir (modo pdf);
     Retorne.
-  Processe "gdi32.dll" "EndDoc" com
+  Chame a função "EndDoc" da biblioteca "gdi32.dll" com
   \ Termina um trabalho de impressão.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-enddoc
     A área de impressão. [hdc]
@@ -19195,7 +19199,7 @@ Rotina para que se pinte uma string sob uma localização com uma cor e uma fonte:
     Se o subtexto estiver em branco, pare.
     Se o caractere final deste subtexto for maior do que o caractere final desta string, 
       Atribua o caractere final desta string ao caractere final deste subtexto.
-    Processe "gdi32.dll" "TextOutA" com
+    Chame a função "TextOutA" da biblioteca "gdi32.dll" com
   \ Grava uma sequência de caracteres no DC especificado, usando a fonte, a cor de fundo e a cor do texto atualmente selecionadas.
     \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-textouta
       O contexto do dispositivo atual [hdc]
@@ -19249,7 +19253,7 @@ Rotina para que se pinte uma caixa arredondada com uma cor da borda e uma cor de
   Se a cor da borda estiver clear, 
     Adicione a quantidade de twips/pixel para o canto superior esquerdo desta caixa arredondada.
   Atribua o raio desta caixa arredondada vezes 2 para um diâmetro.
-  Processe "gdi32.dll" "RoundRect" com
+  Chame a função "RoundRect" da biblioteca "gdi32.dll" com
   \ Desenha um retângulo com cantos arredondados.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-roundrect
     O contexto do dispositivo atual [hDC]
@@ -19297,7 +19301,7 @@ Rotina para que se pinte uma imagem (modo pdf):
     Dividido pela quantidade de twips/pixel para um número Y.
   Atribua a largura desta caixa desta imagem dividido pela quantidade de twips/pixel para uma largura.
   Atribua a altura desta caixa desta imagem dividido pela quantidade de twips/pixel para uma altura.
-  Processe "gdiplus.dll" "GdipCreateBitmapFromScan0" com
+  Chame a função "GdipCreateBitmapFromScan0" da biblioteca "gdiplus.dll" com
   \ Cria um objeto Bitmap com base em uma matriz de bytes junto com informações de tamanho e formato.
     A largura [width]
     e A altura [height]
@@ -19305,13 +19309,13 @@ Rotina para que se pinte uma imagem (modo pdf):
     e 137224 [format = PixelFormat24bppRGB]
     e 0 [scan0]
     e O endereçamento dum gpBitmap. [*bitmap]
-  Processe "gdiplus.dll" "GdipGetImageGraphicsContext" com
+  Chame a função "GdipGetImageGraphicsContext" da biblioteca "gdiplus.dll" com
   \ INSERIR Documentação
     O gpBitmap
     e O endereçamento dum gpGraphic.
   Se o sinalizador de escala de cinza desta imagem estiver ativo, 
     Crie um GpImageAttributes (escala de cinza).
-  Processe "gdiplus.dll" "GdipDrawImageRectRectI" com
+  Chame a função "GdipDrawImageRectRectI" da biblioteca "gdiplus.dll" com
   \Desenha uma imagem em um local especificado.
     O gpGraphic [*graphics]
     e O gpBitmap desta imagem [*image] \ https://learn.microsoft.com/pt-br/windows/desktop/api/gdiplusheaders/nl-gdiplusheaders-image
@@ -19333,11 +19337,11 @@ Rotina para que se pinte uma imagem (modo pdf):
     e 0. [*callbackData]
   Se o GpImageAttributes não for inexistente, 
     Destrua o GpImageAttributes.
-  Processe "gdiplus.dll" "GdipDeleteGraphics" com
+  Chame a função "GdipDeleteGraphics" da biblioteca "gdiplus.dll" com
   \Exclui o objeto Graphics especificado.
    O gpGraphic. [*graphics]
   Pinte o gpBitmap sob o canto superior esquerdo desta caixa desta imagem (modo pdf).
-  Processe "gdiplus.dll" "GdipDisposeImage" com
+  Chame a função "GdipDisposeImage" da biblioteca "gdiplus.dll" com
   \Descarta o objeto Image especificado.
     O gpBitmap. [*image]
 
@@ -19348,7 +19352,7 @@ Rotina para que se pinte uma imagem:
   Se a imagem for inexistente, retorne.
   Salve o contexto do dispositivo atual.
   Cubra externamente a caixa desta imagem.
-  Processe "gdiplus.dll" "GdipCreateFromHDC" com
+  Chame a função "GdipCreateFromHDC" da biblioteca "gdiplus.dll" com
   \ Cria um objeto Graphics associado para um contexto de dispositivo especificado.
   \ Ao usar esta função para criar um objeto Graphics, certifique-se de que o objeto Graphics seja excluído antes que o contexto do dispositivo seja liberado.
     O contexto do dispositivo atual [hdc] \ Identificador para um contexto de dispositivo que será associado ao novo objeto Graphics.
@@ -19359,7 +19363,7 @@ Rotina para que se pinte uma imagem:
   Se o status não for 0, 
     Converta o status para uma string denominada string de erro;
     Escreva "Erro na função GdipCreateFromHDC da biblioteca gdiplus.dll. Número do erro: " junto com o texto CRLF junto com a string de erro para StdOut.
-  Processe "gdiplus.dll" "GdipSetPageUnit" com
+  Chame a função "GdipSetPageUnit" da biblioteca "gdiplus.dll" com
   \Define a unidade de medida para este objeto Graphics.
   \A unidade da página pertence à transformação da página, que converte as coordenadas da página em coordenadas do dispositivo.
     O gpGraphic [*graphics] \ Ponteiro para o objeto Metafile.
@@ -19374,7 +19378,7 @@ Rotina para que se pinte uma imagem:
     Converta o status para a string de erro;
     Escreva "Erro na função GdipSetPageUnit da biblioteca gdiplus.dll. Número do erro: " junto com o texto CRLF junto com a string de erro para StdOut.
   Pinte a imagem sobre o gpGraphic sob a coordenada X1 desta caixa intacta desta imagem e a coordenada Y1 desta caixa intacta desta imagem.
-  Processe "gdiplus.dll" "GdipDeleteGraphics" com
+  Chame a função "GdipDeleteGraphics" da biblioteca "gdiplus.dll" com
   \ Exclui o objeto Graphics especificado.
     O gpGraphic [*graphics] \ponteito do número identificador do objeto Graphics.
    \Valor de retorno da funlção: Retorna o valor GpStatus, sendo que o valor 0 significa que a função foi bem sucedida.
@@ -19398,21 +19402,21 @@ Rotina para que se pinte uma linha reta com uma cor:
     Pinte a linha reta com a cor (modo pdf);
     Retorne.
   Crie o hPen desse contexto do dispositivo atual usando a cor.
-  Processe "gdi32.dll" "MoveToEx" com
+  Chame a função "MoveToEx" da biblioteca "gdi32.dll" com
   \ Atualiza a posição atual para o ponto especificado e, opcionalmente, retorna a posição anterior.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-movetoex
     O contexto do dispositivo atual [hdc]
     e A coordenada X desta localização inicial desta linha reta [x]
     e A coordenada Y desta localização inicial desta linha reta [y]
     e nil. [lppt] \ Consulte https://learn.microsoft.com/pt-br/windows/win32/api/windef/ns-windef-point
-  Processe "gdi32.dll" "LineTo" com
+  Chame a função "LineTo" da biblioteca "gdi32.dll" com
   \ Desenha uma linha da posição atual até, mas não incluindo, o ponto especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-lineto
     O contexto do dispositivo atual [hdc]
     e A coordenada X desta localização final desta linha reta [x]
     e A coordenada Y desta localização final desta linha reta. [y]
   Converta a cor para um código da cor.
-  Processe "gdi32.dll" "SetPixelV" com
+  Chame a função "SetPixelV" da biblioteca "gdi32.dll" com
   \ Define o pixel nas coordenadas especificadas para a aproximação mais próxima da cor especificada.
   \https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setpixelv
     O contexto do dispositivo atual [hdc]
@@ -19479,7 +19483,7 @@ Rotina para que se pinte uma elipse com uma cor denominada cor da borda e uma co
   Crie o hBrush desse contexto do dispositivo atual usando a cor de preenchimento.
   Se a cor da borda estiver clear, 
     Adicione a quantidade de twips/pixel para o canto superior esquerdo desta elipse.
-  Processe "gdi32.dll" "Ellipse" com
+  Chame a função "Ellipse" da biblioteca "gdi32.dll" com
   \ Desenha uma elipse
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-ellipse
     O contexto do dispositivo atual [hDC]
@@ -19508,7 +19512,7 @@ Rotina para que se pinte uma caixa com uma cor denominada cor da borda e uma cor
   Crie o hBrush desse contexto do dispositivo atual usando a cor de preenchimento.
   Se a cor da borda estiver clear, 
     Adicione a quantidade de twips/pixel para o canto superior esquerdo desta caixa.
-  Processe "gdi32.dll" "Rectangle" com
+  Chame a função "Rectangle" da biblioteca "gdi32.dll" com
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-rectangle
   \A função Retângulo desenha um retângulo. O retângulo é delineado com a caneta (canetinha) atual e preenchido com o rolo de tinta (brush) atual.
     O contexto do dispositivo atual [hDC] \Um identificador para o contexto do dispositivo.
@@ -19598,7 +19602,7 @@ Rotina para que se converta um gpBitmap para um trecho (modo pdf):
   Desbloqueie o gpBitmap usando o BitmapData.
 
 Rotina para que se desbloqueie um gpBitmap usando um BitmapData:
-  Processe "gdiplus.dll" "GdipBitmapUnlockBits" com
+  Chame a função "GdipBitmapUnlockBits" da biblioteca "gdiplus.dll" com
   \ Desbloqueia uma parte deste bitmap que foi bloqueado anteriormente por uma chamada para GdipBitmapLockBits.
     O gpBitmap [bitmap] \ Ponteiro para o objeto Bitmap.
     e O endereçamento deste BitmapData. [lockedBitmapData] \ Ponteiro para uma estrutura BitmapData que foi passada anteriormente para GdipBitmapLockBits.
@@ -19667,7 +19671,7 @@ Rotina para que se inicie uma folha usando uma caixa:
   Se o sinalizador de documentos deste pdf state estiver ativo,
     Inicie a folha usando a caixa (modo pdf);
     Retorne.
-  Processe "kernel32.dll" "GlobalLock" com
+  Chame a função "GlobalLock" da biblioteca "kernel32.dll" com
   \ Bloqueia um objeto de memória global e aumenta a contagem de bloqueios em um.
   \ https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globallock
     O número identificador do modo de dispositivo da impressora [hMem]
@@ -19677,83 +19681,83 @@ Rotina para que se inicie uma folha usando uma caixa:
   Atribua 1 [DMORIENT_PORTRAIT] ao dmOrientation deste pDevMode .
   Se a largura desta caixa for maior do que a altura desta caixa, 
     Atribua 2 [DMORIENT_LANDSCAPE] ao dmOrientation deste pDevMode .
-  Processe "gdi32.dll" "ResetDCA" com
+  Chame a função "ResetDCA" da biblioteca "gdi32.dll" com
   \ Atualiza a impressora especificada ou contexto de dispositivo (DC) usando as informações especificadas.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-resetdca
     A área de impressão [hdc]
     e O pDevMode. [*lpdm]
-  Processe "kernel32.dll" "GlobalUnlock" com
+  Chame a função "GlobalUnlock" da biblioteca "kernel32.dll" com
   \ Diminui a contagem de bloqueios associada para um objeto de memória
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winbase/nf-winbase-globalunlock
     O número identificador do modo de dispositivo da impressora. [hMem]
-  Processe "gdi32.dll" "SetGraphicsMode" com
+  Chame a função "SetGraphicsMode" da biblioteca "gdi32.dll" com
   \ Define o modo gráfico para o contexto de dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setgraphicsmode
     A área de impressão [hdc]
     e 2. [iMode = GM_ADVANCED]
-  Processe "gdi32.dll" "SetBkMode" com
+  Chame a função "SetBkMode" da biblioteca "gdi32.dll" com
   \ Define o modo de mistura de plano de fundo dum contexto de dispositivo
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setbkmode
     A área de impressão [hdc]
     e 1. [mode = TRANSPARENT]
-  Processe "gdi32.dll" "SetMapMode" com
+  Chame a função "SetMapMode" da biblioteca "gdi32.dll" com
   \ Define o modo de mapeamento dum contexto de dispositivo
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setmapmode
     A área de impressão [hdc]
     e 8. [iMode = MM_ANISOTROPIC ]
-  Processe "gdi32.dll" "GetDeviceCaps" com
+  Chame a função "GetDeviceCaps" da biblioteca "gdi32.dll" com
   \ Recupera informações específicas do dispositivo para o dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getdevicecaps
     A área de impressão [hdc]
     e 112 [index = PhysicalOffsetX]
   Retornando o número X dum par de números.
-  Processe "gdi32.dll" "GetDeviceCaps" com
+  Chame a função "GetDeviceCaps" da biblioteca "gdi32.dll" com
     A área de impressão [hdc]
     e 113 [PhysicalOffsetY ]
   Retornando o número Y deste par de números.
   Inverta o sinal desse par de números.
-  Processe "gdi32.dll" "SetViewportOrgEx" com
+  Chame a função "SetViewportOrgEx" da biblioteca "gdi32.dll" com
   \ Especifica qual ponto DO DISPOSITIVO mapeia para a origem da janela (0,0).
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setviewportorgex
     A área de impressão [hdc]
     e O número X deste par de números [x]
     e O número Y deste par de números  [y]
     e nil. [lppt]
-  Processe "gdi32.dll" "GetDeviceCaps" com
+  Chame a função "GetDeviceCaps" da biblioteca "gdi32.dll" com
     A área de impressão [hdc]
     e 88 [index = LOGPIXELSX]
   Retornando o número X deste par de números.
-  Processe "gdi32.dll" "GetDeviceCaps" com
+  Chame a função "GetDeviceCaps" da biblioteca "gdi32.dll" com
     A área de impressão
     e 90 [index = LOGPIXELSY]
   Retornando o número Y deste par de números.
-  Processe "gdi32.dll" "SetViewportExtEx" com
+  Chame a função "SetViewportExtEx" da biblioteca "gdi32.dll" com
   \ Define as extensões horizontal e vertical do viewport para um contexto de dispositivo
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setviewportextex
     A área de impressão [hdc]
     e O número X deste par de números [x]
     e O número Y deste par de números [y]
     e nil. [lpsz]
-  Processe "gdi32.dll" "SetWindowOrgEx" com
+  Chame a função "SetWindowOrgEx" da biblioteca "gdi32.dll" com
   \ Especifica qual ponto DA JANELA mapeia para a origem da janela de visualização (0,0).
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setwindoworgex
     A área de impressão [hdc]
     e 0 [x]
     e 0 [y]
     e nil. [lppt]
-  Processe "gdi32.dll" "SetWindowExtEx" com
+  Chame a função "SetWindowExtEx" da biblioteca "gdi32.dll" com
   \ define as extensões horizontal e vertical da janela para um contexto de dispositivo
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-setwindowextex
     A área de impressão [hdc]
     e O tpi [x]
     e O tpi [y]
     e nil. [lpsz]
-  Processe "gdi32.dll" "StartPage" com
+  Chame a função "StartPage" da biblioteca "gdi32.dll" com
   \ Prepara o driver da impressora para aceitar dados.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-startpage
     A área de impressão. [hdc] \ O identificador do contexto do dispositivo para o trabalho de impressão.
   Atribua a área de impressão ao contexto do dispositivo atual.
-  Processe "gdi32.dll" "GetDeviceCaps" com
+  Chame a função "GetDeviceCaps" da biblioteca "gdi32.dll" com
     A área de impressão [hdc]
     e 88 [index = LOGPIXELSX]
   Retornando um número.
@@ -19815,7 +19819,7 @@ Rotina para que se end uma folha:
   Se o sinalizador de documentos deste pdf state estiver ativo,
     End a folha (modo pdf);
     Retorne.
-  Processe "gdi32.dll" "EndPage" com
+  Chame a função "EndPage" da biblioteca "gdi32.dll" com
   \ Notifica o dispositivo que o aplicativo terminou a gravação em uma página.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-endpage
     A área de impressão. [hdc]
@@ -19835,12 +19839,12 @@ Rotina para que se atribua uma matiz e uma saturação e uma luminosidade para uma
 
 Rotina para que se inicialize as cores:
   Atribua 1 à grossura da canetinha.
-  Processe "gdi32.dll" "GetStockObject" com
+  Chame a função "GetStockObject" da biblioteca "gdi32.dll" com
   \ Recupera um identificador para uma das canetas, pincéis, fontes ou paletas de estoque.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getstockobject
   8 [i = NULL_PEN]
   Retornando o null hPen.
-  Processe "gdi32.dll" "GetStockObject" com
+  Chame a função "GetStockObject" da biblioteca "gdi32.dll" com
   5 [NULL_BRUSH]
   Retornando o null hBrush.
   Atribua
@@ -20649,7 +20653,7 @@ Rotina para que se escolha aleatoriamente uma cor vibrante:
 
 Rotina para que se desassocie um ponteiro:
   Se o ponteiro for inexistente, retorne.
-  Processe "kernel32.dll" "HeapFree" com  \ https://learn.microsoft.com/pt-br/windows/win32/api/heapapi/nf-heapapi-heapfree
+  Chame a função "HeapFree" da biblioteca "kernel32.dll" com  \ https://learn.microsoft.com/pt-br/windows/win32/api/heapapi/nf-heapapi-heapfree
   \Libera um bloco de memória alocado de um heap pela função HeapAlloc ou HeapReAlloc.
     O endereço heap [hHeap] \Um identificador para o heap cujo bloco de memória deve ser liberado. Esse identificador é retornado pela função HeapCreate ou GetProcessHeap.
     e 0 [dwFlags no options] e  \As opções de liberação de heap.
@@ -20721,7 +20725,7 @@ Rotina para que se reaponte um ponteiro usando um número denominado quantidade d
     Retorne.
   Preserve a quantidade de bytes.
   Arredonde para cima a quantidade de bytes usando a potência de dois.
-  Processe "kernel32.dll" "HeapReAlloc" com
+  Chame a função "HeapReAlloc" da biblioteca "kernel32.dll" com
   \Realoca um bloco de memória de um heap.
  \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/heapapi/nf-heapapi-heaprealloc
     O endereço heap [hHeap]

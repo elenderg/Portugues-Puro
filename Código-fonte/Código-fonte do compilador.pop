@@ -468,7 +468,7 @@ Rotina para que se execute o programa:
 Rotina para que se obtenha um endereço da pasta usando o diretório de trabalho atual:
   Atribua 260 para um número denominado tamanho máximo do buffer. \ (MAX_PATH).
   Preencha o endereço da pasta com o caractere NULL usando o tamanho máximo do buffer.
-  Processe "kernel32.dll" "GetCurrentDirectoryA" com
+  Chame a função "GetCurrentDirectoryA" da biblioteca "kernel32.dll" com
     O tamanho máximo do buffer [nBufferLength] e
     O caractere inicial deste endereço da pasta [lpBuffer]
     Retornando um número denominado comprimento do endereço.
@@ -479,7 +479,7 @@ Rotina para que se obtenha um endereço da pasta usando o diretório de trabalho a
 
 Rotina para que se faça tudo:
   Atribua 1252 para um número denominado codepage.
-  Processe "kernel32.dll" "SetConsoleOutputCP" com o codepage retornando um número denominado status de erro.
+  Chame a função "SetConsoleOutputCP" da biblioteca "kernel32.dll" com o codepage retornando um número denominado status de erro.
   Se o status de erro for 0 [NULL], 
     Escreva em vermelho "Código de Erro #001. Erro ao definir o CodePage do Console para STDOUT." junto com o texto CRLF para STDOUT.
   Obtenha uma string denominada argumentos desde os argumentos da linha de comando.
@@ -512,7 +512,7 @@ Rotina para que se faça tudo:
   Escreva "Tempo de compilação: " junto com a string deste temporizador deste compilador seguido de " ms" junto com o texto CRLF para StdOut.
 
 Rotina para que se obtenha uma string desde os argumentos da linha de comando:
-  Processe "kernel32.dll" "GetCommandLineA" 
+  Chame a função "GetCommandLineA" da biblioteca "kernel32.dll" 
     Retornando um endereço do caractere.
   Converta o endereço do caractere para uma string denominada argumentos.
   Escreva "Argumentos: " junto com os argumentos junto com o texto CRLF para StdOut.
@@ -6170,37 +6170,42 @@ Rotina para que se compile a próxima instrução usando um percorredor (palavra-ch
   Se existir algum problema de compilação, retorne.
   Mova o percorredor (usando diretrizes de compilação).
   Se o segmento inicial deste percorredor não for algum artigo definido,
-    Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
-    Atribua "Código de Erro #999. A sintaxe é `Chame a função ""nome"" da biblioteca ""lib.dll"" com o argumento retornando o tipo." para a string de erro;
+    \Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
+    Atribua "Código de Erro #999. O Compilador esperava encontrar um artigo definido, mas encontrou: " junto com o segmento inicial deste percorredor junto com "." para a string de erro;
     Retorne.
   Se o segmento inicial deste percorredor for algum artigo definido,
     Mova o percorredor (usando diretrizes de compilação).
   Se o segmento inicial deste percorredor não for "função",
-    Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
-    Atribua "Código de Erro #999. A sintaxe é `Chame a função ""nome"" da biblioteca ""lib.dll"" com o argumento retornando o tipo." para a string de erro;
+    \Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
+    Atribua "Código de Erro #999. O Compilador esperava encontrar 'função', mas encontrou: " junto com o segmento inicial deste percorredor junto com "." para a string de erro;
     Retorne.
   Se o segmento inicial deste percorredor for "função", 
     Mova o percorredor (usando diretrizes de compilação).
+  Se o segmento inicial deste percorredor não for alguma string literal,
+    \Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
+    Atribua "Código de Erro #999. Nomes de funções devem ser escritos entre aspas." para a string de erro;
+    Retorne.
   Atribua o segmento inicial deste percorredor para uma string.
   Remova as aspas dessa string.
   Mova o percorredor (usando diretrizes de compilação).
   Se o segmento inicial deste percorredor não for "da",
-    Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
-    Atribua "Código de Erro #999. A sintaxe é `Chame a função ""nome"" da biblioteca ""lib.dll"" com o argumento retornando o tipo." para a string de erro;
+    \Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
+    Atribua "Código de Erro #999. O Compilador esperava encontrar 'da', mas encontrou: " junto com o segmento inicial deste percorredor junto com "." para a string de erro;
     Retorne.
   Mova o percorredor (usando diretrizes de compilação).
   Se o segmento inicial deste percorredor não for "biblioteca",
-    Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
-    Atribua "Código de Erro #999. A sintaxe é `Chame a função ""nome"" da biblioteca ""lib.dll"" com o argumento retornando o tipo." para a string de erro;
+    \Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
+    Atribua "Código de Erro #999. O Compilador esperava encontrar 'biblioteca', mas encontrou: " junto com o segmento inicial deste percorredor junto com "." para a string de erro;
     Retorne.
+  Mova o percorredor (usando diretrizes de compilação).
   Se o segmento inicial deste percorredor não for alguma string literal,
     Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout;
     Apresente uma mensagem de erro contendo 
-      "Código de Erro #142. Nomes de funções devem ser escritos entre aspas. Encontrado: " 
+      "Código de Erro #142. Nomes de bibliotecas devem ser escritos entre aspas. Encontrado: " 
       junto com o segmento inicial deste percorredor seguido de "." junto com o texto CRLF e o percorredor;
     Retorne.
   Atribua o segmento inicial deste percorredor para uma segunda string.
-  Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout.
+  \Escreva o segmento inicial deste percorredor junto com a quebra de linha para Stdout.
   Remova as aspas dessa segunda string.
   Mova o percorredor (usando diretrizes de compilação).
   Adicione uma função para as DLLs usando a segunda string e a string.
@@ -6656,7 +6661,7 @@ Rotina para que se adicione e compile as rotinas de inicialização pré-execução e
   Acrescente "Execute o programa. " para a string do corpo desta rotina.
   Acrescente os finalizadores de variáveis globais para a string do corpo desta rotina.
   Acrescente "Finalize após execução. " para a string do corpo desta rotina.
-  Acrescente "Chame a função ""ExitProcess"" da biblioteca ""kernel32.dll"" com 0. " para a string do corpo desta rotina.
+  Acrescente "Processe ""kernel32.dll"" ""ExitProcess"" com 0. " para a string do corpo desta rotina.
   Lance a cabeçalho de rotina desta rotina sobre a string do cabeçalho desta rotina.
   Lance as instruções desta rotina sobre a string do corpo desta rotina.
   Compile o cabeçalho próprio à rotina.
