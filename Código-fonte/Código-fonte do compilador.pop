@@ -7278,7 +7278,7 @@ Rotina para que se transforme um fragmento em código hexadecimal (cláusula de in
   \ JMP o endereço de destino. 
   \Salto próximo, relativo, deslocamento relativo à próxima instrução.
 
-\ O PRÓLOGO DE TODA ROTINA DE INGLÊS SIMPLES COMEÇA SALVANDO O EBP DO CHAMADOR NA PILHA, LOGO ACIMA DO ENDEREÇO DE RETORNO.
+\ O PRÓLOGO DE TODA ROTINA DE PORTUGUÊS PURO COMEÇA SALVANDO O EBP DO CHAMADOR NA PILHA, LOGO ACIMA DO ENDEREÇO DE RETORNO.
 Rotina para que se transforme um fragmento em código hexadecimal (etapa preliminar):
   Acrescente $55 para o código deste fragmento. \ push ebp
   Acrescente $8BEC para o código deste fragmento. \ mov ebp,esp
