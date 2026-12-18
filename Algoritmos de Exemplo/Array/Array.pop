@@ -1,11 +1,13 @@
 Rotina para que se execute o programa:
   Defina "console" como o tipo da aplicação.
   Crie um array de números com 100 elementos.
-  Atribua 2 para 1º elemento no array de números.
-  Atribua 1 no array de números para o índice 1º.
+  Atribua 2 pro 1º elemento no array de números.
+  Atribua 2 pra 1ª posição no array de números.
+  Atribua 1 no índice 1 no array de números.
+  Atribua 1 no array de números para o índice 1.
   Atribua 50 no array de números para o índice 50.
   Atribua 99 no array de números para o índice 99.
-  Atribua 100 no array de números para o índice 100.  
+  Atribua 100 no array de números para o índice 100.
   Obtenha um segundo número desde o array de números para o índice 50.
   Obtenha um terceiro número desde o array de números para o índice 100.
   Atribua o último índice desde o array de números para um quarto número.
@@ -29,7 +31,7 @@ Um elemento é 1 número.
 Uma quantidade de elementos é um número.
 \Uns elementos são 1 elementos.
 
-Rotina para que se crie um array de números com uma quantidade de elementos:
+Rotina para que se crie um array com uma quantidade de elementos:
   Atribua a magnitude dum número vezes a quantidade de elementos para um tamanho.
   \Adicione 4 para o tamanho.
   Associe o primeiro elemento deste array de números usando o tamanho. \ alocar 
@@ -60,11 +62,12 @@ Rotina para que se obtenha um número desde um array de números para o índice uma
     Destrua o array de números;
     Feche o programa.
   Subtraia 1 desde a posição.
-  Atribua a posição vezes a magnitude deste número  para um número denominado deslocamento.
+  Atribua a posição vezes a magnitude deste número para um número denominado deslocamento.
   Atribua o primeiro elemento deste array de números para um endereço numérico denominado índice.
   Adicione o deslocamento ao índice.
   Atribua o conteúdo deste índice ao número.
 
+\Rotina para que se atribua um número para o índice uma posição para um array de números;
 Rotina para que se atribua um número para o índice uma posição para um array de números;
 Rotina para que se atribua um número em um array de números para o índice uma posição:
   Escreva "Índice: " junto com a posição junto com ". Valor: " junto com o número junto com o texto CRLF para StdOut.
@@ -82,6 +85,10 @@ Rotina para que se atribua um número em um array de números para o índice uma po
   Adicione o deslocamento ao índice.
   Atribua o número para o conteúdo deste índice.
 
+\Rotina para que se atribua um número ao uns elementos em um array de números;
+Rotina para que se atribua um número para uma posição em um array de números;
+Rotina para que se atribua um número pra uma posição em um array de números;
+Rotina para que se atribua um número pro um elemento em um array de números;
 Rotina para que se atribua um número para um elemento em um array de números:
   Atribua o número no array de números para o índice o elemento tal como uma posição.
 
@@ -90,4 +97,4 @@ Rotina para que se atribua o último índice desde um array de números para um núm
 
 Rotina para que se atribua o primeiro índice desde um array de números para um número:
   Atribua o primeiro elemento deste array de números para um endereço numérico.
-  Atribua o conteúdo deste  endereço numérico para o número.
+  Atribua o conteúdo deste endereço numérico para o número.

@@ -2074,10 +2074,10 @@ A tecla End é uma tecla igual a 35.
 A tecla Page Up é uma tecla igual a 33.
 A tecla PgUp é uma tecla igual a 33.
 A tecla Home é uma tecla igual a 36.
-A seta pra esquerda é uma tecla igual a 37.
-A seta pra cima é uma tecla igual a 38.
-O seta pra direita é uma tecla igual a 39.
-A seta pra baixo é uma tecla igual a 40.
+A seta p/ esquerda é uma tecla igual a 37.
+A seta p/ cima é uma tecla igual a 38.
+O seta p/ direita é uma tecla igual a 39.
+A seta p/ baixo é uma tecla igual a 40.
 A tecla Print Screen é uma tecla igual a 44.
 A tecla PrintScreen é uma tecla igual a 44.
 A tecla Insert é uma tecla igual a 45.
@@ -4062,16 +4062,16 @@ Rotina para que se converta um lParam para uma tecla:
   Se a tecla for a tecla Page Down,
     Atribua a Tecla Três do teclado numérico à tecla;
     Retorne.
-  Se a tecla for a seta pra esquerda,
+  Se a tecla for a seta p/ esquerda,
     Atribua a Tecla Quatro do teclado numérico à tecla;
     Retorne.
-  Se a tecla for a seta pra direita,
+  Se a tecla for a seta p/ direita,
     Atribua a Tecla Seis do teclado numérico à tecla;
     Retorne.
-  Se a tecla for a seta pra cima,
+  Se a tecla for a seta p/ cima,
     Atribua a Tecla Oito do teclado numérico à tecla;
     Retorne.  
-  Se a tecla for a seta pra baixo,
+  Se a tecla for a seta p/ baixo,
     Atribua a Tecla Dois do teclado numérico à tecla;
     Retorne.
   Se a tecla for a tecla Clear, \ Shift + NumPad 5 (usado nos teclados de Macintosh)
@@ -9152,7 +9152,7 @@ Rotina para que se execute um evento usando um console (tecla backspace):
   Remova o último caractere desde o texto retornado deste console.
   Mostre o console.
 
-Rotina para que se execute um evento usando um console (seta pra baixo):
+Rotina para que se execute um evento usando um console (seta p/ baixo):
   Role a caixa de texto deste console para baixo one linha reta.
   Mostre o console.
 
@@ -9172,8 +9172,8 @@ Rotina para que se execute um evento usando um console (pressionamento de tecla)
   Se a tecla deste evento for a tecla backspace,
     Execute o evento usando o console (tecla backspace);
     Retorne.
-  Se a tecla deste evento for a seta pra baixo,
-    Execute o evento usando o console (seta pra baixo);
+  Se a tecla deste evento for a seta p/ baixo,
+    Execute o evento usando o console (seta p/ baixo);
     Retorne.
   Se a tecla deste evento for a tecla End,
     Execute o evento usando o console (tecla End);
@@ -9190,8 +9190,8 @@ Rotina para que se execute um evento usando um console (pressionamento de tecla)
   Se a tecla deste evento for a tecla PgUp,
     Execute o evento usando o console (tecla Page Up);
     Retorne.
-  Se a tecla deste evento for a seta pra cima,
-    Execute o evento usando o console (seta pra cima);
+  Se a tecla deste evento for a seta p/ cima,
+    Execute o evento usando o console (seta p/ cima);
     Retorne.
   Se o byte deste evento não for imprimível, retorne.
   Acrescente o byte deste evento para o texto retornado deste console.
@@ -9217,7 +9217,7 @@ Rotina para que se execute um evento usando um console (clique direito):
 Rotina para que se execute um evento usando um console (exibir cursor do mouse):
   Mostre a seta do mouse.
 
-Rotina para que se execute um evento usando um console (seta pra cima):
+Rotina para que se execute um evento usando um console (seta p/ cima):
   Role a caixa de texto deste console para cima one linha reta.
   Mostre o console.
 
@@ -9285,7 +9285,7 @@ Rotina para que se execute um evento usando uma caixa de texto (tecla Delete):
   Selecione o texto na caixa de texto.
   Role a caixa de texto para o cursor de texto.
 
-Rotina para que se execute um evento usando uma caixa de texto (seta pra baixo):
+Rotina para que se execute um evento usando uma caixa de texto (seta p/ baixo):
   Se a caixa de texto for inexistente, retorne.
   Se o cursor de texto dessa caixa de texto estiver sobre a última linha reta, 
     Ative um sinalizador.
@@ -9393,7 +9393,7 @@ Rotina para que se execute um evento usando uma caixa de texto (tecla Tab):
     Insira o caractere de espaço para a caixa de texto.
   Role a caixa de texto para o cursor de texto.
 
-Rotina para que se execute um evento usando uma caixa de texto (seta pra cima):
+Rotina para que se execute um evento usando uma caixa de texto (seta p/ cima):
   Se a caixa de texto for inexistente, retorne.
   Mova o cursor de texto para cima na caixa de texto.
   Se o sinalizador de tecla Shift deste evento não estiver ativo, 
@@ -21525,3 +21525,83 @@ Rotina para que se divida um número por um segundo número usando um quociente e 
 
 \------------------------------------------------------------------------------------------------------------------------------------
 
+
+\\\\\\\\\\\\\\\\\\ Implementação do Array \\\\\\\\\\\\\\\\\\\\
+
+Um array de números é uma estrutura com 
+  Um ponteiro denominado primeiro elemento e
+  Um número denominado tamanho.
+
+Uma posição é 1 número.
+Um elemento é 1 número.
+
+Uma quantidade de elementos é um número.
+\Uns elementos são 1 elementos.
+
+Rotina para que se crie um array com uma quantidade de elementos:
+  Atribua a magnitude dum número vezes a quantidade de elementos para um tamanho.
+  \Adicione 4 para o tamanho.
+  Associe o primeiro elemento deste array de números usando o tamanho. \ alocar 
+  Atribua a quantidade de elementos  ao tamanho deste array de números.
+
+Rotina para que se destrua um array de números:
+  Desassocie o primeiro elemento deste array de números. \ liberar 
+
+Rotina para que se apresente a mensagem de erro:
+  Escreva "Erro: Índice Fora dos Limites." junto com o texto CRLF junto com 
+    "Parece que você tentou acessar um item que não está disponível." junto com o texto CRLF junto com 
+    " Isso pode ocorrer por um dos seguintes motivos:" 
+    junto com o texto CRLF  junto com o texto CRLF junto com 
+    " O índice que você inseriu é negativo ou igual a zero." junto com o texto CRLF junto com
+    " O índice excede o tamanho da lista ou array." 
+      junto com o texto CRLF junto com o texto CRLF junto com 
+    "Por favor, verifique o índice que você está tentando usar e tente novamente." junto com o texto CRLF para STDOUT.
+
+    
+
+Rotina para que se obtenha um número desde um array de números para o índice uma posição:
+  Se a posição for menor do que ou igual a 0,
+    Apresente a mensagem de erro;
+    Destrua o array de números;
+    Feche o programa.
+  Se a posição for maior do que o tamanho deste array de números,
+    Apresente a mensagem de erro;
+    Destrua o array de números;
+    Feche o programa.
+  Subtraia 1 desde a posição.
+  Atribua a posição vezes a magnitude deste número para um número denominado deslocamento.
+  Atribua o primeiro elemento deste array de números para um endereço numérico denominado índice.
+  Adicione o deslocamento ao índice.
+  Atribua o conteúdo deste índice ao número.
+
+\Rotina para que se atribua um número para o índice uma posição para um array de números;
+Rotina para que se atribua um número para o índice uma posição para um array de números;
+Rotina para que se atribua um número em um array de números para o índice uma posição:
+  Escreva "Índice: " junto com a posição junto com ". Valor: " junto com o número junto com o texto CRLF para StdOut.
+  Se a posição for menor do que ou igual a 0,
+    Apresente a mensagem de erro;
+    \Destrua o array de números;
+    Retorne.
+  Se a posição for maior do que o tamanho deste array de números,
+    Apresente a mensagem de erro;
+    \Destrua o array de números;
+    Retorne.
+  Subtraia 1 desde a posição.
+  Atribua a posição vezes a magnitude deste número para um número denominado deslocamento.
+  Atribua o primeiro elemento deste array de números para um endereço numérico denominado índice.
+  Adicione o deslocamento ao índice.
+  Atribua o número para o conteúdo deste índice.
+
+\Rotina para que se atribua um número ao uns elementos em um array de números;
+Rotina para que se atribua um número para uma posição em um array de números;
+Rotina para que se atribua um número pra uma posição em um array de números;
+Rotina para que se atribua um número pro um elemento em um array de números;
+Rotina para que se atribua um número para um elemento em um array de números:
+  Atribua o número no array de números para o índice o elemento tal como uma posição.
+
+Rotina para que se atribua o último índice desde um array de números para um número:
+  Obtenha o número desde o array de números para o índice o tamanho deste array de números.
+
+Rotina para que se atribua o primeiro índice desde um array de números para um número:
+  Atribua o primeiro elemento deste array de números para um endereço numérico.
+  Atribua o conteúdo deste endereço numérico para o número.

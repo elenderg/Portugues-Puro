@@ -1666,6 +1666,8 @@ Função para que se determine se um percorredor está sobre alguma preposição:
   Se o subtexto for "perante", diga sim.
   Se o subtexto for "perto", diga sim.
   Se o subtexto for "por", diga sim.
+  Se o subtexto for "pra", diga sim.
+  Se o subtexto for "pro", diga sim.
   Se o subtexto for "próximo", diga sim.
   Se o subtexto for "qual", diga sim.
   Se o subtexto for "quanto", diga sim.
@@ -8102,6 +8104,8 @@ Função para que se determine se uma string é alguma preposição:
   Se a string for "perante", diga sim.
   Se a string for "perto", diga sim.
   Se a string for "por", diga sim.
+  Se a string for "pra", diga sim.
+  Se a string for "pro", diga sim.
   Se a string for "próximo", diga sim.
   Se a string for "qual", diga sim.
   Se a string for "quanto", diga sim.
