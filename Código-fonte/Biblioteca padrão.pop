@@ -2500,9 +2500,10 @@ Função para que se determine se um par de números é menor do que um segundo par 
   Diga sim.
 
 Rotina para que se obtenha o Número Identificador do Fluxo de Entrada Padrão:
-  Processe "kernel32.dll" "GetStdHandle" com 
+  Chame a função "GetStdHandle" da biblioteca "kernel32.dll" com
+  \Processe "kernel32.dll" "GetStdHandle" com 
     O STD_INPUT_HANDLE [nStdHandle = STD_INPUT_HANDLE]
-    Retornando o Número Identificador do Fluxo de Entrada Padrão.
+    Solicitando o Número Identificador do Fluxo de Entrada Padrão.
   Se o Número Identificador do Fluxo de Entrada Padrão for a INVALID_HANDLE_VALUE,
     Escreva "Erro ao obter o número identificador do fluxo de entrada padrão." junto com o texto CRLF para STDOUT.
   \Se o Número Identificador do Fluxo de Entrada Padrão não for a INVALID_HANDLE_VALUE,
