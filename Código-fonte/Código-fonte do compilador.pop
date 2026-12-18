@@ -6151,9 +6151,7 @@ Função para que se determine se um tipo é algum valor empilhável:
   Diga não.
 
 Função para que se determine se uma string é alguma chamada de biblioteca externa:
-  Se a string for "processe", diga sim.
-  \Se a string for "informe", diga sim.
-  \ no caso de comandos como "repasse os parâmetros x e y e z para a função "FunctionName" da biblioteca "MyLibrary.dll"
+  Se a string for "processe", diga sim.  
   Diga não.
 
 Função para que se determine se uma string é alguma chamada de biblioteca externa (nova sintaxe):
@@ -6164,6 +6162,8 @@ Função para que se determine se uma string é alguma chamada de biblioteca extern
 Função para que se determine se uma string é alguma chamada de biblioteca externa (sintaxe intuitiva):
   Se a string for "passe", diga sim.
   Se a string for "repasse", diga sim.
+  \Se a string for "informe", diga sim.
+  \ no caso de comandos como "repasse os parâmetros x e y e z para a função "FunctionName" da biblioteca "MyLibrary.dll"
   Diga não.
 
 Rotina para que se compile a próxima instrução usando um percorredor (palavra-chave 'chame'):
@@ -6656,7 +6656,7 @@ Rotina para que se adicione e compile as rotinas de inicialização pré-execução e
   Acrescente "Execute o programa. " para a string do corpo desta rotina.
   Acrescente os finalizadores de variáveis globais para a string do corpo desta rotina.
   Acrescente "Finalize após execução. " para a string do corpo desta rotina.
-  Acrescente "Processe ""kernel32.dll"" ""ExitProcess"" com 0. " para a string do corpo desta rotina.
+  Acrescente "Chame a função ""ExitProcess"" da biblioteca ""kernel32.dll"" com 0. " para a string do corpo desta rotina.
   Lance a cabeçalho de rotina desta rotina sobre a string do cabeçalho desta rotina.
   Lance as instruções desta rotina sobre a string do corpo desta rotina.
   Compile o cabeçalho próprio à rotina.
