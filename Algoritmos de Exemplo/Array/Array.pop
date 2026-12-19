@@ -25,13 +25,13 @@ Um array de números é uma estrutura com
   Um ponteiro denominado primeiro elemento e
   Um número denominado tamanho.
 
-Uma posição é 1 número.
-Um elemento é 1 número.
+Uma posição é um número.
+Um elemento é um número.
 
 Uma quantidade de elementos é um número.
 \Uns elementos são 1 elementos.
 
-Rotina para que se crie um array com uma quantidade de elementos:
+Rotina para que se crie um array de números com uns elementos denominados quantidade de elementos:
   Atribua a magnitude dum número vezes a quantidade de elementos para um tamanho.
   \Adicione 4 para o tamanho.
   Associe o primeiro elemento deste array de números usando o tamanho. \ alocar 
@@ -41,18 +41,19 @@ Rotina para que se destrua um array de números:
   Desassocie o primeiro elemento deste array de números. \ liberar 
 
 Rotina para que se apresente a mensagem de erro:
-  Escreva "Erro: Índice Fora dos Limites." junto com o texto CRLF junto com 
+  Escreva em vermelho o texto CRLF junto com "Erro: Índice Fora dos Limites." junto com o texto CRLF junto com 
     "Parece que você tentou acessar um item que não está disponível." junto com o texto CRLF junto com 
-    " Isso pode ocorrer por um dos seguintes motivos:" 
+    "Isso pode ocorrer por um dos seguintes motivos:" 
     junto com o texto CRLF  junto com o texto CRLF junto com 
-    " O índice que você inseriu é negativo ou igual a zero." junto com o texto CRLF junto com
-    " O índice excede o tamanho da lista ou array." 
+    " 1) O índice que você inseriu é negativo ou igual a zero." junto com o texto CRLF junto com
+    " 2) O índice excede o tamanho da lista ou array." 
       junto com o texto CRLF junto com o texto CRLF junto com 
-    "Por favor, verifique o índice que você está tentando usar e tente novamente." junto com o texto CRLF para STDOUT.
+    "Por favor, verifique o índice que você está tentando usar e tente novamente." 
+    junto com o texto CRLF junto com o texto CRLF para STDOUT.
 
     
 
-Rotina para que se obtenha um número desde um array de números para o índice uma posição:
+Rotina para que se obtenha um número desde um array de números para o índice um número denominado posição:
   Se a posição for menor do que ou igual a 0,
     Apresente a mensagem de erro;
     Destrua o array de números;
