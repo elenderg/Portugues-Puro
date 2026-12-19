@@ -471,7 +471,7 @@ Rotina para que se obtenha um endereço da pasta usando o diretório de trabalho a
   Chame a função "GetCurrentDirectoryA" da biblioteca "kernel32.dll" com
     O tamanho máximo do buffer [nBufferLength] e
     O caractere inicial deste endereço da pasta [lpBuffer]
-    Retornando um número denominado comprimento do endereço.
+    Solicitando um número denominado comprimento do endereço.
   Se o comprimento do endereço for 0,
     Escreva "Erro: Não foi possível obter o diretório de trabalho atual." junto com o texto CRLF para StdOut;
     Limpe o endereço da pasta;
@@ -513,7 +513,7 @@ Rotina para que se faça tudo:
 
 Rotina para que se obtenha uma string desde os argumentos da linha de comando:
   Chame a função "GetCommandLineA" da biblioteca "kernel32.dll" 
-    Retornando um endereço do caractere.
+    Solicitando um endereço do caractere.
   Converta o endereço do caractere para uma string denominada argumentos.
   Escreva "Argumentos: " junto com os argumentos junto com o texto CRLF para StdOut.
   Lance um subtexto sobre os argumentos.
@@ -6661,7 +6661,7 @@ Rotina para que se adicione e compile as rotinas de inicialização pré-execução e
   Acrescente "Execute o programa. " para a string do corpo desta rotina.
   Acrescente os finalizadores de variáveis globais para a string do corpo desta rotina.
   Acrescente "Finalize após execução. " para a string do corpo desta rotina.
-  Acrescente "Processe ""kernel32.dll"" ""ExitProcess"" com 0. " para a string do corpo desta rotina.
+  Acrescente "Chame a função ""ExitProcess"" da biblioteca ""kernel32.dll"" com 0. " para a string do corpo desta rotina.
   Lance a cabeçalho de rotina desta rotina sobre a string do cabeçalho desta rotina.
   Lance as instruções desta rotina sobre a string do corpo desta rotina.
   Compile o cabeçalho próprio à rotina.
