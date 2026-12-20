@@ -177,16 +177,16 @@ Rotina para que se converta um lParam para uma tecla:
   Se a tecla for a tecla Page Down,
     Atribua a Tecla Três do teclado numérico à tecla;
     Retorne.
-  Se a tecla for a seta pra esquerda,
+  Se a tecla for a seta p/ esquerda,
     Atribua a Tecla Quatro do teclado numérico à tecla;
     Retorne.
-  Se a tecla for a seta pra direita,
+  Se a tecla for a seta p/ direita,
     Atribua a Tecla Seis do teclado numérico à tecla;
     Retorne.
-  Se a tecla for a seta pra cima,
+  Se a tecla for a seta p/ cima,
     Atribua a Tecla Oito do teclado numérico à tecla;
     Retorne.  
-  Se a tecla for a seta pra baixo,
+  Se a tecla for a seta p/ baixo,
     Atribua a Tecla Dois do teclado numérico à tecla;
     Retorne.
   Se a tecla for a tecla Clear, \ Shift + NumPad 5 (usado nos teclados de Macintosh)

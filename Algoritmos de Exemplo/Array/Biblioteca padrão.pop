@@ -21194,7 +21194,7 @@ Rotina para que se escolha aleatoriamente um número aleatório entre um min númer
   \ store o result
   Decodifique $8B9D08000000. \ mov ebx,[ebp+08] \ o número aleatório
   Decodifique $8913. \ mov [ebx],edx
-  Atribua o número aleatório ao número deste contexto.
+  Atribua o número ao número deste contexto.
 
 Rotina para que se multiplique um ponteiro por um número;
 Rotina para que se multiplique um número por um segundo número:

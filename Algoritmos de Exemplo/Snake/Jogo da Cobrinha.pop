@@ -103,16 +103,16 @@ Rotina para que se execute um evento (pressionamento de tecla):
   Se a tecla deste evento for a tecla Esc, 
       Delegue o controle;
       Retorne.
-  Se a tecla deste evento for a seta pra cima, 
+  Se a tecla deste evento for a seta p/ cima, 
       Mova a cobrinha (para cima);
       Retorne.
-  Se a tecla deste evento for a seta pra baixo, 
+  Se a tecla deste evento for a seta p/ baixo, 
       Mova a cobrinha (para baixo);
       Retorne.
-  Se a tecla deste evento for a seta pra esquerda, 
+  Se a tecla deste evento for a seta p/ esquerda, 
       Mova a cobrinha (para esquerda);
       Retorne.
-  Se a tecla deste evento for a seta pra direita, 
+  Se a tecla deste evento for a seta p/ direita, 
       Mova a cobrinha (para direita);
       Retorne.
   Se a tecla deste evento for a tecla dois do teclado numérico, 

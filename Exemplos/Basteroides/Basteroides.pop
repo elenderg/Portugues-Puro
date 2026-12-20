@@ -32,9 +32,9 @@ Rotina para que se execute o programa:
     Se a tecla Esc estiver sendo pressionada, pare.
     Se o sinalizador de fim de jogo estiver ativo, pare.
     Mova as bolas.
-    Se a seta pra direita estiver sendo pressionada, 
+    Se a seta p/ direita estiver sendo pressionada, 
       Adicione 10 pontos osmosianos para a direção desta torreta.
-    Se a seta pra esquerda estiver sendo pressionada, 
+    Se a seta p/ esquerda estiver sendo pressionada, 
       Subtraia 10 pontos osmosianos desde a direção desta torreta.
     Se a barra de espaço estiver sendo pressionada, 
       Atire.

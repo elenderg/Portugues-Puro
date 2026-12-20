@@ -19079,7 +19079,7 @@ Rotina para que se acabe de imprimir um pdf (inserção de marcadores):
   Itere.
     Obtenha um marcador pdf desde os marcadores deste pdf state.
     Se o marcador pdf for inexistente, retorne.
-    Atribua o objeto pdf desta marcador pdf para um object objeto pdf denominado object.
+    Atribua o objeto pdf desta marcador pdf para um objeto pdf denominado object.
     Acrescente o número deste object seguido de " 0 obj" para o object.
     Acrescente "<<" para o object.
     Converta o título de índice remissivo deste marcador pdf para uma string formatada.
@@ -21058,7 +21058,7 @@ Rotina para que se escolha aleatoriamente um número entre um segundo número e um
   \ store o result
   Decodifique $8B9D08000000. \ mov ebx,[ebp+08] \ o número aleatório
   Decodifique $8913. \ mov [ebx],edx
-  Atribua o número aleatório ao número deste contexto.
+  Atribua o número ao número deste contexto.
 
 Rotina para que se multiplique um ponteiro por um número;
 Rotina para que se multiplique um número por um segundo número:
