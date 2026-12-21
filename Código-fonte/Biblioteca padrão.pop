@@ -245,7 +245,7 @@ Um GpImageAttributes é um ponteiro. \ Referência: -> https://doxygen.reactos.org
 
 Um evento é uma lista com
   Uma categoria, 
-  [atualização de tela, exibir cursor, pressionamento de tecla, clique (normal, duplo, direito, direito duplo, deactivate, activate, done]
+  [atualização de tela, exibir cursor, pressionamento de tecla, clique (normal, duplo, direito, direito duplo, desativar, ativar, done]
   Um sinalizador de tecla Shift,
   Um sinalizador de tecla Ctrl,
   Um sinalizador de tecla Alt,
@@ -3733,7 +3733,7 @@ Rotina para que se compare uma string para uma segunda string usando uma quantid
 Rotina para que se compativelmente gerencie as mensagens do Windows usando uma janela do programa e um número denominado mensagem e um wParam e um lParam:
   Se a mensagem for 006 [WM_ACTIVATE], \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-activate
     Execute algum WM_ACTIVATE com
-      O wParam; [Ativada/Desativa a janela]
+      O wParam; [Ativa/Desativa a janela]
     Atribua 0 para EAX;
     Retorne.
   Se a mensagem for 258 [WM_CHAR hex 102], \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-char
@@ -8974,11 +8974,11 @@ Rotina para que se execute algum WM_ACTIVATE com um wParam:
   Subdivida o wParam em uma word e uma segunda word. \ Reparta/Seccione o wParam em duas words
   Atribua a segunda word para um número.
   Se o número for 0,
-    Execute algum WM_ACTIVATE com o wParam (deactivate);
+    Execute algum WM_ACTIVATE com o wParam (desativar);
     Retorne.
-  Execute algum WM_ACTIVATE com o wParam (activate).
+  Execute algum WM_ACTIVATE com o wParam (ativar).
 
-Rotina para que se execute algum WM_ACTIVATE com um wParam (activate):
+Rotina para que se execute algum WM_ACTIVATE com um wParam (ativar):
   Chame a função "SetFocus" da biblioteca "user32.dll" com
   \ Define o foco do teclado para a janela especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-setfocus
@@ -8990,7 +8990,7 @@ Rotina para que se execute algum WM_ACTIVATE com um wParam (activate):
   \ SetErrorMode(SEM_FAILCRITICALERRORS) \ Faz com que o sistema não exibe a caixa de mensagem de certos erros de disco
   \ https://learn.microsoft.com/pt-br/windows/win32/api/errhandlingapi/nf-errhandlingapi-seterrormode
   Crie um evento.
-  Atribua "activate" à categoria deste evento.
+  Atribua "ativar" à categoria deste evento.
   Enfileire o evento.
   Chame a função "PostMessageA" da biblioteca "user32.dll" com
   \ Coloca uma mensagem na fila de mensagens
@@ -9000,9 +9000,9 @@ Rotina para que se execute algum WM_ACTIVATE com um wParam (activate):
     e 0 [wParam]
     e 0. [lParam]
 
-Rotina para que se execute algum WM_ACTIVATE com um wParam (deactivate):
+Rotina para que se execute algum WM_ACTIVATE com um wParam (desativar):
   Crie um evento.
-  Atribua "deactivate" à categoria deste evento.
+  Atribua "desativar" à categoria deste evento.
   Enfileire o evento.
   Chame a função "PostMessageA" da biblioteca "user32.dll" com
   \ Consulte https://learn.microsoft.com/pt-br/windows/win32/winmsg/about-messages-and-message-queues
@@ -14040,10 +14040,10 @@ Rotina para que se atribua uma fonte para uma segunda fonte:
   Atribua o nome desta fonte ao nome desta segunda fonte.
   Atribua a altura desta fonte à altura desta segunda fonte.
 
-Função para que se atribua a adjusted altura duma fonte para uma altura:
+Função para que se atribua a altura ajustada duma fonte para uma altura:
   Atribua a altura desta fonte vezes 3/4 à altura.
 
-Rotina para que se atribua o actual data de uma fonte para um trecho:
+Rotina para que se atribua a data atual de uma fonte para um trecho:
   \ só funciona com fontes true tipo e open tipo
   Crie o número da fonte desse contexto de dispositivo de memória usando a fonte.
   Chame a função "GetFontData" da biblioteca "gdi32.dll" com
@@ -18897,7 +18897,7 @@ Rotina para que se include uma fonte no current pdf:
   Crie uma definição da fonte usando a fonte.
   Converta a definição da fonte para pdf em units.
   \ stream
-  Atribua a actual data dessa fonte para um trecho.
+  Atribua a data atual dessa fonte para um trecho.
   Converta o trecho para uma cifra hexadecimal.
   Adicione um objeto pdf denominado stream usando "font stream".
   Acrescente o número deste stream seguido de " 0 obj" para o stream.
@@ -19182,8 +19182,8 @@ Rotina para que se pinte uma string sob uma localização com uma cor e uma fonte 
   Transcreva o borda do pdf usando a cor.
   Transcreva o preenchimento do pdf usando a cor.
   Transcreva "BT".
-  Transcreva "/" junto com o nome da fonte desta definition seguido de " " junto com a adjusted altura desta fonte seguido de " Tf".
-\ Adicione a adjusted altura desta fonte menos o valor de espaçamento desta definição da fonte para o a coordenada Y desta localização. \ Errado
+  Transcreva "/" junto com o nome da fonte desta definition seguido de " " junto com a altura ajustada desta fonte seguido de " Tf".
+\ Adicione a altura ajustada desta fonte menos o valor de espaçamento desta definição da fonte para o a coordenada Y desta localização. \ Errado
   Adicione o valor da ascensão desta definição da fonte para a coordenada Y desta localização. \ Certo. Necessário para a linha ficar em cima
   Transcreva a localização sem passar pra próxima linha.
   Transcreva "Td".
@@ -19565,7 +19565,7 @@ Rotina para que se converta uma string para uma string formatada: \ para produçã
   Reitere.
   Acrescente ")" para a string formatada.
 
-Rotina para que se converta uma string e um actual definição da fonte e um original definição da fonte Para um trecho por pdf output:
+Rotina para que se converta uma string e um actual definição da fonte e um original definição da fonte para um trecho por pdf output:
   Limpe o trecho.
   Atribua 0 para um current byte#.
   Lance um subtexto sobre o primeiro caractere dessa string.
@@ -19590,7 +19590,7 @@ Rotina para que se converta uma string e um actual definição da fonte e um origi
   Acrescente a segunda string formatada para o trecho.
 
 Rotina para que se converta um número para pdf em units usando um número denominado tamanho UPM e uma fonte:
-  Multiplique o número pelo tamanho UPM / a adjusted altura desta fonte.
+  Multiplique o número pelo tamanho UPM / a altura ajustada desta fonte.
   Multiplique o número por 1000 / o tamanho UPM.
 
 Rotina para que se converta um gpBitmap para um trecho (modo pdf):
