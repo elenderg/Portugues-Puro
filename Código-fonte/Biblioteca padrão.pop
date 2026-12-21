@@ -3894,7 +3894,7 @@ Rotina para que se converta um byte para um query byte:
   Atribua "%" junto com a cifra hexadecimal ao query byte.
 
 Rotina para que se converta uma cor para um código da cor:
-  Se a cor estiver clear,
+  Se a cor for transparente,
     Atribua 16777215 [$00FFFFFF] ao código da cor;
     Retorne. \ a cor transparente fica branca
   Preserve a cor.
@@ -4721,8 +4721,8 @@ Rotina para que se crie um GpImageAttributes (escala de cinza):
 
 Rotina para que se crie o hBrush de um canvas usando uma cor:
   Converta a cor para um código da cor.
-  Se a cor for clear, atribua o null hBrush para um hBrush.
-  Se a cor não for clear, 
+  Se a cor for transparente, atribua o null hBrush para um hBrush.
+  Se a cor não for transparente, 
     Chame a função "CreateSolidBrush" da biblioteca "gdi32.dll" com   \ Cria um pincel usando a cor
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-createsolidbrush
     O código da cor [color]
@@ -4741,10 +4741,10 @@ Rotina para que se crie o número da fonte de um canvas usando uma fonte:
 
 Rotina para que se crie o hPen de um canvas usando uma cor:
   Converta a cor para um código da cor.
-  Se a cor estiver clear, atribua o null hPen para um hPen.
+  Se a cor for transparente, atribua o null hPen para um hPen.
   Atribua a quantidade de twips/pixel vezes o grossura da canetinha para um número.
   Se o canvas for a área de impressão, atribua 1 pixel vezes o grossura da canetinha ao número.
-  Se a cor não estiver clear, Chame a função "CreatePen" da biblioteca "gdi32.dll" com
+  Se a cor não for transparente, Chame a função "CreatePen" da biblioteca "gdi32.dll" com
   \A função CreatePen cria uma caneta
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-createpen
     0 [iStyle = PS_SOLID]
@@ -5520,9 +5520,9 @@ Função para que se determine se uma alternativa é uma string:
   Se o nome desta alternativa for a string, diga sim.
   Diga não.
 
-Função para que se determine se uma cor e uma segunda cor estão clear:
-  Se a cor não for clear, diga não.
-  Se a segunda cor não for clear, diga não.
+Função para que se determine se uma cor e uma segunda cor são transparentes:
+  Se a cor não for transparente, diga não.
+  Se a segunda cor não for transparente, diga não.
   Diga sim.
 
 Função para que se determine se uma cor é uma segunda cor:
@@ -7154,7 +7154,7 @@ Rotina para que se pinte um polígono com uma cor:
 
 Rotina para que se pinte um polígono com uma cor (apenas na borda):
   Se o polígono for inexistente, retorne.
-  Se a cor estiver clear, retorne.
+  Se a cor for transparente, retorne.
   Crie o hPen desse contexto do dispositivo atual usando a cor.
   Obtenha um vértice desde os vértices deste polígono.
   Se o vértice for inexistente, retorne.
@@ -7187,7 +7187,7 @@ Rotina para que se pinte um polígono com uma cor (apenas na borda):
 
 Rotina para que se pinte um polígono com uma cor (apenas no interior):
   Se o polígono for inexistente, retorne.
-  Se a cor estiver clear, retorne.
+  Se a cor for transparente, retorne.
   Crie o hPen desse contexto do dispositivo atual usando a cor preta.
   Crie o hBrush desse contexto do dispositivo atual usando a cor.
   Chame a função "SetPolyFillMode" da biblioteca "gdi32.dll" com
@@ -7913,9 +7913,9 @@ Rotina para que se encontre o próximo misspelling usando uma linha de texto e um
   Se o número da linha desta linha de texto for o número da linha deste âncora de localização, 
     Adicione o número de coluna deste âncora de localização menos 1 para o caractere inicial deste segmento final deste percorredor.
   Se o caractere inicial deste segmento final deste percorredor não for o caractere inicial desta string desta linha de texto, 
-    Pule palavra characters no segmento final deste percorredor.
+    Pule caracteres de palavras no segmento final deste percorredor.
   Itere.
-    Mova o percorredor (spell checking rules).
+    Mova o percorredor (regras de verificação ortográfica).
     Se o segmento inicial deste percorredor estiver em branco, retorne.
     Se o segmento inicial deste percorredor não estiver escrito incorretamente, reitere.
   Ative o sinalizador.
@@ -10968,8 +10968,8 @@ Rotina para que se transcreva um número sem passar pra próxima linha:
 
 Rotina para que se transcreva stroke e preencha usando uma cor denominada cor da borda e uma cor denominada cor de preenchimento:
   Atribua "B" para uma string. \ stroke e preencha
-  Se a cor de preenchimento estiver clear, atribua "S" à string. \ stroke
-  Se a cor da borda estiver clear, atribua "f" à string. \ fill
+  Se a cor de preenchimento for transparente, atribua "S" à string. \ stroke
+  Se a cor da borda for transparente, atribua "f" à string. \ fill
   Transcreva a string.
 
 Rotina para que se escolha aleatoriamente um número dentre uma quantia em um segundo número:
@@ -12592,7 +12592,7 @@ Rotina para que se ignore os bytes não-alfanuméricos em um subtexto:
 Rotina para que se pule uma linha de texto no terminal:
   Escreva "" sobre o terminal.
 
-Rotina para que se pule palavra characters em um subtexto:
+Rotina para que se pule caracteres de palavras em um subtexto:
   Se o subtexto estiver em branco, retorne.
   Se o subtexto está sobre alguma espécie de contração,
     Adicione 1 para o caractere inicial deste subtexto;
@@ -14103,7 +14103,7 @@ Rotina para que se mova um percorredor (strings com aspas):
   Se o conteúdo deste caractere inicial deste segmento final deste percorredor não for as aspas duplas, retorne.
   Reitere.
 
-Rotina para que se mova um percorredor (spell checking rules):
+Rotina para que se mova um percorredor (regras de verificação ortográfica):
   Ignore os bytes não-alfanuméricos no segmento final deste percorredor. \ pula o #
   Posicione o segmento inicial deste percorredor sobre o segmento final deste percorredor.
   Itere.
@@ -18886,9 +18886,9 @@ Rotina para que se transcreva o preenchimento do pdf usando uma cor:
   Atribua a cor à cor de preenchimento atual deste pdf state.
 
 Rotina para que se transcreva setcolor usando uma cor denominada cor da borda e uma cor denominada cor de preenchimento:
-  Se a cor de preenchimento não estiver clear,
+  Se a cor de preenchimento não for transparente,
     Transcreva o preenchimento do pdf usando a cor de preenchimento.
-  Se a cor da borda não estiver clear,
+  Se a cor da borda não for transparente,
     Transcreva o borda do pdf usando a cor da borda.
 
 Rotina para que se include uma fonte no current pdf:
@@ -19225,7 +19225,7 @@ Rotina para que se pinte uma string sob uma localização com uma cor e uma fonte:
   Destrua o número da fonte desse contexto do dispositivo atual.
 
 Rotina para que se pinte uma caixa arredondada com uma cor da borda e uma cor de preenchimento (modo pdf):
-  Se a cor da borda e a cor de preenchimento são clear, retorne.
+  Se a cor da borda e a cor de preenchimento forem transparentes, retorne.
   Se o raio desta caixa arredondada for 0,
     Pinte a caixa arredondada tal como uma caixa com a cor da borda e a cor de preenchimento (modo pdf);
     Retorne.
@@ -19261,7 +19261,7 @@ Rotina para que se pinte uma caixa arredondada com uma cor da borda e uma cor de
   Preserve a caixa arredondada.
   Crie o hPen desse contexto do dispositivo atual usando a cor da borda.
   Crie o hBrush desse contexto do dispositivo atual usando a cor de preenchimento.
-  Se a cor da borda estiver clear, 
+  Se a cor da borda for transparente, 
     Adicione a quantidade de twips/pixel para o canto superior esquerdo desta caixa arredondada.
   Atribua o raio desta caixa arredondada vezes 2 para um diâmetro.
   Chame a função "RoundRect" da biblioteca "gdi32.dll" com
@@ -19287,7 +19287,7 @@ Rotina para que se pinte um polígono com uma cor denominada cor da borda e uma c
 
 Rotina para que se pinte um polígono com uma cor denominada cor da borda e uma cor denominada cor de preenchimento (modo pdf):
   Se o polígono for inexistente, retorne.
-  Se a cor da borda e a cor de preenchimento são clear, retorne.
+  Se a cor da borda e a cor de preenchimento forem transparentes, retorne.
   Transcreva setcolor usando a cor da borda e a cor de preenchimento.
   Obtenha um vértice desde os vértices deste polígono.
   Se o vértice for inexistente, retorne.
@@ -19402,7 +19402,7 @@ Rotina para que se pinte uma imagem:
   Restaure o contexto do dispositivo atual.
 
 Rotina para que se pinte uma linha reta com uma cor (modo pdf):
-  Se a cor estiver clear, retorne.
+  Se a cor for transparente, retorne.
   Transcreva setcolor usando a cor e a cor preta.
   Transcreva moveto usando a localização inicial desta linha reta.
   Transcreva lineto usando a localização final desta linha reta.
@@ -19474,7 +19474,7 @@ Rotina para que se pinte um gpBitmap sob uma localização (modo pdf):
   Transcreva "Q".
 
 Rotina para que se pinte uma elipse com uma cor denominada cor da borda e uma cor denominada cor de preenchimento (modo pdf):
-  Se a cor da borda e a cor de preenchimento são clear, retorne.
+  Se a cor da borda e a cor de preenchimento forem transparentes, retorne.
   Transcreva setcolor usando a cor da borda e a cor de preenchimento.
   Atribua a coordenada X1 desta elipse e a coordenada Y1 desta elipse para uma localização.
   Adicione o y-extent desta elipse dividido por 2 para a coordenada Y desta localização.
@@ -19492,7 +19492,7 @@ Rotina para que se pinte uma elipse com uma cor denominada cor da borda e uma co
   Preserve a elipse.
   Crie o hPen desse contexto do dispositivo atual usando a cor da borda.
   Crie o hBrush desse contexto do dispositivo atual usando a cor de preenchimento.
-  Se a cor da borda estiver clear, 
+  Se a cor da borda for transparente, 
     Adicione a quantidade de twips/pixel para o canto superior esquerdo desta elipse.
   Chame a função "Ellipse" da biblioteca "gdi32.dll" com
   \ Desenha uma elipse
@@ -19506,7 +19506,7 @@ Rotina para que se pinte uma elipse com uma cor denominada cor da borda e uma co
   Destrua o hPen desse contexto do dispositivo atual.
 
 Rotina para que se pinte uma caixa com uma cor denominada cor da borda e uma cor denominada cor de preenchimento (modo pdf):
-  Se a cor da borda e a cor de preenchimento são clear, retorne.
+  Se a cor da borda e a cor de preenchimento forem transparentes, retorne.
   Transcreva setcolor usando a cor da borda e a cor de preenchimento.
   Transcreva o canto inferior esquerdo desta caixa sem passar pra próxima linha.
   Transcreva o x-extent desta caixa sem passar pra próxima linha.
@@ -19521,7 +19521,7 @@ Rotina para que se pinte uma caixa com uma cor denominada cor da borda e uma cor
   Preserve a caixa.
   Crie o hPen desse contexto do dispositivo atual usando a cor da borda.
   Crie o hBrush desse contexto do dispositivo atual usando a cor de preenchimento.
-  Se a cor da borda estiver clear, 
+  Se a cor da borda for transparente, 
     Adicione a quantidade de twips/pixel para o canto superior esquerdo desta caixa.
   Chame a função "Rectangle" da biblioteca "gdi32.dll" com
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-rectangle
