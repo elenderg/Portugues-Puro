@@ -6935,6 +6935,7 @@ Rotina para que se pinte um círculo uns twips em largura:
   Reitere.
 
 Rotina para que se pinte um círculo uns twips em largura (regressivamente);
+Rotina para que se pinte um círculo uns twips em largura (sentido antihorário);
 Rotina para que se pinte um círculo uns twips em largura (counterclockwise):
   Atribua os twips vezes o número pi dividido por 48 para um twip denominado quantidade de caracteres do segmento.
   Adicione 1 para a quantidade de caracteres do segmento.
@@ -10244,7 +10245,7 @@ Rotina para que se clareie uma cor um percentual:
   Atribua a luminosidade desta cor mais o percentual à luminosidade desta cor.
   Delimite a luminosidade desta cor para 0 e 1000.
 
-Rotina para que se clareie o current cor aproximadamente uns percentual:
+Rotina para que se clareie a cor atual aproximadamente uns percentual:
   Clareie a cor deste contexto pelo percentual.
 
 Rotina para que se clareie uma matiz por uns degraus:
@@ -18891,7 +18892,7 @@ Rotina para que se transcreva setcolor usando uma cor denominada cor da borda e 
   Se a cor da borda não for transparente,
     Transcreva o borda do pdf usando a cor da borda.
 
-Rotina para que se include uma fonte no current pdf:
+Rotina para que se include uma fonte no pdf atual:
   Encontre um objeto pdf usando o nome desta fonte e a catálogo de fontes deste pdf state.
   Se o objeto pdf não for inexistente, retorne.
   Crie uma definição da fonte usando a fonte.
@@ -19174,7 +19175,7 @@ Rotina para que se acabe de imprimir um pdf (deslocamento e inserção de objetos)
 Rotina para que se pinte uma string sob uma localização com uma cor e uma fonte (modo pdf):
   Se a string estiver em branco, retorne.
   Preserve a localização.
-  Include a fonte no current pdf.
+  Include a fonte no pdf atual.
   Include a fonte na página atual deste pdf state.
   Encontre um objeto pdf denominado definition usando o nome desta fonte e a catálogo de fontes deste pdf state.
   Se o definition for inexistente, retorne. \ erro
@@ -19567,23 +19568,23 @@ Rotina para que se converta uma string para uma string formatada: \ para produçã
 
 Rotina para que se converta uma string e um actual definição da fonte e um original definição da fonte para um trecho por pdf output:
   Limpe o trecho.
-  Atribua 0 para um current byte#.
+  Atribua 0 para um byte# denominado byte# atual.
   Lance um subtexto sobre o primeiro caractere dessa string.
   Itere.
     Se o caractere inicial deste subtexto for maior do que o caractere final desta string, pare.
     Se o caractere final deste subtexto é o caractere final desta string, pare.
-    Obtenha um current largura usando o current byte# e as larguras de fonte desta actual definição da fonte.
+    Obtenha um current largura usando o byte# atual e as larguras de fonte desta actual definição da fonte.
     Obtenha um original largura usando o conteúdo deste caractere final deste subtexto e a larguras de fonte desta original definição da fonte.
     Atribua o original largura menos o current largura para um offset.
     Se o offset for 0,
       Adicione 1 para o caractere final deste subtexto;
-      Adicione 1 para o current byte#; 
+      Adicione 1 para o byte# atual; 
       Reitere.
     Converta o subtexto para uma string formatada.
     Acrescente a string formatada seguido de " " junto com o offset seguido de " " para o trecho.
     Atribua o caractere final deste subtexto mais 1 ao caractere final deste subtexto.
     Atribua o caractere final deste subtexto ao caractere inicial deste subtexto.
-    Adicione 1 para o current byte#.
+    Adicione 1 para o byte# atual.
   Reitere.
   Se o caractere inicial deste subtexto for maior do que o caractere final desta string, retorne.
   Converta o subtexto para uma segunda string formatada.
@@ -20651,7 +20652,7 @@ Rotina para que se escureça uma cor um percentual:
   Atribua a luminosidade desta cor menos o percentual à luminosidade desta cor.
   Delimite a luminosidade desta cor para 0 e 1000.
 
-Rotina para que se escureça a current cor aproximadamente uns percentual:
+Rotina para que se escureça a cor atual aproximadamente uns percentual:
   Escureça a cor deste contexto pelo percentual.
 
 Rotina para que se escolha aleatoriamente uma cor vibrante:
