@@ -6655,6 +6655,7 @@ Função para que se determine se estamos com sorte:
   Se o número for menor do que 51, diga sim.
   Diga não.
 
+Rotina para que se descriptografe um trecho usando uma palavra-passe;
 Rotina para que se decifre um trecho usando uma palavra-passe:
   \ sets erro do fluxo de entrada/saída if failure
   Limpe o erro do fluxo de entrada/saída.
@@ -6880,7 +6881,7 @@ Rotina para que se pinte as linhas de texto visíveis de uma caixa de texto (ediç
 Rotina para que se pinte uma caixa:
   Pinte a caixa com a cor preta e a cor branca.
 
-Rotina para que se pinte uma caixa (focus style):
+Rotina para que se pinte uma caixa (estilo de foco):
   Preserve a caixa.
   Adicione a quantidade de twips/pixel para o canto inferior direito desta caixa.
   Chame a função "LPtoDP" da biblioteca "gdi32.dll" com
@@ -7463,6 +7464,8 @@ Rotina para que se duplique um endereço completo para um segundo endereço comple
   Atribua "Erro ao duplicar o arquivo: " junto com o endereço completo seguido de "." ao erro do fluxo de entrada/saída.
   Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut.
 
+Rotina para que se criptografe um trecho usando um palavra-passe;
+Rotina para que se cifre um trecho usando um palavra-passe;
 Rotina para que se encrypt um trecho usando um palavra-passe:
   Limpe o erro do fluxo de entrada/saída. \ sets erro do fluxo de entrada/saída if failure
   Crie um Sessão Criptografada usando o palavra-passe.
@@ -8091,7 +8094,7 @@ Rotina para que se desmanche uma fila de eventos:
     Destrua o evento.
   Reitere.
 
-Rotina para que se format um número e uma string singular ou uma string plural para uma string: \verificar
+Rotina para que se formate um número e uma string singular ou uma string plural para uma string: \verificar
   Converta o número para a string.
   Acrescente o caractere de espaço para a string.
   Se o número for 1, 
@@ -11336,11 +11339,11 @@ Função para que se atribua o painel de informações string duma caixa de texto pa
     Retorne.
   Atribua a selecionado contagem de linhas desta caixa de texto para uma contagem. \ calculated field
   Se a contagem não for 0,
-    Format a contagem e "linha selecionada" ou "linhas selecionadas" à string;
+    Formate a contagem e "linha selecionada" ou "linhas selecionadas" à string;
     Retorne.
   Atribua a quantidade de caracteres selecionados desta caixa de texto para uma segunda contagem.
   Se a segunda contagem não for 0,
-    Format a segunda contagem e "byte" ou "bytes" à string;
+    Formate a segunda contagem e "byte" ou "bytes" à string;
     Retorne.
   Converta o número de linhas do cursor desta seleção desta caixa de texto para a string.
   Acrescente ":" para a string.
@@ -14048,7 +14051,7 @@ Rotina para que se atribua uma fonte para uma segunda fonte:
 Função para que se atribua a altura ajustada duma fonte para uma altura:
   Atribua a altura desta fonte vezes 3/4 à altura.
 
-Rotina para que se atribua a data atual de uma fonte para um trecho:
+Rotina para que se atribua os dados de uma fonte para um trecho:
   \ só funciona com fontes true tipo e open tipo
   Crie o número da fonte desse contexto de dispositivo de memória usando a fonte.
   Chame a função "GetFontData" da biblioteca "gdi32.dll" com
@@ -18878,7 +18881,7 @@ Rotina para que se transcreva uma string:
 Rotina para que se transcreva uma string sem passar pra próxima linha:
   Acrescente a string para os conteúdos atuais deste pdf state sem passar pra próxima linha.
 
-Rotina para que se transcreva o borda do pdf usando uma cor:
+Rotina para que se transcreva a borda do pdf usando uma cor:
   Se a cor for a cor da borda atual deste pdf state, retorne.
   Transcreva a cor sem passar pra próxima linha.
   Transcreva " RG".
@@ -18894,7 +18897,7 @@ Rotina para que se transcreva setcolor usando uma cor denominada cor da borda e 
   Se a cor de preenchimento não for transparente,
     Transcreva o preenchimento do pdf usando a cor de preenchimento.
   Se a cor da borda não for transparente,
-    Transcreva o borda do pdf usando a cor da borda.
+    Transcreva a borda do pdf usando a cor da borda.
 
 Rotina para que se include uma fonte no pdf atual:
   Encontre um objeto pdf usando o nome desta fonte e a catálogo de fontes deste pdf state.
@@ -18902,7 +18905,7 @@ Rotina para que se include uma fonte no pdf atual:
   Crie uma definição da fonte usando a fonte.
   Converta a definição da fonte para pdf em units.
   \ stream
-  Atribua a data atual dessa fonte para um trecho.
+  Atribua os dados dessa fonte para um trecho.
   Converta o trecho para uma cifra hexadecimal.
   Adicione um objeto pdf denominado stream usando "font stream".
   Acrescente o número deste stream seguido de " 0 obj" para o stream.
@@ -18973,7 +18976,7 @@ Rotina para que se encontre um objeto pdf usando um categoria:
     Se a categoria deste objeto pdf for a categoria, pare.
   Reitere.
 
-Rotina para que se end uma folha (modo pdf - finalização do conteúdo atual):
+Rotina para que se finalize uma folha (modo pdf - finalização do conteúdo atual):
   Atribua os conteúdos atuais deste pdf state para um objeto pdf denominado content objeto pdf.
   Atribua os data trecho deste content objeto pdf para um trecho.
   Limpe os data trecho deste content objeto pdf.
@@ -18985,7 +18988,7 @@ Rotina para que se end uma folha (modo pdf - finalização do conteúdo atual):
   Acrescente "endobj" para o content objeto pdf.
   Desative a sinalizador de páginas deste pdf state.
 
-Rotina para que se end uma folha (modo pdf - finalização da página atual - fontes):
+Rotina para que se finalize uma folha (modo pdf - finalização da página atual - fontes):
   Atribua a página atual deste pdf state para um objeto pdf denominado página.
   Se as textos de fonte desta página estiverem vazias, retorne.
   Acrescente "/Font <<" para a página sem passar pra próxima linha.
@@ -18999,7 +19002,7 @@ Rotina para que se end uma folha (modo pdf - finalização da página atual - fonte
   Reitere.
   Acrescente ">>" para a página.
 
-Rotina para que se end uma folha (modo pdf - finalização da página atual - recursos):
+Rotina para que se finalize uma folha (modo pdf - finalização da página atual - recursos):
   Atribua a página atual deste pdf state para um objeto pdf denominado página.
   Se as textos de imagem desta página estiverem vazias, retorne.
   Acrescente "/XObject <<" para a página sem passar pra próxima linha.
@@ -19013,20 +19016,20 @@ Rotina para que se end uma folha (modo pdf - finalização da página atual - recur
   Reitere.
   Acrescente ">>" para a página.
 
-Rotina para que se end uma folha (modo pdf - finalização da página atual):
+Rotina para que se finalize uma folha (modo pdf - finalização da página atual):
   Atribua a página atual deste pdf state para um objeto pdf denominada página.
   Acrescente "/Resources" para a página.
   Acrescente "<<" para a página.
   Acrescente "/ProcSet [/PDF /Text /ImageC]" para a página.
-  End a folha (modo pdf - finalização da página atual - fontes).
-  End a folha (modo pdf - finalização da página atual - recursos).
+  Finalize a folha (modo pdf - finalização da página atual - fontes).
+  Finalize a folha (modo pdf - finalização da página atual - recursos).
   Acrescente ">>" para a página. \ end resources
   Acrescente ">>" para a página. \ end página
   Acrescente "endobj" para a página.
 
-Rotina para que se end uma folha (modo pdf):
-  End a folha (modo pdf - finalização da página atual).
-  End a folha (modo pdf - finalização do conteúdo atual).
+Rotina para que se finalize uma folha (modo pdf):
+  Finalize a folha (modo pdf - finalização da página atual).
+  Finalize a folha (modo pdf - finalização do conteúdo atual).
 
 Rotina para que se acabe a impressão;
 Rotina para que se conclua a impressão;
@@ -19184,7 +19187,7 @@ Rotina para que se pinte uma string sob uma localização com uma cor e uma fonte 
   Encontre um objeto pdf denominado definition usando o nome desta fonte e a catálogo de fontes deste pdf state.
   Se o definition for inexistente, retorne. \ erro
   Crie uma definição da fonte usando a fonte e a string.
-  Transcreva o borda do pdf usando a cor.
+  Transcreva a borda do pdf usando a cor.
   Transcreva o preenchimento do pdf usando a cor.
   Transcreva "BT".
   Transcreva "/" junto com o nome da fonte desta definition seguido de " " junto com a altura ajustada desta fonte seguido de " Tf".
@@ -19831,9 +19834,9 @@ Rotina para que se adicione um objeto pdf usando um categoria:
 
 Rotina para que se finalize a gravação dos dados de uma folha;
 Rotina para que se salve as alterações pendentes em uma folha;
-Rotina para que se end uma folha:
+Rotina para que se finalize uma folha:
   Se o sinalizador de documentos deste pdf state estiver ativo,
-    End a folha (modo pdf);
+    Finalize a folha (modo pdf);
     Retorne.
   Chame a função "EndPage" da biblioteca "gdi32.dll" com
   \ Notifica o dispositivo que o aplicativo terminou a gravação em uma página.
