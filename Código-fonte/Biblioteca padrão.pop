@@ -3852,7 +3852,7 @@ Rotina para que se converta um código binário Para um número:
     Obtenha um caractere desde o código binário (regressivamente).
     Se o caractere for "1", 
       Adicione o valor numérico para o número.
-    Double o valor numérico.
+    Duplique o valor numérico.
   Reitere.
 
 Rotina para que se converta uma caixa para uma string:
@@ -5762,24 +5762,24 @@ Função para que se determine se uma tecla é alguma tecla de símbolo:
 
 Função para que se determine se uma tecla é alguma tecla do tipo WM_CHAR:
   Se a tecla não for algum tecla imprimível , diga não.
-  Se a tecla Alt está para baixo, diga não.
-  Se a tecla Ctrl está para baixo, diga não.
+  Se a tecla Alt estiver para baixo, diga não.
+  Se a tecla Ctrl estiver para baixo, diga não.
   Diga sim.
 
-Rotina para que se aguarde até que pressionemos uma tecla;
-Rotina para que se aguarde até pressionarmos uma tecla;
-Rotina para que se espere até pressionarmos uma tecla;
-Rotina para que se aguarde por uma tecla;
 Rotina para que se espere por uma tecla;
-Rotina para que se aguarde o pressionamento de uma tecla;
-Rotina para que se aguarde pelo pressionamento de uma tecla;
-Rotina para que se aguarde uma tecla ser pressionada;
-Rotina para que se espere uma tecla ser pressionada;
+Rotina para que se aguarde por uma tecla;
 Rotina para que se aguarde uma tecla:
   Aguarde pela tecla para go para baixo.
   Aguarde pela tecla para come para cima.
   Desmanche todos os eventos.
 
+Rotina para que se aguarde até que pressionemos uma tecla;
+Rotina para que se aguarde até pressionarmos uma tecla;
+Rotina para que se espere até pressionarmos uma tecla;
+Rotina para que se aguarde o pressionamento de uma tecla;
+Rotina para que se aguarde pelo pressionamento de uma tecla;
+Rotina para que se aguarde uma tecla ser pressionada;
+Rotina para que se espere uma tecla ser pressionada;
 Rotina para que se aguarde por uma tecla para go para baixo:
   Se a tecla não estiver sendo pressionada, reitere. \ OK
   \If the key is not down, repeat.
@@ -5801,6 +5801,9 @@ Função para que se determine se uma tecla [específica] está sendo pressionada:
 \Wait for the key to go down. - > If the key is not down, repeat.  -> GetAsyncKeyState"
 \Wait for the key to come up. -> If the key is not up, repeat. -> If the key is down, say no. - > 
 
+Rotina para que se aguarde uma tecla até ser liberada;
+Rotina para que se aguarde uma tecla até deixar de ser pressionado;
+Rotina para que se aguarde por uma tecla até voltar para cima;
 Rotina para que se aguarde por uma tecla para come back para cima:
   Se a tecla não estiver para cima, reitere.
   \If the key is not up, repeat.
@@ -5809,6 +5812,8 @@ Função para que se determine se uma tecla está para cima:
   Se a tecla estiver sendo pressionada, diga não.
   Diga sim.
 
+Rotina para que se aguarde uma tecla até subir;
+Rotina para que se aguarde por uma tecla até vir para cima;
 Rotina para que se aguarde por uma tecla para come para cima:
   Se a tecla estiver sendo pressionada, reitere.
   \If the key is not up, repeat.
@@ -5817,6 +5822,9 @@ Rotina para que se aguarde sobre that there tecla com o ESC sobre it:
   Aguarde pela tecla Esc.
 
 \ To decide if a key was down:
+\ Implementação idêntica da rotina anterior:
+\ Função para que se determine se uma tecla está sendo pressionado; [ou botão do mouse] 
+\ Função para que se determine se uma tecla [específica] está sendo pressionada:
 Função para que se determine se uma tecla está para baixo:
 \ foi pressionada \ estava pra baixo
   Chame a função "GetKeyState" da biblioteca "user32.dll" com
@@ -6845,8 +6853,7 @@ Rotina para que se divida um par de números por um número e um segundo número:
 Rotina para que se duplique o valor de um número;
 Rotina para que se duplique um número;
 Rotina para que se dobre o valor de um número;
-Rotina para que se dobre um número;
-Rotina para que se double um número:
+Rotina para que se dobre um número:
   Adicione o número para o número.
 
 Rotina para que se pinte e preencha uma caixa com uma cor:
