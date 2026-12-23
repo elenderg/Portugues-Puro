@@ -15109,9 +15109,9 @@ Rotina para que se pinte um byte:
   Se o byte for o 'ã' minúsculo, pinte o 'ã' minúsculo.
   Se o byte for o b minúsculo, pinte o b minúsculo.
   Se o byte for o c minúsculo, pinte o c minúsculo.
-  Se o byte for o cê cedilha minúsculo, pinte o little-c-cedilla caractere.
+  Se o byte for o cê cedilha minúsculo, pinte o cê cedilha minúsculo.
   Se o byte for o d minúsculo, pinte o d minúsculo.
-  Se o byte for o 'e' minúsculo, pinte o little-e caractere.
+  Se o byte for o 'e' minúsculo, pinte o 'e' minúsculo.
   Se o byte for o little-e-acute byte, pinte o little-e-acute caractere.
   Se o byte for o ê minúsculo, pinte o little-e-circumflex caractere.
   Se o byte for o ë minúsculo, pinte o little-e-diaeresis caractere.
@@ -16722,7 +16722,7 @@ Rotina para que se pinte o c minúsculo:
   Pinte 1 quadrado na diagonal.
   Restaure o contexto.
 
-Rotina para que se pinte o little-c-cedilla caractere:
+Rotina para que se pinte o cê cedilha minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -16774,7 +16774,7 @@ Rotina para que se pinte o d minúsculo:
   Pinte 1 quadrado na diagonal.
   Restaure o contexto.
 
-Rotina para que se pinte o little-e caractere:
+Rotina para que se pinte o 'e' minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
