@@ -1861,7 +1861,7 @@ O óbelo é um byte igual a 134.\†
 O punhal é um byte igual a 134.\†
 O diesis é um byte igual a 135.\‡
 O obelisco duplo é um byte igual a 135.\‡
-O circumflex byte é um byte igual a 136. \ Corresponde ao caractere ˆ. Não confundir com o acento circunflexo ^
+O símbolo circunflexo é um byte igual a 136. \ Corresponde ao caractere ˆ. Não confundir com o acento circunflexo ^
 O símbolo de /milhar é um byte igual a 137.\‰
 O símbolo de permilagem é um byte igual a 137.\‰
 O sinal de permilagem é um byte igual a 137.\‰
@@ -1994,7 +1994,8 @@ A letra Õ maiúscula é um byte igual a 213.
 O Õ maiúsculo é um byte igual a 213.
 A letra Ö maiúscula é um byte igual a 214.
 O Ö maiúsculo é um byte igual a 214.
-O multiplication-symbol byte é um byte igual a 215.
+O símbolo de multiplicação é um byte igual a 215.
+O sinal de multiplicação é um byte igual a 215.
 A letra Ø maiúscula é um byte igual a 216.
 O Ø maiúsculo é um byte igual a 216.
 O Ù maiúsculo é um byte igual a 217.
@@ -2009,6 +2010,7 @@ A letra Ý maiúscula é um byte igual a 221.
 O Ý maiúsculo é um byte igual a 221.
 A letra Þ maiúscula é um byte igual a 222. \Þ,þ, não confundir com a consoante P/p
 O Þ maiúsculo é um byte igual a 222.\ Þ,þ, não confundir com a consoante P/p
+O ß maiúsculo é um byte igual a 223. \ ß
 O sharp-s byte é um byte igual a 223. \ ß
 O 'à' minúsculo é um byte igual a 224.
 O 'á' minúsculo é um byte igual a 225.
@@ -2041,8 +2043,8 @@ O ú minúsculo é um byte igual a 250.
 O û minúsculo é um byte igual a 251.
 O ü minúsculo é um byte igual a 252.
 O ý minúsculo é um byte igual a 253.
-O little-thorn byte é um byte igual a 254.
-O little-y-trema é um byte igual a 255.
+O Þ minúsculo é um byte igual a 254.
+O ÿ minúsculo é um byte igual a 255.
 
 \TECLAS
 A tecla backspace é uma tecla igual a 8.
@@ -6016,7 +6018,7 @@ Função para que se determine se um ponteiro é null e vazio:
   Se o ponteiro for inexistente, diga sim.
   Diga não.
 
-Função para que se determine se um polígono está closed:
+Função para que se determine se um polígono está fechado:
   Se o polígono for inexistente, diga não.
   Se a contagem destes vértices deste polígono for menor do que 3, diga não.
   Se a localização deste primeiro vértice deste polígono for a localização deste último vértice deste polígono, diga sim.
@@ -10899,52 +10901,52 @@ Rotina para que se contorne uma caixa com uma cor:
 Rotina para que se transcreva o arco de uma elipse usando uma string:
   Atribua 2761/10000 para uma fração. [ (sqrt(2) -1 ) * (2/3)   = 0,2761423749153967]
   Atribua o centro desta elipse para uma localização denominada centro.
-  Atribua o x-extent desta elipse dividido por 2 para uma half largura.
-  Atribua o y-extent desta elipse dividido por 2 para uma half altura.
+  Atribua o x-extent desta elipse dividido por 2 para uma largura denominada meia largura.
+  Atribua o y-extent desta elipse dividido por 2 para uma altura denominada meia altura.
   Atribua o x-extent desta elipse vezes a fração para um x-offset.
   Atribua o y-extent desta elipse vezes a fração para um y-offset.
   \ control point 1
   Se a string for "canto superior esquerdo", 
-    Atribua a coordenada X1 desta elipse e a coordenada Y deste centro menos o y-offset para uma localização denominada primeiro control localização.
+    Atribua a coordenada X1 desta elipse e a coordenada Y deste centro menos o y-offset para uma localização denominada primeiro controle.
   Se a string for "canto superior direito", 
-    Atribua a coordenada X deste centro mais o x-offset e a coordenada Y1 desta elipse ao primeiro control localização.
+    Atribua a coordenada X deste centro mais o x-offset e a coordenada Y1 desta elipse ao primeiro controle.
   Se a string for "canto inferior direito", 
-    Atribua a coordenada X2 desta elipse e a coordenada Y deste centro mais o y-offset ao primeiro control localização.
+    Atribua a coordenada X2 desta elipse e a coordenada Y deste centro mais o y-offset ao primeiro controle.
   Se a string for "canto inferior esquerdo ", 
-    Atribua a coordenada X deste centro menos o x-offset e a coordenada Y2 desta elipse ao primeiro control localização.
+    Atribua a coordenada X deste centro menos o x-offset e a coordenada Y2 desta elipse ao primeiro controle.
   \ control point 2
   Se a string for "canto superior esquerdo", 
-    Atribua a coordenada X deste centro menos o x-offset e a coordenada Y1 desta elipse para uma localização denominada segundo control localização.
+    Atribua a coordenada X deste centro menos o x-offset e a coordenada Y1 desta elipse para uma localização denominada segundo controle.
   Se a string for "canto superior direito", 
-    Atribua a coordenada X2 desta elipse e a coordenada Y deste centro menos o y-offset ao segundo control localização.
+    Atribua a coordenada X2 desta elipse e a coordenada Y deste centro menos o y-offset ao segundo controle.
   Se a string for "canto inferior direito", 
-    Atribua a coordenada X deste centro mais o x-offset e a coordenada Y2 desta elipse ao segundo control localização.
+    Atribua a coordenada X deste centro mais o x-offset e a coordenada Y2 desta elipse ao segundo controle.
   Se a string for "canto inferior esquerdo ", 
-    Atribua a coordenada X1 desta elipse e a coordenada Y deste centro mais o y-offset ao segundo control localização.
+    Atribua a coordenada X1 desta elipse e a coordenada Y deste centro mais o y-offset ao segundo controle.
   \ ending point
   Se a string for "canto superior esquerdo", 
-    Atribua a coordenada X1 desta elipse mais o half largura e a coordenada Y1 desta elipse para uma localização denominada ending localização.
+    Atribua a coordenada X1 desta elipse mais a meia largura e a coordenada Y1 desta elipse para uma localização denominada ponto final.
   Se a string for "canto superior direito", 
-    Atribua a coordenada X2 desta elipse e a coordenada Y1 desta elipse mais o half altura para a ending localização.
+    Atribua a coordenada X2 desta elipse e a coordenada Y1 desta elipse mais a meia altura para o ponto final.
   Se a string for "canto inferior direito", 
-    Atribua a coordenada X2 desta elipse menos o half largura e a coordenada Y2 desta elipse para a ending localização.
+    Atribua a coordenada X2 desta elipse menos a meia largura e a coordenada Y2 desta elipse para o ponto final.
   Se a string for "canto inferior esquerdo ", 
-    Atribua a coordenada X1 desta elipse e a coordenada Y2 desta elipse menos o half altura para a ending localização.
+    Atribua a coordenada X1 desta elipse e a coordenada Y2 desta elipse menos a meia altura para o ponto final.
   \ spit it out
-  Transcreva o primeiro control localização sem passar pra próxima linha.
-  Transcreva o segundo control localização sem passar pra próxima linha.
-  Transcreva o ending localização sem passar pra próxima linha.
+  Transcreva o primeiro controle sem passar pra próxima linha.
+  Transcreva o segundo controle sem passar pra próxima linha.
+  Transcreva o ponto final sem passar pra próxima linha.
   Transcreva "c".
 
 Rotina para que se transcreva uma cor sem passar pra próxima linha:
   Converta a cor para um espaço de cor RGB.
   Atribua o espectro vermelho deste espaço de cor RGB / 255 para uma fração.
-  Converta a fração para uma red string usando 4.
+  Converta a fração para uma string denominada vermelho usando 4.
   Atribua o espectro verde deste espaço de cor RGB / 255 à fração.
-  Converta a fração para uma green string usando 4.
+  Converta a fração para uma string denominada verde usando 4.
   Atribua o espectro azul deste espaço de cor RGB / 255 à fração.
-  Converta a fração para uma blue string usando 4.
-  Transcreva o red string seguido de " " junto com o green string seguido de " " junto com o blue string sem passar pra próxima linha.
+  Converta a fração para uma string denominada azul usando 4.
+  Transcreva o vermelho seguido de " " junto com o verde seguido de " " junto com o azul sem passar pra próxima linha.
 
 Rotina para que se transcreva lineto usando uma localização:
   Transcreva a localização sem passar pra próxima linha.
@@ -10958,7 +10960,7 @@ Rotina para que se transcreva moveto usando uma localização:
   Transcreva a localização sem passar pra próxima linha.
   Transcreva "m". \ moveto
 
-Rotina para que se transcreva moveto usando um número denominado número X e um número denominado  número Y:
+Rotina para que se transcreva moveto usando um número denominado número X e um número denominado número Y:
   Atribua o número X e o número Y para uma localização.
   Transcreva moveto usando a localização.
 
@@ -11024,7 +11026,7 @@ Rotina para que se anteponha umas listas para umas outras listas:
   Atribua a lista final destas listas para uma lista.
   Se a lista for inexistente, retorne.
   Remova a lista desde as listas.
-  Anteponha a lista para a outras listas.
+  Anteponha a lista para a outras listas. \ Recursiva? Dúvida: Chamada com parâmetro no singular de cabeçalho plural.
   Reitere.
 
 Rotina para que se atribua o caractere depois de um índice para um caractere:
@@ -11310,10 +11312,10 @@ Função para que se atribua a quantidade de caracteres selecionados duma caixa de
   Se a caixa de texto for inexistente, retorne.
   Se nada estiver selecionado na caixa de texto, retorne.
   Itere.
-  Obtenha uma linha de texto desde as linhas de texto desta caixa de texto.
-  Se a linha de texto for inexistente, retorne.
-  Lance um subtexto sobre qualquer trecho selecionado na linha de texto em a caixa de texto.
-  Adicione a quantidade de caracteres deste subtexto para a contagem.
+    Obtenha uma linha de texto desde as linhas de texto desta caixa de texto.
+    Se a linha de texto for inexistente, retorne.
+    Lance um subtexto sobre qualquer trecho selecionado na linha de texto em a caixa de texto.
+    Adicione a quantidade de caracteres deste subtexto para a contagem.
   Reitere.
 
 Função para que se atribua a selecionado contagem de linhas duma caixa de texto para uma contagem:
@@ -12637,7 +12639,7 @@ Rotina para que se lance um subtexto sobre o último caractere de uma string:
 Rotina para que se suavize um polígono:
   Se o polígono for inexistente, retorne.
   Se a contagem destes vértices deste polígono for menor do que 3, retorne.
-  Se o polígono estiver closed,
+  Se o polígono estiver fechado,
     Acrescente a localização deste próximo vértice deste primeiro vértice deste polígono para o polígono;
     Ative um sinalizador.
   Atribua o primeiro vértice deste polígono para um vértice denominado vértice esquerdo.
@@ -18449,7 +18451,7 @@ Rotina para que se escolha aleatoriamente uma localização no meio de uma fração 
   Atribua a coordenada mais o número à coordenada Y2 desta caixa.
   Escolha aleatoriamente a localização na caixa.
 
-Rotina para que se escolha aleatoriamente uma localização no topo half de uma caixa:
+Rotina para que se escolha aleatoriamente uma localização na metade superior de uma caixa:
   Preserve a caixa.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y2 desta caixa.
   Escolha aleatoriamente a localização na caixa.
