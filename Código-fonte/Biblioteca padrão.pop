@@ -6616,7 +6616,7 @@ Função para que se determine se estamos debaixo de uma localização:
   Se a coordenada Y desta localização deste contexto for maior do que a coordenada Y desta localização, diga sim.
   Diga não.
 
-Função para que se determine se estamos voltada para o north:
+Função para que se determine se estamos voltada para cima:
   \ *** need east, south, west
   Normalize a orientação deste contexto.
   Se a orientação deste contexto for 0, diga sim.
@@ -7694,7 +7694,7 @@ Rotina para que se extraia uma string desde uma caixa de texto (trecho seleciona
 Rotina para que se escolha uma orientação aleatória:
   Escolha aleatoriamente uma orientação.
 
-Rotina para que se face east:
+Rotina para que se vire para direita:
   Atribua 960 à orientação deste contexto.
 
 Rotina para que se vire para cima:
@@ -7703,7 +7703,7 @@ Rotina para que se vire para cima:
 Rotina para que se vire para baixo:
   Atribua 1920 à orientação deste contexto.
 
-Rotina para que se face west:
+Rotina para que se vire para esquerda:
   Atribua 2880 à orientação deste contexto.
 
 Rotina para que se preencha uma caixa com uma cor:
@@ -11641,8 +11641,8 @@ Rotina para que se redefina o contexto:
 Rotina para que se redefina uma contagem:
   Atribua 0 à contagem.
 
-Rotina para que se redefina o drawing origem:
-  Defina o drawing origem para o zero localização.
+Rotina para que se redefina a origem do desenho:
+  Defina a origem do desenho para o zero localização.
 
 Rotina para que se redefina um sinalizador:
   Desative o sinalizador.
@@ -12447,7 +12447,7 @@ Rotina para que se defina o código da cor de um canvas usando uma cor:
     O canvas [hdc]
     e O código da cor.
 
-Rotina para que se defina o drawing origem para uma localização:
+Rotina para que se defina a origem do desenho para uma localização:
   Chame a função "GetDeviceCaps" da biblioteca "gdi32.dll" com
   \ Recupera informações específicas do dispositivo para o dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getdevicecaps
@@ -12836,40 +12836,40 @@ Rotina para que se comece aleatoriamente sobre uma linha reta horizontal:
   Escolha aleatoriamente uma localização sobre a linha reta horizontal.
   Atribua a localização à localização deste contexto.
 
-Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para o east:
+Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para a esquerda:
   Atribua o canto inferior esquerdo desta caixa à localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para o north:
+Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para cima:
   Atribua o canto inferior esquerdo desta caixa à localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para o south:
+Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para baixo:
   Atribua o canto inferior esquerdo desta caixa à localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para o west:
+Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para a direita:
   Atribua o canto inferior esquerdo desta caixa à localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
 Rotina para que se comece sob a base de uma linha reta horizontal:
   Atribua a localização final desta linha reta vertical à localização deste contexto.
 
-Rotina para que se comece sob o canto base direito de uma caixa voltada para o east:
+Rotina para que se comece sob o canto base direito de uma caixa voltada para a esquerda:
   Atribua o canto inferior direito desta caixa à localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o canto base direito de uma caixa voltada para o north:
+Rotina para que se comece sob o canto base direito de uma caixa voltada para cima:
   Atribua o canto inferior direito desta caixa à localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o canto base direito de uma caixa voltada para o south:
+Rotina para que se comece sob o canto base direito de uma caixa voltada para baixo:
   Atribua o canto inferior direito desta caixa à localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o canto base direito de uma caixa voltada para o west:
+Rotina para que se comece sob o canto base direito de uma caixa voltada para a direita:
   Atribua o canto inferior direito desta caixa à localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
 Rotina para que se comece sob a esquerda de uma linha reta horizontal;
 Rotina para que se comece sob o lado esquerdo de uma linha reta horizontal:
@@ -12882,101 +12882,101 @@ Rotina para que se comece no centro da base de uma caixa:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y2 desta caixa à coordenada Y desta localização deste contexto.
 
-Rotina para que se comece sob o meio da base de uma caixa voltada para o east;
-Rotina para que se comece no meio da base de uma caixa voltada para o east;
-Rotina para que se comece sob o centro da base de uma caixa voltada para o east;
-Rotina para que se comece no centro da base de uma caixa voltada para o east:
+Rotina para que se comece sob o meio da base de uma caixa voltada para a esquerda;
+Rotina para que se comece no meio da base de uma caixa voltada para a esquerda;
+Rotina para que se comece sob o centro da base de uma caixa voltada para a esquerda;
+Rotina para que se comece no centro da base de uma caixa voltada para a esquerda:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y2 desta caixa à coordenada Y desta localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o meio da base de uma caixa voltada para o north;
-Rotina para que se comece no meio da base de uma caixa voltada para o north;
-Rotina para que se comece sob o centro da base de uma caixa voltada para o north;
-Rotina para que se comece no centro da base de uma caixa voltada para o north:
+Rotina para que se comece sob o meio da base de uma caixa voltada para cima;
+Rotina para que se comece no meio da base de uma caixa voltada para cima;
+Rotina para que se comece sob o centro da base de uma caixa voltada para cima;
+Rotina para que se comece no centro da base de uma caixa voltada para cima:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y2 desta caixa à coordenada Y desta localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o meio da base de uma caixa voltada para o south;
-Rotina para que se comece no meio da base de uma caixa voltada para o south;
-Rotina para que se comece sob o centro da base de uma caixa voltada para o south;
-Rotina para que se comece no centro da base de uma caixa voltada para o south:
+Rotina para que se comece sob o meio da base de uma caixa voltada para baixo;
+Rotina para que se comece no meio da base de uma caixa voltada para baixo;
+Rotina para que se comece sob o centro da base de uma caixa voltada para baixo;
+Rotina para que se comece no centro da base de uma caixa voltada para baixo:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y2 desta caixa à coordenada Y desta localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o meio da base de uma caixa voltada para o west;
-Rotina para que se comece no meio da base de uma caixa voltada para o west;
-Rotina para que se comece sob o centro da base de uma caixa voltada para o west;
-Rotina para que se comece no centro da base de uma caixa voltada para o west:
+Rotina para que se comece sob o meio da base de uma caixa voltada para a direita;
+Rotina para que se comece no meio da base de uma caixa voltada para a direita;
+Rotina para que se comece sob o centro da base de uma caixa voltada para a direita;
+Rotina para que se comece no centro da base de uma caixa voltada para a direita:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y2 desta caixa à coordenada Y desta localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
-Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para o east;
-Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para o east;
-Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para o east;
-Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para o east:
+Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para a esquerda;
+Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para a esquerda;
+Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para a esquerda;
+Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para a esquerda:
   Atribua a coordenada X1 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para o north;
-Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para o north;
-Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para o north;
-Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para o north:
+Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para cima;
+Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para cima;
+Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para cima;
+Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para cima:
   Atribua a coordenada X1 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para o south;
-Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para o south;
-Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para o south;
-Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para o south:
+Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para baixo;
+Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para baixo;
+Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para baixo;
+Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para baixo:
   Atribua a coordenada X1 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para o west;
-Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para o west;
-Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para o west;
-Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para o west:
+Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para a direita;
+Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para a direita;
+Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para a direita;
+Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para a direita:
   Atribua a coordenada X1 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
-Rotina para que se comece sob o meio do lado direito de uma caixa voltada para o east;
-Rotina para que se comece no meio do lado direito de uma caixa voltada para o east;
-Rotina para que se comece sob o centro do lado direito de uma caixa voltada para o east;
-Rotina para que se comece no centro do lado direito de uma caixa voltada para o east:
+Rotina para que se comece sob o meio do lado direito de uma caixa voltada para a esquerda;
+Rotina para que se comece no meio do lado direito de uma caixa voltada para a esquerda;
+Rotina para que se comece sob o centro do lado direito de uma caixa voltada para a esquerda;
+Rotina para que se comece no centro do lado direito de uma caixa voltada para a esquerda:
   Atribua a coordenada X2 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o meio do lado direito de uma caixa voltada para o north;
-Rotina para que se comece no meio do lado direito de uma caixa voltada para o north;
-Rotina para que se comece sob o centro do lado direito de uma caixa voltada para o north;
-Rotina para que se comece no centro do lado direito de uma caixa voltada para o north:
+Rotina para que se comece sob o meio do lado direito de uma caixa voltada para cima;
+Rotina para que se comece no meio do lado direito de uma caixa voltada para cima;
+Rotina para que se comece sob o centro do lado direito de uma caixa voltada para cima;
+Rotina para que se comece no centro do lado direito de uma caixa voltada para cima:
   Atribua a coordenada X2 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o meio do lado direito de uma caixa voltada para o south;
-Rotina para que se comece no meio do lado direito de uma caixa voltada para o south;
-Rotina para que se comece sob o centro do lado direito de uma caixa voltada para o south;
-Rotina para que se comece no centro do lado direito de uma caixa voltada para o south:
+Rotina para que se comece sob o meio do lado direito de uma caixa voltada para baixo;
+Rotina para que se comece no meio do lado direito de uma caixa voltada para baixo;
+Rotina para que se comece sob o centro do lado direito de uma caixa voltada para baixo;
+Rotina para que se comece no centro do lado direito de uma caixa voltada para baixo:
   Atribua a coordenada X2 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o meio do lado direito de uma caixa voltada para o west;
-Rotina para que se comece no meio do lado direito de uma caixa voltada para o west;
-Rotina para que se comece sob o centro do lado direito de uma caixa voltada para o west;
-Rotina para que se comece no centro do lado direito de uma caixa voltada para o west:
+Rotina para que se comece sob o meio do lado direito de uma caixa voltada para a direita;
+Rotina para que se comece no meio do lado direito de uma caixa voltada para a direita;
+Rotina para que se comece sob o centro do lado direito de uma caixa voltada para a direita;
+Rotina para que se comece no centro do lado direito de uma caixa voltada para a direita:
   Atribua a coordenada X2 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
 Rotina para que se comece sob o meio do topo de uma caixa;
 Rotina para que se comece no meio do topo de uma caixa;
@@ -12985,37 +12985,37 @@ Rotina para que se comece no centro do topo de uma caixa:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y1 desta caixa à coordenada Y desta localização deste contexto.
 
-Rotina para que se comece sob o meio do topo de uma caixa voltada para o east;
-Rotina para que se comece no meio do topo de uma caixa voltada para o east;
-Rotina para que se comece sob o centro do topo de uma caixa voltada para o east;
-Rotina para que se comece no centro do topo de uma caixa voltada para o east:
+Rotina para que se comece sob o meio do topo de uma caixa voltada para a esquerda;
+Rotina para que se comece no meio do topo de uma caixa voltada para a esquerda;
+Rotina para que se comece sob o centro do topo de uma caixa voltada para a esquerda;
+Rotina para que se comece no centro do topo de uma caixa voltada para a esquerda:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y1 desta caixa à coordenada Y desta localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o meio do topo de uma caixa voltada para o north;
-Rotina para que se comece no meio do topo de uma caixa voltada para o north;
-Rotina para que se comece sob o centro do topo de uma caixa voltada para o north;
-Rotina para que se comece no centro do topo de uma caixa voltada para o north:
+Rotina para que se comece sob o meio do topo de uma caixa voltada para cima;
+Rotina para que se comece no meio do topo de uma caixa voltada para cima;
+Rotina para que se comece sob o centro do topo de uma caixa voltada para cima;
+Rotina para que se comece no centro do topo de uma caixa voltada para cima:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y1 desta caixa à coordenada Y desta localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o meio do topo de uma caixa voltada para o south;
-Rotina para que se comece no meio do topo de uma caixa voltada para o south;
-Rotina para que se comece sob o centro do topo de uma caixa voltada para o south;
-Rotina para que se comece no centro do topo de uma caixa voltada para o south:
+Rotina para que se comece sob o meio do topo de uma caixa voltada para baixo;
+Rotina para que se comece no meio do topo de uma caixa voltada para baixo;
+Rotina para que se comece sob o centro do topo de uma caixa voltada para baixo;
+Rotina para que se comece no centro do topo de uma caixa voltada para baixo:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y1 desta caixa à coordenada Y desta localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o meio do topo de uma caixa voltada para o west;
-Rotina para que se comece no meio do topo de uma caixa voltada para o west;
-Rotina para que se comece sob o centro do topo de uma caixa voltada para o west;
-Rotina para que se comece no centro do topo de uma caixa voltada para o west:
+Rotina para que se comece sob o meio do topo de uma caixa voltada para a direita;
+Rotina para que se comece no meio do topo de uma caixa voltada para a direita;
+Rotina para que se comece sob o centro do topo de uma caixa voltada para a direita;
+Rotina para que se comece no centro do topo de uma caixa voltada para a direita:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y1 desta caixa à coordenada Y desta localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
 Rotina para que se comece sob a direita de uma linha reta horizontal;
 Rotina para que se comece sob o lado direito de uma linha reta horizontal:
@@ -13024,103 +13024,103 @@ Rotina para que se comece sob o lado direito de uma linha reta horizontal:
 Rotina para que se comece sob uma localização:
   Atribua a localização à localização deste contexto.
 
-Rotina para que se comece sob uma localização voltada para o east:
+Rotina para que se comece sob uma localização voltada para a esquerda:
   Atribua a localização à localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob uma localização voltada para o north:
+Rotina para que se comece sob uma localização voltada para cima:
   Atribua a localização à localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob uma localização voltada para o south:
+Rotina para que se comece sob uma localização voltada para baixo:
   Atribua a localização à localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob uma localização voltada para o west:
+Rotina para que se comece sob uma localização voltada para a direita:
   Atribua a localização à localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
-Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para o east:
+Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para a esquerda:
   Atribua o canto superior esquerdo desta caixa à localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para o north:
+Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para cima:
   Atribua o canto superior esquerdo desta caixa à localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para o south:
+Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para baixo:
   Atribua o canto superior esquerdo desta caixa à localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para o west:
+Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para a direita:
   Atribua o canto superior esquerdo desta caixa à localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
 Rotina para que se comece sob o topo de uma linha reta vertical:
   Atribua à localização inicial desta linha reta vertical à localização deste contexto.
 
-Rotina para que se comece sob o canto superior direito de uma caixa voltada para o east:
+Rotina para que se comece sob o canto superior direito de uma caixa voltada para a esquerda:
   Atribua o canto superior direito desta caixa à localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o canto superior direito de uma caixa voltada para o north:
+Rotina para que se comece sob o canto superior direito de uma caixa voltada para cima:
   Atribua o canto superior direito desta caixa à localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o canto superior direito de uma caixa voltada para o south:
+Rotina para que se comece sob o canto superior direito de uma caixa voltada para baixo:
   Atribua o canto superior direito desta caixa à localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o canto superior direito de uma caixa voltada para o west:
+Rotina para que se comece sob o canto superior direito de uma caixa voltada para a direita:
   Atribua o canto superior direito desta caixa à localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
-Rotina para que se comece no meio de uma caixa voltada para o east;
-Rotina para que se comece sob o meio de uma caixa voltada para o east;
-Rotina para que se mova para o meio de uma caixa voltada para o east;
-Rotina para que se mova para o meio de uma caixa e face east;
-Rotina para que se comece no centro de uma caixa voltada para o east;
-Rotina para que se comece sob o centro de uma caixa voltada para o east;
-Rotina para que se mova para o centro de uma caixa voltada para o east:
+Rotina para que se comece no meio de uma caixa voltada para a esquerda;
+Rotina para que se comece sob o meio de uma caixa voltada para a esquerda;
+Rotina para que se mova para o meio de uma caixa voltada para a esquerda;
+Rotina para que se mova para o meio de uma caixa e vire para direita;
+Rotina para que se comece no centro de uma caixa voltada para a esquerda;
+Rotina para que se comece sob o centro de uma caixa voltada para a esquerda;
+Rotina para que se mova para o centro de uma caixa voltada para a esquerda:
   Atribua o centro desta caixa à localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece no meio de uma caixa voltada para o north;
-Rotina para que se comece sob o meio de uma caixa voltada para o north;
-Rotina para que se mova para o meio de uma caixa voltada para o north;
+Rotina para que se comece no meio de uma caixa voltada para cima;
+Rotina para que se comece sob o meio de uma caixa voltada para cima;
+Rotina para que se mova para o meio de uma caixa voltada para cima;
 Rotina para que se mova para o meio de uma caixa e face north;
-Rotina para que se comece no centro de uma caixa voltada para o north;
-Rotina para que se comece sob o centro de uma caixa voltada para o north;
-Rotina para que se mova para o centro de uma caixa voltada para o north:
+Rotina para que se comece no centro de uma caixa voltada para cima;
+Rotina para que se comece sob o centro de uma caixa voltada para cima;
+Rotina para que se mova para o centro de uma caixa voltada para cima:
   Atribua o centro desta caixa à localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece no meio de uma caixa voltada para o north menos uns pontos osmosianos;
-Rotina para que se comece no centro de uma caixa voltada para o north menos uns pontos osmosianos:
+Rotina para que se comece no meio de uma caixa voltada para cima menos uns pontos osmosianos;
+Rotina para que se comece no centro de uma caixa voltada para cima menos uns pontos osmosianos:
   Atribua o centro desta caixa à localização deste contexto.
   Vire para cima.
   Vire para a esquerda o pontos osmosianos.
 
-Rotina para que se comece no meio de uma caixa voltada para o south;
-Rotina para que se comece sob o meio de uma caixa voltada para o south;
-Rotina para que se mova para o meio de uma caixa voltada para o south;
+Rotina para que se comece no meio de uma caixa voltada para baixo;
+Rotina para que se comece sob o meio de uma caixa voltada para baixo;
+Rotina para que se mova para o meio de uma caixa voltada para baixo;
 Rotina para que se mova para o meio de uma caixa e vire para baixo;
-Rotina para que se comece no centro de uma caixa voltada para o south;
-Rotina para que se comece sob o centro de uma caixa voltada para o south;
-Rotina para que se mova para o centro de uma caixa voltada para o south;
+Rotina para que se comece no centro de uma caixa voltada para baixo;
+Rotina para que se comece sob o centro de uma caixa voltada para baixo;
+Rotina para que se mova para o centro de uma caixa voltada para baixo;
 Rotina para que se mova para o centro de uma caixa e vire para baixo:
   Atribua o centro desta caixa à localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece no meio de uma caixa voltada para o west;
-Rotina para que se comece sob o meio de uma caixa voltada para o west;
-Rotina para que se mova para o meio de uma caixa voltada para o west;
-Rotina para que se mova para o meio de uma caixa e face west;
-Rotina para que se comece no centro de uma caixa voltada para o west;
-Rotina para que se comece sob o centro de uma caixa voltada para o west;
-Rotina para que se mova para o centro de uma caixa voltada para o west:
+Rotina para que se comece no meio de uma caixa voltada para a direita;
+Rotina para que se comece sob o meio de uma caixa voltada para a direita;
+Rotina para que se mova para o meio de uma caixa voltada para a direita;
+Rotina para que se mova para o meio de uma caixa e vire para esquerda;
+Rotina para que se comece no centro de uma caixa voltada para a direita;
+Rotina para que se comece sob o centro de uma caixa voltada para a direita;
+Rotina para que se mova para o centro de uma caixa voltada para a direita:
   Atribua o centro desta caixa à localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
 Rotina para que se comece um processo usando um endereço completo:
   \ deve ser chamado com uma variávelglobal
