@@ -5818,7 +5818,7 @@ Rotina para que se aguarde por uma tecla para come para cima:
   Se a tecla estiver sendo pressionada, reitere.
   \If the key is not up, repeat.
 
-Rotina para que se aguarde sobre that there tecla com o ESC sobre it:
+Rotina para que se aguarde até o ESC ter sido pressionado:
   Aguarde pela tecla Esc.
 
 \ To decide if a key was down:
@@ -7270,7 +7270,7 @@ Rotina para que se pinte a caixa de seleção por uma linha de texto em uma caixa 
   Se a linha de texto for inexistente, retorne.
   Se a linha de texto na caixa de texto não estiver selecionado, retorne.
   Obtenha uma caixa de seleção usando a linha de texto e a caixa de texto.
-  Pinte a caixa de seleção com o cor hilite e o cor hilite.
+  Pinte a caixa de seleção com a cor de realce e a cor de realce.
 
 Rotina para que se pinte uma espiral regressivamente usando uns twips;
 Rotina para que se pinte uma espiral regressivamente começando com uns twips;
@@ -7524,7 +7524,8 @@ Rotina para que se expanda alguma seleção em uma caixa de texto usando uma local
   Obtenha o cursor de texto desta seleção desta caixa de texto usando a localização e a caixa de texto.
   Limpe a última operação desta caixa de texto.
 
-Rotina para que se expanda uma caixa para include uma segunda caixa:
+Rotina para que se expanda uma caixa até incluir uma segunda caixa;
+Rotina para que se expanda uma caixa para incluir uma segunda caixa:
   Se a coordenada X1 desta segunda caixa for menor do que a coordenada X1 desta caixa, 
     Atribua a coordenada X1 desta segunda caixa à coordenada X1 desta caixa.
   Se a coordenada Y1 desta segunda caixa for menor do que a coordenada Y1 desta caixa, 
@@ -18899,7 +18900,7 @@ Rotina para que se transcreva setcolor usando uma cor denominada cor da borda e 
   Se a cor da borda não for transparente,
     Transcreva a borda do pdf usando a cor da borda.
 
-Rotina para que se include uma fonte no pdf atual:
+Rotina para que se inclua uma fonte no pdf atual:
   Encontre um objeto pdf usando o nome desta fonte e a catálogo de fontes deste pdf state.
   Se o objeto pdf não for inexistente, retorne.
   Crie uma definição da fonte usando a fonte.
@@ -18958,7 +18959,7 @@ Rotina para que se include uma fonte no pdf atual:
   Atribua a definição da fonte à definição da fonte desta definition.
   Catalogue a definition usando o nome desta fonte e a catálogo de fontes deste pdf state.
 
-Rotina para que se include uma fonte em um objeto pdf:
+Rotina para que se inclua uma fonte em um objeto pdf:
   Se o objeto pdf for inexistente, retorne.
   Encontre uma fonte objeto pdf usando o nome desta fonte e a catálogo de fontes deste pdf state.
   Se a fonte objeto pdf for inexistente, retorne.
@@ -19182,8 +19183,8 @@ Rotina para que se acabe de imprimir um pdf (deslocamento e inserção de objetos)
 Rotina para que se pinte uma string sob uma localização com uma cor e uma fonte (modo pdf):
   Se a string estiver em branco, retorne.
   Preserve a localização.
-  Include a fonte no pdf atual.
-  Include a fonte na página atual deste pdf state.
+  Inclua a fonte no pdf atual.
+  Inclua a fonte na página atual deste pdf state.
   Encontre um objeto pdf denominado definition usando o nome desta fonte e a catálogo de fontes deste pdf state.
   Se o definition for inexistente, retorne. \ erro
   Crie uma definição da fonte usando a fonte e a string.
