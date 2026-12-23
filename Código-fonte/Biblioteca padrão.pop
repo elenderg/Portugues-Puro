@@ -2019,7 +2019,7 @@ O 'å' minúsculo é um byte igual a 229.
 O 'æ' minúsculo é um byte igual a 230.
 O cê cedilha minúsculo é um byte igual a 231.
 O è minúsculo é um byte igual a 232.
-O little-e-acute byte é um byte igual a 233.
+O 'é' minúsculo é um byte igual a 233.
 O ê minúsculo é um byte igual a 234.
 O ë minúsculo é um byte igual a 235.
 O ì minúsculo é um byte igual a 236.
@@ -15107,51 +15107,51 @@ Rotina para que se pinte um byte:
   Se o byte for o 'ä' minúsculo, pinte o 'ä' minúsculo.
   Se o byte for o 'à' minúsculo, pinte o 'à' minúsculo.
   Se o byte for o 'ã' minúsculo, pinte o 'ã' minúsculo.
-  Se o byte for o b minúsculo, pinte o b minúsculo.
-  Se o byte for o c minúsculo, pinte o c minúsculo.
+  Se o byte for o  b  minúsculo, pinte o b minúsculo.
+  Se o byte for o  c  minúsculo, pinte o c minúsculo.
   Se o byte for o cê cedilha minúsculo, pinte o cê cedilha minúsculo.
-  Se o byte for o d minúsculo, pinte o d minúsculo.
+  Se o byte for o  d  minúsculo, pinte o d minúsculo.
   Se o byte for o 'e' minúsculo, pinte o 'e' minúsculo.
-  Se o byte for o little-e-acute byte, pinte o little-e-acute caractere.
-  Se o byte for o ê minúsculo, pinte o little-e-circumflex caractere.
-  Se o byte for o ë minúsculo, pinte o little-e-diaeresis caractere.
-  Se o byte for o è minúsculo, pinte o little-e-grave caractere.
-  Se o byte for o f minúsculo, pinte o f minúsculo.
-  Se o byte for o g minúsculo, pinte o g minúsculo.
-  Se o byte for o h minúsculo, pinte o h minúsculo.
-  Se o byte for o i minúsculo, pinte o i minúsculo.
-  Se o byte for o í minúsculo, pinte o little-i-acute caractere.
-  Se o byte for o î minúsculo, pinte o little-i-circumflex caractere.
-  Se o byte for o ï minúsculo , pinte o little-i-diaeresis caractere.
-  Se o byte for o ì minúsculo, pinte o little-i-grave caractere.
-  Se o byte for o j minúsculo, pinte o j minúsculo.
-  Se o byte for o k minúsculo, pinte o k minúsculo.
-  Se o byte for o l minúsculo, pinte o l minúsculo.
-  Se o byte for o m minúsculo, pinte o m minúsculo.
-  Se o byte for o n minúsculo, pinte o n minúsculo.
-  Se o byte for o ñ minúsculo , pinte o little-n-acento til.
+  Se o byte for o 'é' minúsculo, pinte o 'é' minúsculo.
+  Se o byte for o  ê  minúsculo, pinte o ê minúsculo.
+  Se o byte for o  ë  minúsculo, pinte o ë minúsculo.
+  Se o byte for o  è  minúsculo, pinte o è minúsculo.
+  Se o byte for o  f  minúsculo, pinte o f minúsculo.
+  Se o byte for o  g  minúsculo, pinte o g minúsculo.
+  Se o byte for o  h  minúsculo, pinte o h minúsculo.
+  Se o byte for o  i  minúsculo, pinte o i minúsculo.
+  Se o byte for o  í  minúsculo, pinte o í minúsculo.
+  Se o byte for o  î  minúsculo, pinte o î minúsculo.
+  Se o byte for o  ï  minúsculo, pinte o ï minúsculo.
+  Se o byte for o  ì  minúsculo, pinte o ì minúsculo.
+  Se o byte for o  j  minúsculo, pinte o j minúsculo.
+  Se o byte for o  k  minúsculo, pinte o k minúsculo.
+  Se o byte for o  l  minúsculo, pinte o l minúsculo.
+  Se o byte for o  m  minúsculo, pinte o m minúsculo.
+  Se o byte for o  n  minúsculo, pinte o n minúsculo.
+  Se o byte for o  ñ  minúsculo, pinte o ñ minúsculo.
   Se o byte for o 'o' minúsculo, pinte o 'o' minúsculo.
-  Se o byte for o ó minúsculo , pinte o little-o-acute caractere.
-  Se o byte for o ô minúsculo , pinte o little-o-circumflex caractere.
-  Se o byte for o ö minúsculo , pinte o little-o-diaeresis caractere.
-  Se o byte for o ò minúsculo , pinte o little-o-grave caractere.
-  Se o byte for o õ minúsculo , pinte o little-o-acento til.
-  Se o byte for o p minúsculo, pinte o p minúsculo.
-  Se o byte for o q minúsculo, pinte o q minúsculo.
-  Se o byte for o r minúsculo, pinte o r minúsculo.
-  Se o byte for o s minúsculo, pinte o s minúsculo.
-  Se o byte for o t minúsculo, pinte o t minúsculo.
-  Se o byte for o u minúsculo, pinte o u minúsculo.
-  Se o byte for o ú minúsculo , pinte o little-u-acute caractere.
-  Se o byte for o û minúsculo, pinte o little-u-circumflex caractere.
-  Se o byte for o ü minúsculo, pinte o little-u-diaeresis caractere.
-  Se o byte for o ù minúsculo , pinte o little-u-grave caractere.
-  Se o byte for o v minúsculo, pinte o v minúsculo.
-  Se o byte for o w minúsculo, pinte o w minúsculo.
-  Se o byte for o x minúsculo, pinte o x minúsculo.
-  Se o byte for o y minúsculo, pinte o y minúsculo.
-  Se o byte for o ý minúsculo, pinte o little-y-acute caractere.
-  Se o byte for o z minúsculo, pinte o z minúsculo.
+  Se o byte for o  ó  minúsculo, pinte o ó minúsculo.
+  Se o byte for o  ô  minúsculo, pinte o ô minúsculo.
+  Se o byte for o  ö  minúsculo, pinte o ö minúsculo.
+  Se o byte for o  ò  minúsculo, pinte o ò minúsculo.
+  Se o byte for o  õ  minúsculo, pinte o õ minúsculo.
+  Se o byte for o  p  minúsculo, pinte o p minúsculo.
+  Se o byte for o  q  minúsculo, pinte o q minúsculo.
+  Se o byte for o  r  minúsculo, pinte o r minúsculo.
+  Se o byte for o  s  minúsculo, pinte o s minúsculo.
+  Se o byte for o  t  minúsculo, pinte o t minúsculo.
+  Se o byte for o  u  minúsculo, pinte o u minúsculo.
+  Se o byte for o  ú  minúsculo, pinte o ú minúsculo.
+  Se o byte for o  û  minúsculo, pinte o û minúsculo.
+  Se o byte for o  ü  minúsculo, pinte o ü minúsculo.
+  Se o byte for o  ù  minúsculo, pinte o ù minúsculo.
+  Se o byte for o  v  minúsculo, pinte o v minúsculo.
+  Se o byte for o  w  minúsculo, pinte o w minúsculo.
+  Se o byte for o  x  minúsculo, pinte o x minúsculo.
+  Se o byte for o  y  minúsculo, pinte o y minúsculo.
+  Se o byte for o  ý  minúsculo, pinte o ý minúsculo.
+  Se o byte for o  z  minúsculo, pinte o z minúsculo.
   \números
   Se o byte for o número zero, pinte o número zero.
   Se o byte for o número hum, pinte o número hum.
@@ -16794,7 +16794,7 @@ Rotina para que se pinte o 'e' minúsculo:
   Pinte 2 quadrados.
   Restaure o contexto.
 
-Rotina para que se pinte o little-e-acute caractere:
+Rotina para que se pinte o 'é' minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -16824,7 +16824,7 @@ Rotina para que se pinte o little-e-acute caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-e-circumflex caractere:
+Rotina para que se pinte o ê minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -16855,7 +16855,7 @@ Rotina para que se pinte o little-e-circumflex caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-e-diaeresis caractere:
+Rotina para que se pinte o ë minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -16885,7 +16885,7 @@ Rotina para que se pinte o little-e-diaeresis caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-e-grave caractere:
+Rotina para que se pinte o è minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -16994,7 +16994,7 @@ Rotina para que se pinte o i minúsculo:
   Pinte 1/2 quadrado.
   Restaure o contexto.
 
-Rotina para que se pinte o little-i-acute caractere:
+Rotina para que se pinte o í minúsculo:
   Salve o contexto.
   Vire para a direita.
   Pinte 2 quadrados.
@@ -17021,7 +17021,7 @@ Rotina para que se pinte o little-i-acute caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-i-circumflex caractere:
+Rotina para que se pinte o î minúsculo:
   Salve o contexto.
   Vire para a direita.
   Pinte 2 quadrados.
@@ -17048,7 +17048,7 @@ Rotina para que se pinte o little-i-circumflex caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-i-diaeresis caractere:
+Rotina para que se pinte o ï minúsculo:
   Salve o contexto.
   Vire para a direita.
   Pinte 2 quadrados.
@@ -17075,7 +17075,7 @@ Rotina para que se pinte o little-i-diaeresis caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-i-grave caractere:
+Rotina para que se pinte o ì minúsculo:
   Salve o contexto.
   Vire para a direita.
   Pinte 2 quadrados.
@@ -17171,7 +17171,7 @@ Rotina para que se pinte o n minúsculo:
   Pinte 2 quadrados.
   Restaure o contexto.
 
-Rotina para que se pinte o little-n-acento til:
+Rotina para que se pinte o ñ minúsculo:
   Salve o contexto.
   Pinte 3 quadrados.
   Dê meia volta.
@@ -17218,7 +17218,7 @@ Rotina para que se pinte o 'o' minúsculo:
   Pinte 1 quadrado.
   Restaure o contexto.
 
-Rotina para que se pinte o little-o-acute caractere:
+Rotina para que se pinte o ó minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -17248,7 +17248,7 @@ Rotina para que se pinte o little-o-acute caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-o-circumflex caractere:
+Rotina para que se pinte o ô minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -17279,7 +17279,7 @@ Rotina para que se pinte o little-o-circumflex caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-o-diaeresis caractere:
+Rotina para que se pinte o ö minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -17309,7 +17309,7 @@ Rotina para que se pinte o little-o-diaeresis caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-o-grave caractere:
+Rotina para que se pinte o ò minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -17337,7 +17337,7 @@ Rotina para que se pinte o little-o-grave caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-o-acento til:
+Rotina para que se pinte o õ minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -17476,7 +17476,7 @@ Rotina para que se pinte o u minúsculo:
   Pinte 3 quadrados.
   Restaure o contexto.
 
-Rotina para que se pinte o little-u-acute caractere:
+Rotina para que se pinte o ú minúsculo:
   Salve o contexto.
   Ande 3 quadrados.
   Dê meia volta.
@@ -17501,7 +17501,7 @@ Rotina para que se pinte o little-u-acute caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-u-circumflex caractere:
+Rotina para que se pinte o û minúsculo:
   Salve o contexto.
   Ande 3 quadrados.
   Dê meia volta.
@@ -17527,7 +17527,7 @@ Rotina para que se pinte o little-u-circumflex caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-u-diaeresis caractere:
+Rotina para que se pinte o ü minúsculo:
   Salve o contexto.
   Ande 3 quadrados.
   Dê meia volta.
@@ -17552,7 +17552,7 @@ Rotina para que se pinte o little-u-diaeresis caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-u-grave caractere:
+Rotina para que se pinte o ù minúsculo:
   Salve o contexto.
   Ande 3 quadrados.
   Dê meia volta.
@@ -17640,7 +17640,7 @@ Rotina para que se pinte o y minúsculo:
   Pinte 1 quadrados.
   Restaure o contexto.
 
-Rotina para que se pinte o little-y-acute caractere:
+Rotina para que se pinte o ý minúsculo:
   Salve o contexto.
   Ande 3 quadrados.
   Dê meia volta.
