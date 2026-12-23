@@ -6006,6 +6006,10 @@ Função para que se determine se um endereço completo é somente leitura:
   Se o número não for 0, diga sim.
   Diga não.
 
+Função para que se determine se um ponteiro está preenchido;
+Função para que se determine se um ponteiro é localizável;
+Função para que se determine se podemos encontrar um ponteiro;
+Função para que se determine se é possível encontrar um ponteiro;
 Função para que se determine se um ponteiro pode ser encontrada;
 Função para que se determine se um ponteiro pode ser encontrado;
 Função para que se determine se um ponteiro foi encontrado;
@@ -6565,16 +6569,6 @@ Função para que se determine se o usuário clicou em umas alternativas:
   Se o botão esquerdo deste mouse não estiver para baixo, diga não.
   Encontre uma alternativa usando a localização deste mouse.
   Se a alternativa não puder ser encontrada, diga não.
-  Diga sim.
-
-Função para que se determine se um ponteiro está preenchido;
-Função para que se determine se um ponteiro é localizável;
-Função para que se determine se podemos encontrar um ponteiro;
-Função para que se determine se we could encontre um ponteiro;
-Função para que se determine se we did encontre um ponteiro;
-Função para que se determine se we pode encontre um ponteiro:
-  \ deveria ser "can" not "ca", compilador bug
-  Se o ponteiro for inexistente, diga não.
   Diga sim.
 
 Função para que se determine se estamos acima de uma caixa:
@@ -7747,7 +7741,7 @@ Rotina para que se finalize um contexto:
   Destrua a pilha de contextos.
   Destrua o contexto.
 
-Rotina para que se finalize os cursors:
+Rotina para que se finalize os cursores:
   Chame a função "DestroyCursor" da biblioteca "user32.dll" com
   \A função DestroyCursor destrói um cursor e libera qualquer memória ocupada por ele.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-destroycursor
@@ -9133,7 +9127,8 @@ Rotina para que se efetue cópias usando uma caixa de texto:
   Extraia uma string desde a caixa de texto (trecho selecionado).
   Atribua a string sobre a área de transferência do Windows.
 
-Rotina para que se execute cut usando uma caixa de texto:
+Rotina para que se recorte a seleção em uma caixa de texto;
+Rotina para que se execute recortar usando uma caixa de texto:
   Se a caixa de texto for inexistente, retorne.
   Se nada estiver selecionado na caixa de texto, retorne.
   Relembre a caixa de texto.
@@ -9793,7 +9788,7 @@ Rotina para que se inicialize um contexto: \ canvas?
   \Atribua 1/60 segundos ao delay. ***
   Semeie o gerador de números aleatórios.
 
-Rotina para que se inicialize os cursors:
+Rotina para que se inicialize os cursores:
   Inicialize os cursores (seta do mouse).
   Inicialize os cursores (cursor de mão).
   Inicialize os cursores (cursor de digitação).
@@ -12548,7 +12543,7 @@ Rotina para que se desligue:
   Finalize o contexto.
   Finalize os contextos de dispositivo.
   \Finalize o mouse.
-  Finalize os cursors.
+  Finalize os cursores.
   Finalize as fontes.
   Finalize a janela do programa.
   \Finalize a tela.
@@ -13239,7 +13234,7 @@ Rotina para que se inicialize os componentes:
   Inicialize a tela.
   Inicialize a janela do programa.
   Inicialize as fontes.
-  Inicialize os cursors.
+  Inicialize os cursores.
   Inicialize o mouse.
   Inicialize os contextos de dispositivo.
   Inicialize o contexto.
