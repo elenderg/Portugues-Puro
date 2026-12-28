@@ -2737,7 +2737,7 @@ Rotina para que se examine uma rotina usando um percorredor (sobrecarga de métod
   Mova o percorredor (usando diretrizes de compilação).
   Se o segmento inicial deste percorredor não for o início de alguma rotina,
     Apresente uma mensagem de erro contendo 
-      "Código de Erro #035. Erro de sintaxe. Verifique se existe um 'para' após o ';'." e o percorredor original;
+      "Código de Erro #035. Erro de sintaxe. Verifique se existe um cabeçalho principal após o cabeçalho alternativo de rotina." e o percorredor original;
     Retorne.
   Atribua o caractere inicial deste segmento inicial deste percorredor original ao caractere inicial destas instruções desta rotina.
   Atribua o caractere final deste segmento inicial deste percorredor original ao caractere final destas instruções desta rotina.
