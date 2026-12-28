@@ -1,7 +1,7 @@
 Rotina para que se execute o programa:
   Inicialize os componentes.
   Limpe a tela.
-  Atribua "http://osmosian.com/share/world.jpg" para uma URL.
+  Atribua "http://osmosian.com/share/mundo.jpg" para uma URL.
   Crie uma imagem desde a URL.
   Centralize a imagem na caixa desta tela.
   Pinte a imagem.
