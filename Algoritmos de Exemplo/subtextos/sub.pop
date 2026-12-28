@@ -1,0 +1,14 @@
+Rotina para que se execute o programa:
+  Defina "console" como o tipo da aplicação.
+  Teste as propriedades dos subtextos.
+  Feche o programa.
+
+Rotina para que se teste as propriedades dos subtextos:
+  Atribua "João" para uma string.
+  Lance um subtexto sobre a string.
+  Atribua o subtexto para um segundo subtexto.
+  Lance um percorredor sobre a string.
+  Atribua "José" para a string.
+  Escreva o subtexto junto com o texto CRLF para StdOut.
+  Escreva a cópia da string original deste percorredor junto com o texto CRLF para StdOut.
+  Escreva o segmento final deste percorredor junto com o texto CRLF para StdOut.

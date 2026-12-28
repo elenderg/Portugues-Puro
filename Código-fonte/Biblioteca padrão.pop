@@ -21473,53 +21473,54 @@ Rotina para que se preencha bytes com um byte começando sob um ponteiro por um n
 
 \Rotina para que se copie um número de bytes desde um ponteiro para um segundo ponteiro;
 Rotina para que se copie bytes desde um ponteiro para um segundo ponteiro por um número denominado quantidade de bytes:
-    \ copie handling overlap com 1 byte moves
-  Decodifique $8BB508000000. \ mov esi,[ebp+8] \ o ponteiro
-  Decodifique $8B36. \ mov esi,[esi]
-  Decodifique $8BBD0C000000. \ mov edi,[ebp+12] \ a segunda ponteiro
-  Decodifique $8B3F. \ mov edi,[edi]
-  Decodifique $8B8D10000000. \ mov ecx,[ebp+16] \ o número
-  Decodifique $8B09. \ mov ecx,[ecx]
-  \ verifique por something para copiar
-  Decodifique $81F900000000. \ cmp ecx,0
-  Decodifique $0F8E39000000. \ jle end
-  \ verifique por no overlap
-  Decodifique $3BF7. \ cmp esi,edi
-  Decodifique $0F8D24000000. \ jge forward
-  Decodifique $8BC6. \ mov eax,esi
-  Decodifique $03C1. \ adicione eax,ecx
-  Decodifique $3BC7. \ cmp eax,edi
-  Decodifique $0F8E18000000. \ jle forward
-  \ copia backward
-  Decodifique $03F1. \ adicione esi,ecx
-  Decodifique $4E. \ dec esi
-  Decodifique $03F9. \ adicione edi,ecx
-  Decodifique $4F. \ dec esi
-  \ backward
-  Decodifique $8A16. \ mov dl,[esi]
-  Decodifique $8817. \ mov [edi],dl
-  Decodifique $4E. \ dec esi
-  Decodifique $4F. \ dec edi
-  Decodifique $49. \ dec ecx
-  Decodifique $0F85F3FFFFFF. \ jnz backward
-  Decodifique $E90D000000. \ jmp end
-  \ forward: copia forward
-  Decodifique $8A16. \ mov dl,[esi]
-  Decodifique $8817. \ mov [edi],dl
-  Decodifique $46. \ inc esi
-  Decodifique $47. \ inc edi
-  Decodifique $49. \ dec ecx
-  Decodifique $0F85F3FFFFFF. \ jnz forward
+  \ realiza a cópia byte a byte, tratando corretamente regiões de memória sobrepostas
+  Decodifique $8BB508000000. \ mov esi,[ebp+8] \ obtém o endereço do primeiro ponteiro
+  Decodifique $8B36. \ mov esi,[esi] \ obtém o endereço de memória apontado pelo primeiro ponteiro
+  Decodifique $8BBD0C000000. \ mov edi,[ebp+12] \ obtém o endereço do segundo ponteiro
+  Decodifique $8B3F. \ mov edi,[edi] \ obtém o endereço de memória apontado pelo segundo ponteiro
+  Decodifique $8B8D10000000. \ mov ecx,[ebp+16] \ obtém o endereço da quantidade de bytes
+  Decodifique $8B09. \ mov ecx,[ecx] \ obtém a quantidade de bytes a serem copiados
+  \ verifica se existe algum byte a ser copiado
+  Decodifique $81F900000000. \ cmp ecx,0 \ compara a quantidade de bytes com zero
+  Decodifique $0F8E39000000. \ jle end \ encerra a rotina se a quantidade de bytes for menor ou igual a zero
+  \ verifica se as regiões de memória se sobrepõem
+  Decodifique $3BF7. \ cmp esi,edi \ compara os endereços de origem e destino
+  Decodifique $0F8D24000000. \ jge forward \ prossegue com a cópia direta se o destino estiver no mesmo endereço ou antes da origem
+  Decodifique $8BC6. \ mov eax,esi \ copia o endereço de origem para eax
+  Decodifique $03C1. \ add eax,ecx \ calcula o endereço imediatamente após a região de origem
+  Decodifique $3BC7. \ cmp eax,edi \ compara o fim da região de origem com o início da região de destino
+  Decodifique $0F8E18000000. \ jle forward \ prossegue com a cópia direta se as regiões não se sobrepuserem
+  \ copia os bytes em ordem inversa para evitar sobrescrever dados ainda não copiados
+  Decodifique $03F1. \ add esi,ecx \ posiciona esi imediatamente após a região de origem
+  Decodifique $4E. \ dec esi \ posiciona esi no último byte da região de origem
+  Decodifique $03F9. \ add edi,ecx \ posiciona edi imediatamente após a região de destino
+  Decodifique $4F. \ dec edi \ posiciona edi no último byte da região de destino
+  \ backward: copia os bytes do último para o primeiro
+  Decodifique $8A16. \ mov dl,[esi] \ lê o byte apontado por esi em dl
+  Decodifique $8817. \ mov [edi],dl \ grava o byte de dl no endereço apontado por edi
+  Decodifique $4E. \ dec esi \ recua para o byte anterior da origem
+  Decodifique $4F. \ dec edi \ recua para o byte anterior do destino
+  Decodifique $49. \ dec ecx \ decrementa a quantidade de bytes restantes
+  Decodifique $0F85F3FFFFFF. \ jnz backward \ repete a cópia enquanto ainda houver bytes a copiar
+  Decodifique $E90D000000. \ jmp end \ salta para o encerramento da rotina
+  \ forward: copia os bytes do primeiro para o último
+  Decodifique $8A16. \ mov dl,[esi] \ lê o byte apontado por esi em dl
+  Decodifique $8817. \ mov [edi],dl \ grava o byte de dl no endereço apontado por edi
+  Decodifique $46. \ inc esi \ avança para o próximo byte da origem
+  Decodifique $47. \ inc edi \ avança para o próximo byte do destino
+  Decodifique $49. \ dec ecx \ decrementa a quantidade de bytes restantes
+  Decodifique $0F85F3FFFFFF. \ jnz forward \ repete a cópia enquanto ainda houver bytes a copiar
 
-Rotina para que se lance um subtexto sobre uma string: \assembly
-  Decodifique $8B8508000000. \ mov eax,[ebp+8] \ o subtexto
-  Decodifique $8B9D0C000000. \ mov ebx,[ebp+12] \ a string
-  \ atribua o caractere inicial desta string ao primeiro do subtexto
-  Decodifique $8B8B00000000. \ mov ecx,[ebx+0] \ o caractere inicial desta string
-  Decodifique $898800000000. \ mov [eax+0],ecx \ o primeiro do subtexto
-  \ atribua o caractere final desta string ao caractere final deste subtexto
-  Decodifique $8B8B04000000. \ mov ecx,[ebx+4] \ o último do string
-  Decodifique $898804000000. \ mov [eax+4],ecx \ o caractere final deste subtexto
+Rotina para que se lance um subtexto sobre uma string: 
+  \assembly
+  Decodifique $8B8508000000. \ mov eax, [ebp+8] \ obtém o endereço do subtexto e o armazena em eax
+  Decodifique $8B9D0C000000. \ mov ebx, [ebp+12] \ obtém o endereço da string e o armazena em ebx
+  \ agora iremos copiar o endereço do caractere inicial da string para o subtexto
+  Decodifique $8B8B00000000. \ mov ecx, [ebx+0] \ obtém o endereço do caractere inicial da string e o armazena em ecx
+  Decodifique $898800000000. \ mov [eax+0], ecx \ armazena esse endereço (que foi salvo em ecx) no caractere inicial do subtexto (eax)
+  \ agora iremos copiar o endereço do caractere final da string para o subtexto
+  Decodifique $8B8B04000000. \ mov ecx, [ebx+4] \ obtém o endereço do caractere final da string (ebx+4) e o armazena em ecx
+  Decodifique $898804000000. \ mov [eax+4], ecx \ armazena esse endereço (ecx) no caractere final do subtexto (eax+4)
 
 Rotina para que se divida um ponteiro por um número;
 Rotina para que se divida um número por um segundo número:
