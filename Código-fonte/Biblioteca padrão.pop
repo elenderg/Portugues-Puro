@@ -8485,7 +8485,7 @@ Rotina para que se obtenha um mínimo múltiplo comum usando um número e um segund
 
 Rotina para que se obtenha uma letra desde o alfabeto:
   Atribua a próxima letra à letra.
-  Incremente a próxima letra a delimite para o 'A' maiúsculo e o Z maiúsculo.
+  Incremente a próxima letra e a delimite para o 'A' maiúsculo e o Z maiúsculo.
   Adicione 1 para a próxima letra.
   Se a próxima letra for maior do que o Z maiúsculo, 
     Atribua o 'A' maiúsculo à próxima letra.

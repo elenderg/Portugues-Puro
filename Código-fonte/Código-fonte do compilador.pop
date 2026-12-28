@@ -2708,9 +2708,6 @@ Rotina para que se crie uma rotina:
   Aloque memória para a rotina.
 
 Função para que se determine se uma string é açúcar sintático:
-  \PAL
-  \Se a string for "Passos", diga sim.
-  \Se a string for "Etapas", diga sim.
   Se a string for "Procedimento", diga sim.
   Se a string for "Rotina", diga sim.
   Se a string for "Função", diga sim.
@@ -2764,7 +2761,7 @@ Rotina para que se examine uma instruções usando um percorredor:
   Reitere.
 
 Função para que se determine se uma string é o enunciado de alguma rotina ou variável:
-  Se a string for açúcar sintático, diga sim.
+  Se a string for o início de alguma rotina, diga sim.
   Se a string for algum artigo indefinido, diga sim.
   Se a string for algum artigo definido, diga sim.
   Diga não.
