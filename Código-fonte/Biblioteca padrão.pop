@@ -245,7 +245,7 @@ Um GpImageAttributes é um ponteiro. \ Referência: -> https://doxygen.reactos.org
 
 Um evento é uma lista com
   Uma categoria, 
-  [atualização de tela, exibir cursor, pressionamento de tecla, clique (normal, duplo, direito, direito duplo, deactivate, activate, done]
+  [atualização de tela, exibir cursor, pressionamento de tecla, clique (normal, duplo, direito, direito duplo, desativar, ativar, done]
   Um sinalizador de tecla Shift,
   Um sinalizador de tecla Ctrl,
   Um sinalizador de tecla Alt,
@@ -1861,7 +1861,7 @@ O óbelo é um byte igual a 134.\†
 O punhal é um byte igual a 134.\†
 O diesis é um byte igual a 135.\‡
 O obelisco duplo é um byte igual a 135.\‡
-O circumflex byte é um byte igual a 136. \ Corresponde ao caractere ˆ. Não confundir com o acento circunflexo ^
+O símbolo circunflexo é um byte igual a 136. \ Corresponde ao caractere ˆ. Não confundir com o acento circunflexo ^
 O símbolo de /milhar é um byte igual a 137.\‰
 O símbolo de permilagem é um byte igual a 137.\‰
 O sinal de permilagem é um byte igual a 137.\‰
@@ -1994,7 +1994,8 @@ A letra Õ maiúscula é um byte igual a 213.
 O Õ maiúsculo é um byte igual a 213.
 A letra Ö maiúscula é um byte igual a 214.
 O Ö maiúsculo é um byte igual a 214.
-O multiplication-symbol byte é um byte igual a 215.
+O símbolo de multiplicação é um byte igual a 215.
+O sinal de multiplicação é um byte igual a 215.
 A letra Ø maiúscula é um byte igual a 216.
 O Ø maiúsculo é um byte igual a 216.
 O Ù maiúsculo é um byte igual a 217.
@@ -2009,6 +2010,7 @@ A letra Ý maiúscula é um byte igual a 221.
 O Ý maiúsculo é um byte igual a 221.
 A letra Þ maiúscula é um byte igual a 222. \Þ,þ, não confundir com a consoante P/p
 O Þ maiúsculo é um byte igual a 222.\ Þ,þ, não confundir com a consoante P/p
+O ß maiúsculo é um byte igual a 223. \ ß
 O sharp-s byte é um byte igual a 223. \ ß
 O 'à' minúsculo é um byte igual a 224.
 O 'á' minúsculo é um byte igual a 225.
@@ -2019,7 +2021,7 @@ O 'å' minúsculo é um byte igual a 229.
 O 'æ' minúsculo é um byte igual a 230.
 O cê cedilha minúsculo é um byte igual a 231.
 O è minúsculo é um byte igual a 232.
-O little-e-acute byte é um byte igual a 233.
+O 'é' minúsculo é um byte igual a 233.
 O ê minúsculo é um byte igual a 234.
 O ë minúsculo é um byte igual a 235.
 O ì minúsculo é um byte igual a 236.
@@ -2041,8 +2043,8 @@ O ú minúsculo é um byte igual a 250.
 O û minúsculo é um byte igual a 251.
 O ü minúsculo é um byte igual a 252.
 O ý minúsculo é um byte igual a 253.
-O little-thorn byte é um byte igual a 254.
-O little-y-trema é um byte igual a 255.
+O Þ minúsculo é um byte igual a 254.
+O ÿ minúsculo é um byte igual a 255.
 
 \TECLAS
 A tecla backspace é uma tecla igual a 8.
@@ -3733,7 +3735,7 @@ Rotina para que se compare uma string para uma segunda string usando uma quantid
 Rotina para que se compativelmente gerencie as mensagens do Windows usando uma janela do programa e um número denominado mensagem e um wParam e um lParam:
   Se a mensagem for 006 [WM_ACTIVATE], \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-activate
     Execute algum WM_ACTIVATE com
-      O wParam; [Ativada/Desativa a janela]
+      O wParam; [Ativa/Desativa a janela]
     Atribua 0 para EAX;
     Retorne.
   Se a mensagem for 258 [WM_CHAR hex 102], \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/inputdev/wm-char
@@ -3850,7 +3852,7 @@ Rotina para que se converta um código binário Para um número:
     Obtenha um caractere desde o código binário (regressivamente).
     Se o caractere for "1", 
       Adicione o valor numérico para o número.
-    Double o valor numérico.
+    Duplique o valor numérico.
   Reitere.
 
 Rotina para que se converta uma caixa para uma string:
@@ -3894,7 +3896,7 @@ Rotina para que se converta um byte para um query byte:
   Atribua "%" junto com a cifra hexadecimal ao query byte.
 
 Rotina para que se converta uma cor para um código da cor:
-  Se a cor estiver clear,
+  Se a cor for transparente,
     Atribua 16777215 [$00FFFFFF] ao código da cor;
     Retorne. \ a cor transparente fica branca
   Preserve a cor.
@@ -4721,8 +4723,8 @@ Rotina para que se crie um GpImageAttributes (escala de cinza):
 
 Rotina para que se crie o hBrush de um canvas usando uma cor:
   Converta a cor para um código da cor.
-  Se a cor for clear, atribua o null hBrush para um hBrush.
-  Se a cor não for clear, 
+  Se a cor for transparente, atribua o null hBrush para um hBrush.
+  Se a cor não for transparente, 
     Chame a função "CreateSolidBrush" da biblioteca "gdi32.dll" com   \ Cria um pincel usando a cor
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-createsolidbrush
     O código da cor [color]
@@ -4741,10 +4743,10 @@ Rotina para que se crie o número da fonte de um canvas usando uma fonte:
 
 Rotina para que se crie o hPen de um canvas usando uma cor:
   Converta a cor para um código da cor.
-  Se a cor estiver clear, atribua o null hPen para um hPen.
+  Se a cor for transparente, atribua o null hPen para um hPen.
   Atribua a quantidade de twips/pixel vezes o grossura da canetinha para um número.
   Se o canvas for a área de impressão, atribua 1 pixel vezes o grossura da canetinha ao número.
-  Se a cor não estiver clear, Chame a função "CreatePen" da biblioteca "gdi32.dll" com
+  Se a cor não for transparente, Chame a função "CreatePen" da biblioteca "gdi32.dll" com
   \A função CreatePen cria uma caneta
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-createpen
     0 [iStyle = PS_SOLID]
@@ -5520,9 +5522,9 @@ Função para que se determine se uma alternativa é uma string:
   Se o nome desta alternativa for a string, diga sim.
   Diga não.
 
-Função para que se determine se uma cor e uma segunda cor estão clear:
-  Se a cor não for clear, diga não.
-  Se a segunda cor não for clear, diga não.
+Função para que se determine se uma cor e uma segunda cor são transparentes:
+  Se a cor não for transparente, diga não.
+  Se a segunda cor não for transparente, diga não.
   Diga sim.
 
 Função para que se determine se uma cor é uma segunda cor:
@@ -5760,24 +5762,24 @@ Função para que se determine se uma tecla é alguma tecla de símbolo:
 
 Função para que se determine se uma tecla é alguma tecla do tipo WM_CHAR:
   Se a tecla não for algum tecla imprimível , diga não.
-  Se a tecla Alt está para baixo, diga não.
-  Se a tecla Ctrl está para baixo, diga não.
+  Se a tecla Alt estiver para baixo, diga não.
+  Se a tecla Ctrl estiver para baixo, diga não.
   Diga sim.
 
-Rotina para que se aguarde até que pressionemos uma tecla;
-Rotina para que se aguarde até pressionarmos uma tecla;
-Rotina para que se espere até pressionarmos uma tecla;
-Rotina para que se aguarde por uma tecla;
 Rotina para que se espere por uma tecla;
-Rotina para que se aguarde o pressionamento de uma tecla;
-Rotina para que se aguarde pelo pressionamento de uma tecla;
-Rotina para que se aguarde uma tecla ser pressionada;
-Rotina para que se espere uma tecla ser pressionada;
+Rotina para que se aguarde por uma tecla;
 Rotina para que se aguarde uma tecla:
   Aguarde pela tecla para go para baixo.
   Aguarde pela tecla para come para cima.
   Desmanche todos os eventos.
 
+Rotina para que se aguarde até que pressionemos uma tecla;
+Rotina para que se aguarde até pressionarmos uma tecla;
+Rotina para que se espere até pressionarmos uma tecla;
+Rotina para que se aguarde o pressionamento de uma tecla;
+Rotina para que se aguarde pelo pressionamento de uma tecla;
+Rotina para que se aguarde uma tecla ser pressionada;
+Rotina para que se espere uma tecla ser pressionada;
 Rotina para que se aguarde por uma tecla para go para baixo:
   Se a tecla não estiver sendo pressionada, reitere. \ OK
   \If the key is not down, repeat.
@@ -5799,6 +5801,9 @@ Função para que se determine se uma tecla [específica] está sendo pressionada:
 \Wait for the key to go down. - > If the key is not down, repeat.  -> GetAsyncKeyState"
 \Wait for the key to come up. -> If the key is not up, repeat. -> If the key is down, say no. - > 
 
+Rotina para que se aguarde uma tecla até ser liberada;
+Rotina para que se aguarde uma tecla até deixar de ser pressionado;
+Rotina para que se aguarde por uma tecla até voltar para cima;
 Rotina para que se aguarde por uma tecla para come back para cima:
   Se a tecla não estiver para cima, reitere.
   \If the key is not up, repeat.
@@ -5807,14 +5812,19 @@ Função para que se determine se uma tecla está para cima:
   Se a tecla estiver sendo pressionada, diga não.
   Diga sim.
 
+Rotina para que se aguarde uma tecla até subir;
+Rotina para que se aguarde por uma tecla até vir para cima;
 Rotina para que se aguarde por uma tecla para come para cima:
   Se a tecla estiver sendo pressionada, reitere.
   \If the key is not up, repeat.
 
-Rotina para que se aguarde sobre that there tecla com o ESC sobre it:
+Rotina para que se aguarde até o ESC ter sido pressionado:
   Aguarde pela tecla Esc.
 
 \ To decide if a key was down:
+\ Implementação idêntica da rotina anterior:
+\ Função para que se determine se uma tecla está sendo pressionado; [ou botão do mouse] 
+\ Função para que se determine se uma tecla [específica] está sendo pressionada:
 Função para que se determine se uma tecla está para baixo:
 \ foi pressionada \ estava pra baixo
   Chame a função "GetKeyState" da biblioteca "user32.dll" com
@@ -6004,6 +6014,10 @@ Função para que se determine se um endereço completo é somente leitura:
   Se o número não for 0, diga sim.
   Diga não.
 
+Função para que se determine se um ponteiro está preenchido;
+Função para que se determine se um ponteiro é localizável;
+Função para que se determine se podemos encontrar um ponteiro;
+Função para que se determine se é possível encontrar um ponteiro;
 Função para que se determine se um ponteiro pode ser encontrada;
 Função para que se determine se um ponteiro pode ser encontrado;
 Função para que se determine se um ponteiro foi encontrado;
@@ -6016,7 +6030,7 @@ Função para que se determine se um ponteiro é null e vazio:
   Se o ponteiro for inexistente, diga sim.
   Diga não.
 
-Função para que se determine se um polígono está closed:
+Função para que se determine se um polígono está fechado:
   Se o polígono for inexistente, diga não.
   Se a contagem destes vértices deste polígono for menor do que 3, diga não.
   Se a localização deste primeiro vértice deste polígono for a localização deste último vértice deste polígono, diga sim.
@@ -6302,7 +6316,7 @@ Função para que se determine se uma localização está dentre uns twips em uma cai
   Se a localização estiver dentre a caixa [recuada], diga sim.
   Diga não.
 
-Função para que se determine se a stack possui just one coisa sobre it:
+Função para que se determine se a stack possui somente hum elemento empilhado:
   Se a contagem deste stack for 1, diga sim.
   Diga não.
 
@@ -6565,16 +6579,6 @@ Função para que se determine se o usuário clicou em umas alternativas:
   Se a alternativa não puder ser encontrada, diga não.
   Diga sim.
 
-Função para que se determine se um ponteiro está preenchido;
-Função para que se determine se um ponteiro é localizável;
-Função para que se determine se podemos encontrar um ponteiro;
-Função para que se determine se we could encontre um ponteiro;
-Função para que se determine se we did encontre um ponteiro;
-Função para que se determine se we pode encontre um ponteiro:
-  \ deveria ser "can" not "ca", compilador bug
-  Se o ponteiro for inexistente, diga não.
-  Diga sim.
-
 Função para que se determine se estamos acima de uma caixa:
   Se a coordenada Y desta localização deste contexto for menor do que a coordenada Y1 desta caixa, diga sim.
   Diga não.
@@ -6612,7 +6616,7 @@ Função para que se determine se estamos debaixo de uma localização:
   Se a coordenada Y desta localização deste contexto for maior do que a coordenada Y desta localização, diga sim.
   Diga não.
 
-Função para que se determine se estamos voltada para o north:
+Função para que se determine se estamos voltada para cima:
   \ *** need east, south, west
   Normalize a orientação deste contexto.
   Se a orientação deste contexto for 0, diga sim.
@@ -6651,6 +6655,7 @@ Função para que se determine se estamos com sorte:
   Se o número for menor do que 51, diga sim.
   Diga não.
 
+Rotina para que se descriptografe um trecho usando uma palavra-passe;
 Rotina para que se decifre um trecho usando uma palavra-passe:
   \ sets erro do fluxo de entrada/saída if failure
   Limpe o erro do fluxo de entrada/saída.
@@ -6849,8 +6854,7 @@ Rotina para que se divida um par de números por um número e um segundo número:
 Rotina para que se duplique o valor de um número;
 Rotina para que se duplique um número;
 Rotina para que se dobre o valor de um número;
-Rotina para que se dobre um número;
-Rotina para que se double um número:
+Rotina para que se dobre um número:
   Adicione o número para o número.
 
 Rotina para que se pinte e preencha uma caixa com uma cor:
@@ -6877,7 +6881,7 @@ Rotina para que se pinte as linhas de texto visíveis de uma caixa de texto (ediç
 Rotina para que se pinte uma caixa:
   Pinte a caixa com a cor preta e a cor branca.
 
-Rotina para que se pinte uma caixa (focus style):
+Rotina para que se pinte uma caixa (estilo de foco):
   Preserve a caixa.
   Adicione a quantidade de twips/pixel para o canto inferior direito desta caixa.
   Chame a função "LPtoDP" da biblioteca "gdi32.dll" com
@@ -6935,6 +6939,7 @@ Rotina para que se pinte um círculo uns twips em largura:
   Reitere.
 
 Rotina para que se pinte um círculo uns twips em largura (regressivamente);
+Rotina para que se pinte um círculo uns twips em largura (sentido antihorário);
 Rotina para que se pinte um círculo uns twips em largura (counterclockwise):
   Atribua os twips vezes o número pi dividido por 48 para um twip denominado quantidade de caracteres do segmento.
   Adicione 1 para a quantidade de caracteres do segmento.
@@ -7154,7 +7159,7 @@ Rotina para que se pinte um polígono com uma cor:
 
 Rotina para que se pinte um polígono com uma cor (apenas na borda):
   Se o polígono for inexistente, retorne.
-  Se a cor estiver clear, retorne.
+  Se a cor for transparente, retorne.
   Crie o hPen desse contexto do dispositivo atual usando a cor.
   Obtenha um vértice desde os vértices deste polígono.
   Se o vértice for inexistente, retorne.
@@ -7187,7 +7192,7 @@ Rotina para que se pinte um polígono com uma cor (apenas na borda):
 
 Rotina para que se pinte um polígono com uma cor (apenas no interior):
   Se o polígono for inexistente, retorne.
-  Se a cor estiver clear, retorne.
+  Se a cor for transparente, retorne.
   Crie o hPen desse contexto do dispositivo atual usando a cor preta.
   Crie o hBrush desse contexto do dispositivo atual usando a cor.
   Chame a função "SetPolyFillMode" da biblioteca "gdi32.dll" com
@@ -7265,7 +7270,7 @@ Rotina para que se pinte a caixa de seleção por uma linha de texto em uma caixa 
   Se a linha de texto for inexistente, retorne.
   Se a linha de texto na caixa de texto não estiver selecionado, retorne.
   Obtenha uma caixa de seleção usando a linha de texto e a caixa de texto.
-  Pinte a caixa de seleção com o cor hilite e o cor hilite.
+  Pinte a caixa de seleção com a cor de realce e a cor de realce.
 
 Rotina para que se pinte uma espiral regressivamente usando uns twips;
 Rotina para que se pinte uma espiral regressivamente começando com uns twips;
@@ -7459,6 +7464,8 @@ Rotina para que se duplique um endereço completo para um segundo endereço comple
   Atribua "Erro ao duplicar o arquivo: " junto com o endereço completo seguido de "." ao erro do fluxo de entrada/saída.
   Escreva o erro do fluxo de entrada/saída junto com o texto CRLF para StdOut.
 
+Rotina para que se criptografe um trecho usando um palavra-passe;
+Rotina para que se cifre um trecho usando um palavra-passe;
 Rotina para que se encrypt um trecho usando um palavra-passe:
   Limpe o erro do fluxo de entrada/saída. \ sets erro do fluxo de entrada/saída if failure
   Crie um Sessão Criptografada usando o palavra-passe.
@@ -7517,7 +7524,8 @@ Rotina para que se expanda alguma seleção em uma caixa de texto usando uma local
   Obtenha o cursor de texto desta seleção desta caixa de texto usando a localização e a caixa de texto.
   Limpe a última operação desta caixa de texto.
 
-Rotina para que se expanda uma caixa para include uma segunda caixa:
+Rotina para que se expanda uma caixa até incluir uma segunda caixa;
+Rotina para que se expanda uma caixa para incluir uma segunda caixa:
   Se a coordenada X1 desta segunda caixa for menor do que a coordenada X1 desta caixa, 
     Atribua a coordenada X1 desta segunda caixa à coordenada X1 desta caixa.
   Se a coordenada Y1 desta segunda caixa for menor do que a coordenada Y1 desta caixa, 
@@ -7690,7 +7698,7 @@ Rotina para que se extraia uma string desde uma caixa de texto (trecho seleciona
 Rotina para que se escolha uma orientação aleatória:
   Escolha aleatoriamente uma orientação.
 
-Rotina para que se face east:
+Rotina para que se vire para direita:
   Atribua 960 à orientação deste contexto.
 
 Rotina para que se vire para cima:
@@ -7699,7 +7707,7 @@ Rotina para que se vire para cima:
 Rotina para que se vire para baixo:
   Atribua 1920 à orientação deste contexto.
 
-Rotina para que se face west:
+Rotina para que se vire para esquerda:
   Atribua 2880 à orientação deste contexto.
 
 Rotina para que se preencha uma caixa com uma cor:
@@ -7744,7 +7752,7 @@ Rotina para que se finalize um contexto:
   Destrua a pilha de contextos.
   Destrua o contexto.
 
-Rotina para que se finalize os cursors:
+Rotina para que se finalize os cursores:
   Chame a função "DestroyCursor" da biblioteca "user32.dll" com
   \A função DestroyCursor destrói um cursor e libera qualquer memória ocupada por ele.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-destroycursor
@@ -7913,9 +7921,9 @@ Rotina para que se encontre o próximo misspelling usando uma linha de texto e um
   Se o número da linha desta linha de texto for o número da linha deste âncora de localização, 
     Adicione o número de coluna deste âncora de localização menos 1 para o caractere inicial deste segmento final deste percorredor.
   Se o caractere inicial deste segmento final deste percorredor não for o caractere inicial desta string desta linha de texto, 
-    Pule palavra characters no segmento final deste percorredor.
+    Pule caracteres de palavras no segmento final deste percorredor.
   Itere.
-    Mova o percorredor (spell checking rules).
+    Mova o percorredor (regras de verificação ortográfica).
     Se o segmento inicial deste percorredor estiver em branco, retorne.
     Se o segmento inicial deste percorredor não estiver escrito incorretamente, reitere.
   Ative o sinalizador.
@@ -8087,7 +8095,7 @@ Rotina para que se desmanche uma fila de eventos:
     Destrua o evento.
   Reitere.
 
-Rotina para que se format um número e uma string singular ou uma string plural para uma string: \verificar
+Rotina para que se formate um número e uma string singular ou uma string plural para uma string: \verificar
   Converta o número para a string.
   Acrescente o caractere de espaço para a string.
   Se o número for 1, 
@@ -8974,11 +8982,11 @@ Rotina para que se execute algum WM_ACTIVATE com um wParam:
   Subdivida o wParam em uma word e uma segunda word. \ Reparta/Seccione o wParam em duas words
   Atribua a segunda word para um número.
   Se o número for 0,
-    Execute algum WM_ACTIVATE com o wParam (deactivate);
+    Execute algum WM_ACTIVATE com o wParam (desativar);
     Retorne.
-  Execute algum WM_ACTIVATE com o wParam (activate).
+  Execute algum WM_ACTIVATE com o wParam (ativar).
 
-Rotina para que se execute algum WM_ACTIVATE com um wParam (activate):
+Rotina para que se execute algum WM_ACTIVATE com um wParam (ativar):
   Chame a função "SetFocus" da biblioteca "user32.dll" com
   \ Define o foco do teclado para a janela especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-setfocus
@@ -8990,7 +8998,7 @@ Rotina para que se execute algum WM_ACTIVATE com um wParam (activate):
   \ SetErrorMode(SEM_FAILCRITICALERRORS) \ Faz com que o sistema não exibe a caixa de mensagem de certos erros de disco
   \ https://learn.microsoft.com/pt-br/windows/win32/api/errhandlingapi/nf-errhandlingapi-seterrormode
   Crie um evento.
-  Atribua "activate" à categoria deste evento.
+  Atribua "ativar" à categoria deste evento.
   Enfileire o evento.
   Chame a função "PostMessageA" da biblioteca "user32.dll" com
   \ Coloca uma mensagem na fila de mensagens
@@ -9000,9 +9008,9 @@ Rotina para que se execute algum WM_ACTIVATE com um wParam (activate):
     e 0 [wParam]
     e 0. [lParam]
 
-Rotina para que se execute algum WM_ACTIVATE com um wParam (deactivate):
+Rotina para que se execute algum WM_ACTIVATE com um wParam (desativar):
   Crie um evento.
-  Atribua "deactivate" à categoria deste evento.
+  Atribua "desativar" à categoria deste evento.
   Enfileire o evento.
   Chame a função "PostMessageA" da biblioteca "user32.dll" com
   \ Consulte https://learn.microsoft.com/pt-br/windows/win32/winmsg/about-messages-and-message-queues
@@ -9130,7 +9138,8 @@ Rotina para que se efetue cópias usando uma caixa de texto:
   Extraia uma string desde a caixa de texto (trecho selecionado).
   Atribua a string sobre a área de transferência do Windows.
 
-Rotina para que se execute cut usando uma caixa de texto:
+Rotina para que se recorte a seleção em uma caixa de texto;
+Rotina para que se execute recortar usando uma caixa de texto:
   Se a caixa de texto for inexistente, retorne.
   Se nada estiver selecionado na caixa de texto, retorne.
   Relembre a caixa de texto.
@@ -9790,7 +9799,7 @@ Rotina para que se inicialize um contexto: \ canvas?
   \Atribua 1/60 segundos ao delay. ***
   Semeie o gerador de números aleatórios.
 
-Rotina para que se inicialize os cursors:
+Rotina para que se inicialize os cursores:
   Inicialize os cursores (seta do mouse).
   Inicialize os cursores (cursor de mão).
   Inicialize os cursores (cursor de digitação).
@@ -10244,7 +10253,7 @@ Rotina para que se clareie uma cor um percentual:
   Atribua a luminosidade desta cor mais o percentual à luminosidade desta cor.
   Delimite a luminosidade desta cor para 0 e 1000.
 
-Rotina para que se clareie o current cor aproximadamente uns percentual:
+Rotina para que se clareie a cor atual aproximadamente uns percentual:
   Clareie a cor deste contexto pelo percentual.
 
 Rotina para que se clareie uma matiz por uns degraus:
@@ -10385,6 +10394,8 @@ Rotina para que se lowercase qualquer trecho selecionado em uma caixa de texto:
     Lowercase o subtexto.
   Reitere.
 
+Rotina para que se altere a grafia de um byte para letras minúsculas;
+Rotina para que se mude a grafia de um byte para letras minúsculas;
 Rotina para que se lowercase um byte:
   \Para letras não acentuadas basta que se
   \adicione 32 para cada letra entre "A" and "Z" da string.
@@ -10898,52 +10909,52 @@ Rotina para que se contorne uma caixa com uma cor:
 Rotina para que se transcreva o arco de uma elipse usando uma string:
   Atribua 2761/10000 para uma fração. [ (sqrt(2) -1 ) * (2/3)   = 0,2761423749153967]
   Atribua o centro desta elipse para uma localização denominada centro.
-  Atribua o x-extent desta elipse dividido por 2 para uma half largura.
-  Atribua o y-extent desta elipse dividido por 2 para uma half altura.
+  Atribua o x-extent desta elipse dividido por 2 para uma largura denominada meia largura.
+  Atribua o y-extent desta elipse dividido por 2 para uma altura denominada meia altura.
   Atribua o x-extent desta elipse vezes a fração para um x-offset.
   Atribua o y-extent desta elipse vezes a fração para um y-offset.
   \ control point 1
   Se a string for "canto superior esquerdo", 
-    Atribua a coordenada X1 desta elipse e a coordenada Y deste centro menos o y-offset para uma localização denominada primeiro control localização.
+    Atribua a coordenada X1 desta elipse e a coordenada Y deste centro menos o y-offset para uma localização denominada primeiro controle.
   Se a string for "canto superior direito", 
-    Atribua a coordenada X deste centro mais o x-offset e a coordenada Y1 desta elipse ao primeiro control localização.
+    Atribua a coordenada X deste centro mais o x-offset e a coordenada Y1 desta elipse ao primeiro controle.
   Se a string for "canto inferior direito", 
-    Atribua a coordenada X2 desta elipse e a coordenada Y deste centro mais o y-offset ao primeiro control localização.
+    Atribua a coordenada X2 desta elipse e a coordenada Y deste centro mais o y-offset ao primeiro controle.
   Se a string for "canto inferior esquerdo ", 
-    Atribua a coordenada X deste centro menos o x-offset e a coordenada Y2 desta elipse ao primeiro control localização.
+    Atribua a coordenada X deste centro menos o x-offset e a coordenada Y2 desta elipse ao primeiro controle.
   \ control point 2
   Se a string for "canto superior esquerdo", 
-    Atribua a coordenada X deste centro menos o x-offset e a coordenada Y1 desta elipse para uma localização denominada segundo control localização.
+    Atribua a coordenada X deste centro menos o x-offset e a coordenada Y1 desta elipse para uma localização denominada segundo controle.
   Se a string for "canto superior direito", 
-    Atribua a coordenada X2 desta elipse e a coordenada Y deste centro menos o y-offset ao segundo control localização.
+    Atribua a coordenada X2 desta elipse e a coordenada Y deste centro menos o y-offset ao segundo controle.
   Se a string for "canto inferior direito", 
-    Atribua a coordenada X deste centro mais o x-offset e a coordenada Y2 desta elipse ao segundo control localização.
+    Atribua a coordenada X deste centro mais o x-offset e a coordenada Y2 desta elipse ao segundo controle.
   Se a string for "canto inferior esquerdo ", 
-    Atribua a coordenada X1 desta elipse e a coordenada Y deste centro mais o y-offset ao segundo control localização.
+    Atribua a coordenada X1 desta elipse e a coordenada Y deste centro mais o y-offset ao segundo controle.
   \ ending point
   Se a string for "canto superior esquerdo", 
-    Atribua a coordenada X1 desta elipse mais o half largura e a coordenada Y1 desta elipse para uma localização denominada ending localização.
+    Atribua a coordenada X1 desta elipse mais a meia largura e a coordenada Y1 desta elipse para uma localização denominada ponto final.
   Se a string for "canto superior direito", 
-    Atribua a coordenada X2 desta elipse e a coordenada Y1 desta elipse mais o half altura para a ending localização.
+    Atribua a coordenada X2 desta elipse e a coordenada Y1 desta elipse mais a meia altura para o ponto final.
   Se a string for "canto inferior direito", 
-    Atribua a coordenada X2 desta elipse menos o half largura e a coordenada Y2 desta elipse para a ending localização.
+    Atribua a coordenada X2 desta elipse menos a meia largura e a coordenada Y2 desta elipse para o ponto final.
   Se a string for "canto inferior esquerdo ", 
-    Atribua a coordenada X1 desta elipse e a coordenada Y2 desta elipse menos o half altura para a ending localização.
+    Atribua a coordenada X1 desta elipse e a coordenada Y2 desta elipse menos a meia altura para o ponto final.
   \ spit it out
-  Transcreva o primeiro control localização sem passar pra próxima linha.
-  Transcreva o segundo control localização sem passar pra próxima linha.
-  Transcreva o ending localização sem passar pra próxima linha.
+  Transcreva o primeiro controle sem passar pra próxima linha.
+  Transcreva o segundo controle sem passar pra próxima linha.
+  Transcreva o ponto final sem passar pra próxima linha.
   Transcreva "c".
 
 Rotina para que se transcreva uma cor sem passar pra próxima linha:
   Converta a cor para um espaço de cor RGB.
   Atribua o espectro vermelho deste espaço de cor RGB / 255 para uma fração.
-  Converta a fração para uma red string usando 4.
+  Converta a fração para uma string denominada vermelho usando 4.
   Atribua o espectro verde deste espaço de cor RGB / 255 à fração.
-  Converta a fração para uma green string usando 4.
+  Converta a fração para uma string denominada verde usando 4.
   Atribua o espectro azul deste espaço de cor RGB / 255 à fração.
-  Converta a fração para uma blue string usando 4.
-  Transcreva o red string seguido de " " junto com o green string seguido de " " junto com o blue string sem passar pra próxima linha.
+  Converta a fração para uma string denominada azul usando 4.
+  Transcreva o vermelho seguido de " " junto com o verde seguido de " " junto com o azul sem passar pra próxima linha.
 
 Rotina para que se transcreva lineto usando uma localização:
   Transcreva a localização sem passar pra próxima linha.
@@ -10957,7 +10968,7 @@ Rotina para que se transcreva moveto usando uma localização:
   Transcreva a localização sem passar pra próxima linha.
   Transcreva "m". \ moveto
 
-Rotina para que se transcreva moveto usando um número denominado número X e um número denominado  número Y:
+Rotina para que se transcreva moveto usando um número denominado número X e um número denominado número Y:
   Atribua o número X e o número Y para uma localização.
   Transcreva moveto usando a localização.
 
@@ -10968,8 +10979,8 @@ Rotina para que se transcreva um número sem passar pra próxima linha:
 
 Rotina para que se transcreva stroke e preencha usando uma cor denominada cor da borda e uma cor denominada cor de preenchimento:
   Atribua "B" para uma string. \ stroke e preencha
-  Se a cor de preenchimento estiver clear, atribua "S" à string. \ stroke
-  Se a cor da borda estiver clear, atribua "f" à string. \ fill
+  Se a cor de preenchimento for transparente, atribua "S" à string. \ stroke
+  Se a cor da borda for transparente, atribua "f" à string. \ fill
   Transcreva a string.
 
 Rotina para que se escolha aleatoriamente um número dentre uma quantia em um segundo número:
@@ -11023,7 +11034,7 @@ Rotina para que se anteponha umas listas para umas outras listas:
   Atribua a lista final destas listas para uma lista.
   Se a lista for inexistente, retorne.
   Remova a lista desde as listas.
-  Anteponha a lista para a outras listas.
+  Anteponha a lista para a outras listas. \ Recursiva? Dúvida: Chamada com parâmetro no singular de cabeçalho plural.
   Reitere.
 
 Rotina para que se atribua o caractere depois de um índice para um caractere:
@@ -11309,10 +11320,10 @@ Função para que se atribua a quantidade de caracteres selecionados duma caixa de
   Se a caixa de texto for inexistente, retorne.
   Se nada estiver selecionado na caixa de texto, retorne.
   Itere.
-  Obtenha uma linha de texto desde as linhas de texto desta caixa de texto.
-  Se a linha de texto for inexistente, retorne.
-  Lance um subtexto sobre qualquer trecho selecionado na linha de texto em a caixa de texto.
-  Adicione a quantidade de caracteres deste subtexto para a contagem.
+    Obtenha uma linha de texto desde as linhas de texto desta caixa de texto.
+    Se a linha de texto for inexistente, retorne.
+    Lance um subtexto sobre qualquer trecho selecionado na linha de texto em a caixa de texto.
+    Adicione a quantidade de caracteres deste subtexto para a contagem.
   Reitere.
 
 Função para que se atribua a selecionado contagem de linhas duma caixa de texto para uma contagem:
@@ -11331,11 +11342,11 @@ Função para que se atribua o painel de informações string duma caixa de texto pa
     Retorne.
   Atribua a selecionado contagem de linhas desta caixa de texto para uma contagem. \ calculated field
   Se a contagem não for 0,
-    Format a contagem e "linha selecionada" ou "linhas selecionadas" à string;
+    Formate a contagem e "linha selecionada" ou "linhas selecionadas" à string;
     Retorne.
   Atribua a quantidade de caracteres selecionados desta caixa de texto para uma segunda contagem.
   Se a segunda contagem não for 0,
-    Format a segunda contagem e "byte" ou "bytes" à string;
+    Formate a segunda contagem e "byte" ou "bytes" à string;
     Retorne.
   Converta o número de linhas do cursor desta seleção desta caixa de texto para a string.
   Acrescente ":" para a string.
@@ -11636,8 +11647,8 @@ Rotina para que se redefina o contexto:
 Rotina para que se redefina uma contagem:
   Atribua 0 à contagem.
 
-Rotina para que se redefina o drawing origem:
-  Defina o drawing origem para o zero localização.
+Rotina para que se redefina a origem do desenho:
+  Defina a origem do desenho para o zero localização.
 
 Rotina para que se redefina um sinalizador:
   Desative o sinalizador.
@@ -12442,7 +12453,7 @@ Rotina para que se defina o código da cor de um canvas usando uma cor:
     O canvas [hdc]
     e O código da cor.
 
-Rotina para que se defina o drawing origem para uma localização:
+Rotina para que se defina a origem do desenho para uma localização:
   Chame a função "GetDeviceCaps" da biblioteca "gdi32.dll" com
   \ Recupera informações específicas do dispositivo para o dispositivo especificado.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-getdevicecaps
@@ -12545,7 +12556,7 @@ Rotina para que se desligue:
   Finalize o contexto.
   Finalize os contextos de dispositivo.
   \Finalize o mouse.
-  Finalize os cursors.
+  Finalize os cursores.
   Finalize as fontes.
   Finalize a janela do programa.
   \Finalize a tela.
@@ -12592,7 +12603,7 @@ Rotina para que se ignore os bytes não-alfanuméricos em um subtexto:
 Rotina para que se pule uma linha de texto no terminal:
   Escreva "" sobre o terminal.
 
-Rotina para que se pule palavra characters em um subtexto:
+Rotina para que se pule caracteres de palavras em um subtexto:
   Se o subtexto estiver em branco, retorne.
   Se o subtexto está sobre alguma espécie de contração,
     Adicione 1 para o caractere inicial deste subtexto;
@@ -12636,7 +12647,7 @@ Rotina para que se lance um subtexto sobre o último caractere de uma string:
 Rotina para que se suavize um polígono:
   Se o polígono for inexistente, retorne.
   Se a contagem destes vértices deste polígono for menor do que 3, retorne.
-  Se o polígono estiver closed,
+  Se o polígono estiver fechado,
     Acrescente a localização deste próximo vértice deste primeiro vértice deste polígono para o polígono;
     Ative um sinalizador.
   Atribua o primeiro vértice deste polígono para um vértice denominado vértice esquerdo.
@@ -12831,40 +12842,40 @@ Rotina para que se comece aleatoriamente sobre uma linha reta horizontal:
   Escolha aleatoriamente uma localização sobre a linha reta horizontal.
   Atribua a localização à localização deste contexto.
 
-Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para o east:
+Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para a esquerda:
   Atribua o canto inferior esquerdo desta caixa à localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para o north:
+Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para cima:
   Atribua o canto inferior esquerdo desta caixa à localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para o south:
+Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para baixo:
   Atribua o canto inferior esquerdo desta caixa à localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para o west:
+Rotina para que se comece sob o canto inferior esquerdo de uma caixa voltada para a direita:
   Atribua o canto inferior esquerdo desta caixa à localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
 Rotina para que se comece sob a base de uma linha reta horizontal:
   Atribua a localização final desta linha reta vertical à localização deste contexto.
 
-Rotina para que se comece sob o canto base direito de uma caixa voltada para o east:
+Rotina para que se comece sob o canto base direito de uma caixa voltada para a esquerda:
   Atribua o canto inferior direito desta caixa à localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o canto base direito de uma caixa voltada para o north:
+Rotina para que se comece sob o canto base direito de uma caixa voltada para cima:
   Atribua o canto inferior direito desta caixa à localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o canto base direito de uma caixa voltada para o south:
+Rotina para que se comece sob o canto base direito de uma caixa voltada para baixo:
   Atribua o canto inferior direito desta caixa à localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o canto base direito de uma caixa voltada para o west:
+Rotina para que se comece sob o canto base direito de uma caixa voltada para a direita:
   Atribua o canto inferior direito desta caixa à localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
 Rotina para que se comece sob a esquerda de uma linha reta horizontal;
 Rotina para que se comece sob o lado esquerdo de uma linha reta horizontal:
@@ -12877,101 +12888,101 @@ Rotina para que se comece no centro da base de uma caixa:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y2 desta caixa à coordenada Y desta localização deste contexto.
 
-Rotina para que se comece sob o meio da base de uma caixa voltada para o east;
-Rotina para que se comece no meio da base de uma caixa voltada para o east;
-Rotina para que se comece sob o centro da base de uma caixa voltada para o east;
-Rotina para que se comece no centro da base de uma caixa voltada para o east:
+Rotina para que se comece sob o meio da base de uma caixa voltada para a esquerda;
+Rotina para que se comece no meio da base de uma caixa voltada para a esquerda;
+Rotina para que se comece sob o centro da base de uma caixa voltada para a esquerda;
+Rotina para que se comece no centro da base de uma caixa voltada para a esquerda:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y2 desta caixa à coordenada Y desta localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o meio da base de uma caixa voltada para o north;
-Rotina para que se comece no meio da base de uma caixa voltada para o north;
-Rotina para que se comece sob o centro da base de uma caixa voltada para o north;
-Rotina para que se comece no centro da base de uma caixa voltada para o north:
+Rotina para que se comece sob o meio da base de uma caixa voltada para cima;
+Rotina para que se comece no meio da base de uma caixa voltada para cima;
+Rotina para que se comece sob o centro da base de uma caixa voltada para cima;
+Rotina para que se comece no centro da base de uma caixa voltada para cima:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y2 desta caixa à coordenada Y desta localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o meio da base de uma caixa voltada para o south;
-Rotina para que se comece no meio da base de uma caixa voltada para o south;
-Rotina para que se comece sob o centro da base de uma caixa voltada para o south;
-Rotina para que se comece no centro da base de uma caixa voltada para o south:
+Rotina para que se comece sob o meio da base de uma caixa voltada para baixo;
+Rotina para que se comece no meio da base de uma caixa voltada para baixo;
+Rotina para que se comece sob o centro da base de uma caixa voltada para baixo;
+Rotina para que se comece no centro da base de uma caixa voltada para baixo:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y2 desta caixa à coordenada Y desta localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o meio da base de uma caixa voltada para o west;
-Rotina para que se comece no meio da base de uma caixa voltada para o west;
-Rotina para que se comece sob o centro da base de uma caixa voltada para o west;
-Rotina para que se comece no centro da base de uma caixa voltada para o west:
+Rotina para que se comece sob o meio da base de uma caixa voltada para a direita;
+Rotina para que se comece no meio da base de uma caixa voltada para a direita;
+Rotina para que se comece sob o centro da base de uma caixa voltada para a direita;
+Rotina para que se comece no centro da base de uma caixa voltada para a direita:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y2 desta caixa à coordenada Y desta localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
-Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para o east;
-Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para o east;
-Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para o east;
-Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para o east:
+Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para a esquerda;
+Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para a esquerda;
+Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para a esquerda;
+Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para a esquerda:
   Atribua a coordenada X1 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para o north;
-Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para o north;
-Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para o north;
-Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para o north:
+Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para cima;
+Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para cima;
+Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para cima;
+Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para cima:
   Atribua a coordenada X1 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para o south;
-Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para o south;
-Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para o south;
-Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para o south:
+Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para baixo;
+Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para baixo;
+Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para baixo;
+Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para baixo:
   Atribua a coordenada X1 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para o west;
-Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para o west;
-Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para o west;
-Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para o west:
+Rotina para que se comece sob o meio do lado esquerdo de uma caixa voltada para a direita;
+Rotina para que se comece no meio do lado esquerdo de uma caixa voltada para a direita;
+Rotina para que se comece sob o centro do lado esquerdo de uma caixa voltada para a direita;
+Rotina para que se comece no centro do lado esquerdo de uma caixa voltada para a direita:
   Atribua a coordenada X1 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
-Rotina para que se comece sob o meio do lado direito de uma caixa voltada para o east;
-Rotina para que se comece no meio do lado direito de uma caixa voltada para o east;
-Rotina para que se comece sob o centro do lado direito de uma caixa voltada para o east;
-Rotina para que se comece no centro do lado direito de uma caixa voltada para o east:
+Rotina para que se comece sob o meio do lado direito de uma caixa voltada para a esquerda;
+Rotina para que se comece no meio do lado direito de uma caixa voltada para a esquerda;
+Rotina para que se comece sob o centro do lado direito de uma caixa voltada para a esquerda;
+Rotina para que se comece no centro do lado direito de uma caixa voltada para a esquerda:
   Atribua a coordenada X2 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o meio do lado direito de uma caixa voltada para o north;
-Rotina para que se comece no meio do lado direito de uma caixa voltada para o north;
-Rotina para que se comece sob o centro do lado direito de uma caixa voltada para o north;
-Rotina para que se comece no centro do lado direito de uma caixa voltada para o north:
+Rotina para que se comece sob o meio do lado direito de uma caixa voltada para cima;
+Rotina para que se comece no meio do lado direito de uma caixa voltada para cima;
+Rotina para que se comece sob o centro do lado direito de uma caixa voltada para cima;
+Rotina para que se comece no centro do lado direito de uma caixa voltada para cima:
   Atribua a coordenada X2 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o meio do lado direito de uma caixa voltada para o south;
-Rotina para que se comece no meio do lado direito de uma caixa voltada para o south;
-Rotina para que se comece sob o centro do lado direito de uma caixa voltada para o south;
-Rotina para que se comece no centro do lado direito de uma caixa voltada para o south:
+Rotina para que se comece sob o meio do lado direito de uma caixa voltada para baixo;
+Rotina para que se comece no meio do lado direito de uma caixa voltada para baixo;
+Rotina para que se comece sob o centro do lado direito de uma caixa voltada para baixo;
+Rotina para que se comece no centro do lado direito de uma caixa voltada para baixo:
   Atribua a coordenada X2 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o meio do lado direito de uma caixa voltada para o west;
-Rotina para que se comece no meio do lado direito de uma caixa voltada para o west;
-Rotina para que se comece sob o centro do lado direito de uma caixa voltada para o west;
-Rotina para que se comece no centro do lado direito de uma caixa voltada para o west:
+Rotina para que se comece sob o meio do lado direito de uma caixa voltada para a direita;
+Rotina para que se comece no meio do lado direito de uma caixa voltada para a direita;
+Rotina para que se comece sob o centro do lado direito de uma caixa voltada para a direita;
+Rotina para que se comece no centro do lado direito de uma caixa voltada para a direita:
   Atribua a coordenada X2 desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y desta localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
 Rotina para que se comece sob o meio do topo de uma caixa;
 Rotina para que se comece no meio do topo de uma caixa;
@@ -12980,37 +12991,37 @@ Rotina para que se comece no centro do topo de uma caixa:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y1 desta caixa à coordenada Y desta localização deste contexto.
 
-Rotina para que se comece sob o meio do topo de uma caixa voltada para o east;
-Rotina para que se comece no meio do topo de uma caixa voltada para o east;
-Rotina para que se comece sob o centro do topo de uma caixa voltada para o east;
-Rotina para que se comece no centro do topo de uma caixa voltada para o east:
+Rotina para que se comece sob o meio do topo de uma caixa voltada para a esquerda;
+Rotina para que se comece no meio do topo de uma caixa voltada para a esquerda;
+Rotina para que se comece sob o centro do topo de uma caixa voltada para a esquerda;
+Rotina para que se comece no centro do topo de uma caixa voltada para a esquerda:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y1 desta caixa à coordenada Y desta localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o meio do topo de uma caixa voltada para o north;
-Rotina para que se comece no meio do topo de uma caixa voltada para o north;
-Rotina para que se comece sob o centro do topo de uma caixa voltada para o north;
-Rotina para que se comece no centro do topo de uma caixa voltada para o north:
+Rotina para que se comece sob o meio do topo de uma caixa voltada para cima;
+Rotina para que se comece no meio do topo de uma caixa voltada para cima;
+Rotina para que se comece sob o centro do topo de uma caixa voltada para cima;
+Rotina para que se comece no centro do topo de uma caixa voltada para cima:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y1 desta caixa à coordenada Y desta localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o meio do topo de uma caixa voltada para o south;
-Rotina para que se comece no meio do topo de uma caixa voltada para o south;
-Rotina para que se comece sob o centro do topo de uma caixa voltada para o south;
-Rotina para que se comece no centro do topo de uma caixa voltada para o south:
+Rotina para que se comece sob o meio do topo de uma caixa voltada para baixo;
+Rotina para que se comece no meio do topo de uma caixa voltada para baixo;
+Rotina para que se comece sob o centro do topo de uma caixa voltada para baixo;
+Rotina para que se comece no centro do topo de uma caixa voltada para baixo:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y1 desta caixa à coordenada Y desta localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o meio do topo de uma caixa voltada para o west;
-Rotina para que se comece no meio do topo de uma caixa voltada para o west;
-Rotina para que se comece sob o centro do topo de uma caixa voltada para o west;
-Rotina para que se comece no centro do topo de uma caixa voltada para o west:
+Rotina para que se comece sob o meio do topo de uma caixa voltada para a direita;
+Rotina para que se comece no meio do topo de uma caixa voltada para a direita;
+Rotina para que se comece sob o centro do topo de uma caixa voltada para a direita;
+Rotina para que se comece no centro do topo de uma caixa voltada para a direita:
   Atribua a coordenada X deste centro desta caixa à coordenada X desta localização deste contexto.
   Atribua a coordenada Y1 desta caixa à coordenada Y desta localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
 Rotina para que se comece sob a direita de uma linha reta horizontal;
 Rotina para que se comece sob o lado direito de uma linha reta horizontal:
@@ -13019,103 +13030,103 @@ Rotina para que se comece sob o lado direito de uma linha reta horizontal:
 Rotina para que se comece sob uma localização:
   Atribua a localização à localização deste contexto.
 
-Rotina para que se comece sob uma localização voltada para o east:
+Rotina para que se comece sob uma localização voltada para a esquerda:
   Atribua a localização à localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob uma localização voltada para o north:
+Rotina para que se comece sob uma localização voltada para cima:
   Atribua a localização à localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob uma localização voltada para o south:
+Rotina para que se comece sob uma localização voltada para baixo:
   Atribua a localização à localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob uma localização voltada para o west:
+Rotina para que se comece sob uma localização voltada para a direita:
   Atribua a localização à localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
-Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para o east:
+Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para a esquerda:
   Atribua o canto superior esquerdo desta caixa à localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para o north:
+Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para cima:
   Atribua o canto superior esquerdo desta caixa à localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para o south:
+Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para baixo:
   Atribua o canto superior esquerdo desta caixa à localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para o west:
+Rotina para que se comece sob o canto superior esquerdo de uma caixa voltada para a direita:
   Atribua o canto superior esquerdo desta caixa à localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
 Rotina para que se comece sob o topo de uma linha reta vertical:
   Atribua à localização inicial desta linha reta vertical à localização deste contexto.
 
-Rotina para que se comece sob o canto superior direito de uma caixa voltada para o east:
+Rotina para que se comece sob o canto superior direito de uma caixa voltada para a esquerda:
   Atribua o canto superior direito desta caixa à localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece sob o canto superior direito de uma caixa voltada para o north:
+Rotina para que se comece sob o canto superior direito de uma caixa voltada para cima:
   Atribua o canto superior direito desta caixa à localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece sob o canto superior direito de uma caixa voltada para o south:
+Rotina para que se comece sob o canto superior direito de uma caixa voltada para baixo:
   Atribua o canto superior direito desta caixa à localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece sob o canto superior direito de uma caixa voltada para o west:
+Rotina para que se comece sob o canto superior direito de uma caixa voltada para a direita:
   Atribua o canto superior direito desta caixa à localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
-Rotina para que se comece no meio de uma caixa voltada para o east;
-Rotina para que se comece sob o meio de uma caixa voltada para o east;
-Rotina para que se mova para o meio de uma caixa voltada para o east;
-Rotina para que se mova para o meio de uma caixa e face east;
-Rotina para que se comece no centro de uma caixa voltada para o east;
-Rotina para que se comece sob o centro de uma caixa voltada para o east;
-Rotina para que se mova para o centro de uma caixa voltada para o east:
+Rotina para que se comece no meio de uma caixa voltada para a esquerda;
+Rotina para que se comece sob o meio de uma caixa voltada para a esquerda;
+Rotina para que se mova para o meio de uma caixa voltada para a esquerda;
+Rotina para que se mova para o meio de uma caixa e vire para direita;
+Rotina para que se comece no centro de uma caixa voltada para a esquerda;
+Rotina para que se comece sob o centro de uma caixa voltada para a esquerda;
+Rotina para que se mova para o centro de uma caixa voltada para a esquerda:
   Atribua o centro desta caixa à localização deste contexto.
-  Face east.
+  Vire para direita.
 
-Rotina para que se comece no meio de uma caixa voltada para o north;
-Rotina para que se comece sob o meio de uma caixa voltada para o north;
-Rotina para que se mova para o meio de uma caixa voltada para o north;
+Rotina para que se comece no meio de uma caixa voltada para cima;
+Rotina para que se comece sob o meio de uma caixa voltada para cima;
+Rotina para que se mova para o meio de uma caixa voltada para cima;
 Rotina para que se mova para o meio de uma caixa e face north;
-Rotina para que se comece no centro de uma caixa voltada para o north;
-Rotina para que se comece sob o centro de uma caixa voltada para o north;
-Rotina para que se mova para o centro de uma caixa voltada para o north:
+Rotina para que se comece no centro de uma caixa voltada para cima;
+Rotina para que se comece sob o centro de uma caixa voltada para cima;
+Rotina para que se mova para o centro de uma caixa voltada para cima:
   Atribua o centro desta caixa à localização deste contexto.
   Vire para cima.
 
-Rotina para que se comece no meio de uma caixa voltada para o north menos uns pontos osmosianos;
-Rotina para que se comece no centro de uma caixa voltada para o north menos uns pontos osmosianos:
+Rotina para que se comece no meio de uma caixa voltada para cima menos uns pontos osmosianos;
+Rotina para que se comece no centro de uma caixa voltada para cima menos uns pontos osmosianos:
   Atribua o centro desta caixa à localização deste contexto.
   Vire para cima.
   Vire para a esquerda o pontos osmosianos.
 
-Rotina para que se comece no meio de uma caixa voltada para o south;
-Rotina para que se comece sob o meio de uma caixa voltada para o south;
-Rotina para que se mova para o meio de uma caixa voltada para o south;
+Rotina para que se comece no meio de uma caixa voltada para baixo;
+Rotina para que se comece sob o meio de uma caixa voltada para baixo;
+Rotina para que se mova para o meio de uma caixa voltada para baixo;
 Rotina para que se mova para o meio de uma caixa e vire para baixo;
-Rotina para que se comece no centro de uma caixa voltada para o south;
-Rotina para que se comece sob o centro de uma caixa voltada para o south;
-Rotina para que se mova para o centro de uma caixa voltada para o south;
+Rotina para que se comece no centro de uma caixa voltada para baixo;
+Rotina para que se comece sob o centro de uma caixa voltada para baixo;
+Rotina para que se mova para o centro de uma caixa voltada para baixo;
 Rotina para que se mova para o centro de uma caixa e vire para baixo:
   Atribua o centro desta caixa à localização deste contexto.
   Vire para baixo.
 
-Rotina para que se comece no meio de uma caixa voltada para o west;
-Rotina para que se comece sob o meio de uma caixa voltada para o west;
-Rotina para que se mova para o meio de uma caixa voltada para o west;
-Rotina para que se mova para o meio de uma caixa e face west;
-Rotina para que se comece no centro de uma caixa voltada para o west;
-Rotina para que se comece sob o centro de uma caixa voltada para o west;
-Rotina para que se mova para o centro de uma caixa voltada para o west:
+Rotina para que se comece no meio de uma caixa voltada para a direita;
+Rotina para que se comece sob o meio de uma caixa voltada para a direita;
+Rotina para que se mova para o meio de uma caixa voltada para a direita;
+Rotina para que se mova para o meio de uma caixa e vire para esquerda;
+Rotina para que se comece no centro de uma caixa voltada para a direita;
+Rotina para que se comece sob o centro de uma caixa voltada para a direita;
+Rotina para que se mova para o centro de uma caixa voltada para a direita:
   Atribua o centro desta caixa à localização deste contexto.
-  Face west.
+  Vire para esquerda.
 
 Rotina para que se comece um processo usando um endereço completo:
   \ deve ser chamado com uma variávelglobal
@@ -13236,7 +13247,7 @@ Rotina para que se inicialize os componentes:
   Inicialize a tela.
   Inicialize a janela do programa.
   Inicialize as fontes.
-  Inicialize os cursors.
+  Inicialize os cursores.
   Inicialize o mouse.
   Inicialize os contextos de dispositivo.
   Inicialize o contexto.
@@ -14040,10 +14051,10 @@ Rotina para que se atribua uma fonte para uma segunda fonte:
   Atribua o nome desta fonte ao nome desta segunda fonte.
   Atribua a altura desta fonte à altura desta segunda fonte.
 
-Função para que se atribua a adjusted altura duma fonte para uma altura:
+Função para que se atribua a altura ajustada duma fonte para uma altura:
   Atribua a altura desta fonte vezes 3/4 à altura.
 
-Rotina para que se atribua o actual data de uma fonte para um trecho:
+Rotina para que se atribua os dados de uma fonte para um trecho:
   \ só funciona com fontes true tipo e open tipo
   Crie o número da fonte desse contexto de dispositivo de memória usando a fonte.
   Chame a função "GetFontData" da biblioteca "gdi32.dll" com
@@ -14103,7 +14114,7 @@ Rotina para que se mova um percorredor (strings com aspas):
   Se o conteúdo deste caractere inicial deste segmento final deste percorredor não for as aspas duplas, retorne.
   Reitere.
 
-Rotina para que se mova um percorredor (spell checking rules):
+Rotina para que se mova um percorredor (regras de verificação ortográfica):
   Ignore os bytes não-alfanuméricos no segmento final deste percorredor. \ pula o #
   Posicione o segmento inicial deste percorredor sobre o segmento final deste percorredor.
   Itere.
@@ -15106,51 +15117,51 @@ Rotina para que se pinte um byte:
   Se o byte for o 'ä' minúsculo, pinte o 'ä' minúsculo.
   Se o byte for o 'à' minúsculo, pinte o 'à' minúsculo.
   Se o byte for o 'ã' minúsculo, pinte o 'ã' minúsculo.
-  Se o byte for o b minúsculo, pinte o b minúsculo.
-  Se o byte for o c minúsculo, pinte o c minúsculo.
-  Se o byte for o cê cedilha minúsculo, pinte o little-c-cedilla caractere.
-  Se o byte for o d minúsculo, pinte o d minúsculo.
-  Se o byte for o 'e' minúsculo, pinte o little-e caractere.
-  Se o byte for o little-e-acute byte, pinte o little-e-acute caractere.
-  Se o byte for o ê minúsculo, pinte o little-e-circumflex caractere.
-  Se o byte for o ë minúsculo, pinte o little-e-diaeresis caractere.
-  Se o byte for o è minúsculo, pinte o little-e-grave caractere.
-  Se o byte for o f minúsculo, pinte o f minúsculo.
-  Se o byte for o g minúsculo, pinte o g minúsculo.
-  Se o byte for o h minúsculo, pinte o h minúsculo.
-  Se o byte for o i minúsculo, pinte o i minúsculo.
-  Se o byte for o í minúsculo, pinte o little-i-acute caractere.
-  Se o byte for o î minúsculo, pinte o little-i-circumflex caractere.
-  Se o byte for o ï minúsculo , pinte o little-i-diaeresis caractere.
-  Se o byte for o ì minúsculo, pinte o little-i-grave caractere.
-  Se o byte for o j minúsculo, pinte o j minúsculo.
-  Se o byte for o k minúsculo, pinte o k minúsculo.
-  Se o byte for o l minúsculo, pinte o l minúsculo.
-  Se o byte for o m minúsculo, pinte o m minúsculo.
-  Se o byte for o n minúsculo, pinte o n minúsculo.
-  Se o byte for o ñ minúsculo , pinte o little-n-acento til.
+  Se o byte for o  b  minúsculo, pinte o b minúsculo.
+  Se o byte for o  c  minúsculo, pinte o c minúsculo.
+  Se o byte for o cê cedilha minúsculo, pinte o cê cedilha minúsculo.
+  Se o byte for o  d  minúsculo, pinte o d minúsculo.
+  Se o byte for o 'e' minúsculo, pinte o 'e' minúsculo.
+  Se o byte for o 'é' minúsculo, pinte o 'é' minúsculo.
+  Se o byte for o  ê  minúsculo, pinte o ê minúsculo.
+  Se o byte for o  ë  minúsculo, pinte o ë minúsculo.
+  Se o byte for o  è  minúsculo, pinte o è minúsculo.
+  Se o byte for o  f  minúsculo, pinte o f minúsculo.
+  Se o byte for o  g  minúsculo, pinte o g minúsculo.
+  Se o byte for o  h  minúsculo, pinte o h minúsculo.
+  Se o byte for o  i  minúsculo, pinte o i minúsculo.
+  Se o byte for o  í  minúsculo, pinte o í minúsculo.
+  Se o byte for o  î  minúsculo, pinte o î minúsculo.
+  Se o byte for o  ï  minúsculo, pinte o ï minúsculo.
+  Se o byte for o  ì  minúsculo, pinte o ì minúsculo.
+  Se o byte for o  j  minúsculo, pinte o j minúsculo.
+  Se o byte for o  k  minúsculo, pinte o k minúsculo.
+  Se o byte for o  l  minúsculo, pinte o l minúsculo.
+  Se o byte for o  m  minúsculo, pinte o m minúsculo.
+  Se o byte for o  n  minúsculo, pinte o n minúsculo.
+  Se o byte for o  ñ  minúsculo, pinte o ñ minúsculo.
   Se o byte for o 'o' minúsculo, pinte o 'o' minúsculo.
-  Se o byte for o ó minúsculo , pinte o little-o-acute caractere.
-  Se o byte for o ô minúsculo , pinte o little-o-circumflex caractere.
-  Se o byte for o ö minúsculo , pinte o little-o-diaeresis caractere.
-  Se o byte for o ò minúsculo , pinte o little-o-grave caractere.
-  Se o byte for o õ minúsculo , pinte o little-o-acento til.
-  Se o byte for o p minúsculo, pinte o p minúsculo.
-  Se o byte for o q minúsculo, pinte o q minúsculo.
-  Se o byte for o r minúsculo, pinte o r minúsculo.
-  Se o byte for o s minúsculo, pinte o s minúsculo.
-  Se o byte for o t minúsculo, pinte o t minúsculo.
-  Se o byte for o u minúsculo, pinte o u minúsculo.
-  Se o byte for o ú minúsculo , pinte o little-u-acute caractere.
-  Se o byte for o û minúsculo, pinte o little-u-circumflex caractere.
-  Se o byte for o ü minúsculo, pinte o little-u-diaeresis caractere.
-  Se o byte for o ù minúsculo , pinte o little-u-grave caractere.
-  Se o byte for o v minúsculo, pinte o v minúsculo.
-  Se o byte for o w minúsculo, pinte o w minúsculo.
-  Se o byte for o x minúsculo, pinte o x minúsculo.
-  Se o byte for o y minúsculo, pinte o y minúsculo.
-  Se o byte for o ý minúsculo, pinte o little-y-acute caractere.
-  Se o byte for o z minúsculo, pinte o z minúsculo.
+  Se o byte for o  ó  minúsculo, pinte o ó minúsculo.
+  Se o byte for o  ô  minúsculo, pinte o ô minúsculo.
+  Se o byte for o  ö  minúsculo, pinte o ö minúsculo.
+  Se o byte for o  ò  minúsculo, pinte o ò minúsculo.
+  Se o byte for o  õ  minúsculo, pinte o õ minúsculo.
+  Se o byte for o  p  minúsculo, pinte o p minúsculo.
+  Se o byte for o  q  minúsculo, pinte o q minúsculo.
+  Se o byte for o  r  minúsculo, pinte o r minúsculo.
+  Se o byte for o  s  minúsculo, pinte o s minúsculo.
+  Se o byte for o  t  minúsculo, pinte o t minúsculo.
+  Se o byte for o  u  minúsculo, pinte o u minúsculo.
+  Se o byte for o  ú  minúsculo, pinte o ú minúsculo.
+  Se o byte for o  û  minúsculo, pinte o û minúsculo.
+  Se o byte for o  ü  minúsculo, pinte o ü minúsculo.
+  Se o byte for o  ù  minúsculo, pinte o ù minúsculo.
+  Se o byte for o  v  minúsculo, pinte o v minúsculo.
+  Se o byte for o  w  minúsculo, pinte o w minúsculo.
+  Se o byte for o  x  minúsculo, pinte o x minúsculo.
+  Se o byte for o  y  minúsculo, pinte o y minúsculo.
+  Se o byte for o  ý  minúsculo, pinte o ý minúsculo.
+  Se o byte for o  z  minúsculo, pinte o z minúsculo.
   \números
   Se o byte for o número zero, pinte o número zero.
   Se o byte for o número hum, pinte o número hum.
@@ -16721,7 +16732,7 @@ Rotina para que se pinte o c minúsculo:
   Pinte 1 quadrado na diagonal.
   Restaure o contexto.
 
-Rotina para que se pinte o little-c-cedilla caractere:
+Rotina para que se pinte o cê cedilha minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -16773,7 +16784,7 @@ Rotina para que se pinte o d minúsculo:
   Pinte 1 quadrado na diagonal.
   Restaure o contexto.
 
-Rotina para que se pinte o little-e caractere:
+Rotina para que se pinte o 'e' minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -16793,7 +16804,7 @@ Rotina para que se pinte o little-e caractere:
   Pinte 2 quadrados.
   Restaure o contexto.
 
-Rotina para que se pinte o little-e-acute caractere:
+Rotina para que se pinte o 'é' minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -16823,7 +16834,7 @@ Rotina para que se pinte o little-e-acute caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-e-circumflex caractere:
+Rotina para que se pinte o ê minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -16854,7 +16865,7 @@ Rotina para que se pinte o little-e-circumflex caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-e-diaeresis caractere:
+Rotina para que se pinte o ë minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -16884,7 +16895,7 @@ Rotina para que se pinte o little-e-diaeresis caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-e-grave caractere:
+Rotina para que se pinte o è minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -16993,7 +17004,7 @@ Rotina para que se pinte o i minúsculo:
   Pinte 1/2 quadrado.
   Restaure o contexto.
 
-Rotina para que se pinte o little-i-acute caractere:
+Rotina para que se pinte o í minúsculo:
   Salve o contexto.
   Vire para a direita.
   Pinte 2 quadrados.
@@ -17020,7 +17031,7 @@ Rotina para que se pinte o little-i-acute caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-i-circumflex caractere:
+Rotina para que se pinte o î minúsculo:
   Salve o contexto.
   Vire para a direita.
   Pinte 2 quadrados.
@@ -17047,7 +17058,7 @@ Rotina para que se pinte o little-i-circumflex caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-i-diaeresis caractere:
+Rotina para que se pinte o ï minúsculo:
   Salve o contexto.
   Vire para a direita.
   Pinte 2 quadrados.
@@ -17074,7 +17085,7 @@ Rotina para que se pinte o little-i-diaeresis caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-i-grave caractere:
+Rotina para que se pinte o ì minúsculo:
   Salve o contexto.
   Vire para a direita.
   Pinte 2 quadrados.
@@ -17170,7 +17181,7 @@ Rotina para que se pinte o n minúsculo:
   Pinte 2 quadrados.
   Restaure o contexto.
 
-Rotina para que se pinte o little-n-acento til:
+Rotina para que se pinte o ñ minúsculo:
   Salve o contexto.
   Pinte 3 quadrados.
   Dê meia volta.
@@ -17217,7 +17228,7 @@ Rotina para que se pinte o 'o' minúsculo:
   Pinte 1 quadrado.
   Restaure o contexto.
 
-Rotina para que se pinte o little-o-acute caractere:
+Rotina para que se pinte o ó minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -17247,7 +17258,7 @@ Rotina para que se pinte o little-o-acute caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-o-circumflex caractere:
+Rotina para que se pinte o ô minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -17278,7 +17289,7 @@ Rotina para que se pinte o little-o-circumflex caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-o-diaeresis caractere:
+Rotina para que se pinte o ö minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -17308,7 +17319,7 @@ Rotina para que se pinte o little-o-diaeresis caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-o-grave caractere:
+Rotina para que se pinte o ò minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -17336,7 +17347,7 @@ Rotina para que se pinte o little-o-grave caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-o-acento til:
+Rotina para que se pinte o õ minúsculo:
   Salve o contexto.
   Vire para a direita.
   Ande 2 quadrados.
@@ -17475,7 +17486,7 @@ Rotina para que se pinte o u minúsculo:
   Pinte 3 quadrados.
   Restaure o contexto.
 
-Rotina para que se pinte o little-u-acute caractere:
+Rotina para que se pinte o ú minúsculo:
   Salve o contexto.
   Ande 3 quadrados.
   Dê meia volta.
@@ -17500,7 +17511,7 @@ Rotina para que se pinte o little-u-acute caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-u-circumflex caractere:
+Rotina para que se pinte o û minúsculo:
   Salve o contexto.
   Ande 3 quadrados.
   Dê meia volta.
@@ -17526,7 +17537,7 @@ Rotina para que se pinte o little-u-circumflex caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-u-diaeresis caractere:
+Rotina para que se pinte o ü minúsculo:
   Salve o contexto.
   Ande 3 quadrados.
   Dê meia volta.
@@ -17551,7 +17562,7 @@ Rotina para que se pinte o little-u-diaeresis caractere:
   \ fim do acento
   Restaure o contexto.
 
-Rotina para que se pinte o little-u-grave caractere:
+Rotina para que se pinte o ù minúsculo:
   Salve o contexto.
   Ande 3 quadrados.
   Dê meia volta.
@@ -17639,7 +17650,7 @@ Rotina para que se pinte o y minúsculo:
   Pinte 1 quadrados.
   Restaure o contexto.
 
-Rotina para que se pinte o little-y-acute caractere:
+Rotina para que se pinte o ý minúsculo:
   Salve o contexto.
   Ande 3 quadrados.
   Dê meia volta.
@@ -18448,7 +18459,7 @@ Rotina para que se escolha aleatoriamente uma localização no meio de uma fração 
   Atribua a coordenada mais o número à coordenada Y2 desta caixa.
   Escolha aleatoriamente a localização na caixa.
 
-Rotina para que se escolha aleatoriamente uma localização no topo half de uma caixa:
+Rotina para que se escolha aleatoriamente uma localização na metade superior de uma caixa:
   Preserve a caixa.
   Atribua a coordenada Y deste centro desta caixa à coordenada Y2 desta caixa.
   Escolha aleatoriamente a localização na caixa.
@@ -18873,7 +18884,7 @@ Rotina para que se transcreva uma string:
 Rotina para que se transcreva uma string sem passar pra próxima linha:
   Acrescente a string para os conteúdos atuais deste pdf state sem passar pra próxima linha.
 
-Rotina para que se transcreva o borda do pdf usando uma cor:
+Rotina para que se transcreva a borda do pdf usando uma cor:
   Se a cor for a cor da borda atual deste pdf state, retorne.
   Transcreva a cor sem passar pra próxima linha.
   Transcreva " RG".
@@ -18886,18 +18897,18 @@ Rotina para que se transcreva o preenchimento do pdf usando uma cor:
   Atribua a cor à cor de preenchimento atual deste pdf state.
 
 Rotina para que se transcreva setcolor usando uma cor denominada cor da borda e uma cor denominada cor de preenchimento:
-  Se a cor de preenchimento não estiver clear,
+  Se a cor de preenchimento não for transparente,
     Transcreva o preenchimento do pdf usando a cor de preenchimento.
-  Se a cor da borda não estiver clear,
-    Transcreva o borda do pdf usando a cor da borda.
+  Se a cor da borda não for transparente,
+    Transcreva a borda do pdf usando a cor da borda.
 
-Rotina para que se include uma fonte no current pdf:
+Rotina para que se inclua uma fonte no pdf atual:
   Encontre um objeto pdf usando o nome desta fonte e a catálogo de fontes deste pdf state.
   Se o objeto pdf não for inexistente, retorne.
   Crie uma definição da fonte usando a fonte.
   Converta a definição da fonte para pdf em units.
   \ stream
-  Atribua a actual data dessa fonte para um trecho.
+  Atribua os dados dessa fonte para um trecho.
   Converta o trecho para uma cifra hexadecimal.
   Adicione um objeto pdf denominado stream usando "font stream".
   Acrescente o número deste stream seguido de " 0 obj" para o stream.
@@ -18950,7 +18961,7 @@ Rotina para que se include uma fonte no current pdf:
   Atribua a definição da fonte à definição da fonte desta definition.
   Catalogue a definition usando o nome desta fonte e a catálogo de fontes deste pdf state.
 
-Rotina para que se include uma fonte em um objeto pdf:
+Rotina para que se inclua uma fonte em um objeto pdf:
   Se o objeto pdf for inexistente, retorne.
   Encontre uma fonte objeto pdf usando o nome desta fonte e a catálogo de fontes deste pdf state.
   Se a fonte objeto pdf for inexistente, retorne.
@@ -18968,7 +18979,7 @@ Rotina para que se encontre um objeto pdf usando um categoria:
     Se a categoria deste objeto pdf for a categoria, pare.
   Reitere.
 
-Rotina para que se end uma folha (modo pdf - finalização do conteúdo atual):
+Rotina para que se finalize uma folha (modo pdf - finalização do conteúdo atual):
   Atribua os conteúdos atuais deste pdf state para um objeto pdf denominado content objeto pdf.
   Atribua os data trecho deste content objeto pdf para um trecho.
   Limpe os data trecho deste content objeto pdf.
@@ -18980,7 +18991,7 @@ Rotina para que se end uma folha (modo pdf - finalização do conteúdo atual):
   Acrescente "endobj" para o content objeto pdf.
   Desative a sinalizador de páginas deste pdf state.
 
-Rotina para que se end uma folha (modo pdf - finalização da página atual - fontes):
+Rotina para que se finalize uma folha (modo pdf - finalização da página atual - fontes):
   Atribua a página atual deste pdf state para um objeto pdf denominado página.
   Se as textos de fonte desta página estiverem vazias, retorne.
   Acrescente "/Font <<" para a página sem passar pra próxima linha.
@@ -18994,7 +19005,7 @@ Rotina para que se end uma folha (modo pdf - finalização da página atual - fonte
   Reitere.
   Acrescente ">>" para a página.
 
-Rotina para que se end uma folha (modo pdf - finalização da página atual - recursos):
+Rotina para que se finalize uma folha (modo pdf - finalização da página atual - recursos):
   Atribua a página atual deste pdf state para um objeto pdf denominado página.
   Se as textos de imagem desta página estiverem vazias, retorne.
   Acrescente "/XObject <<" para a página sem passar pra próxima linha.
@@ -19008,20 +19019,20 @@ Rotina para que se end uma folha (modo pdf - finalização da página atual - recur
   Reitere.
   Acrescente ">>" para a página.
 
-Rotina para que se end uma folha (modo pdf - finalização da página atual):
+Rotina para que se finalize uma folha (modo pdf - finalização da página atual):
   Atribua a página atual deste pdf state para um objeto pdf denominada página.
   Acrescente "/Resources" para a página.
   Acrescente "<<" para a página.
   Acrescente "/ProcSet [/PDF /Text /ImageC]" para a página.
-  End a folha (modo pdf - finalização da página atual - fontes).
-  End a folha (modo pdf - finalização da página atual - recursos).
+  Finalize a folha (modo pdf - finalização da página atual - fontes).
+  Finalize a folha (modo pdf - finalização da página atual - recursos).
   Acrescente ">>" para a página. \ end resources
   Acrescente ">>" para a página. \ end página
   Acrescente "endobj" para a página.
 
-Rotina para que se end uma folha (modo pdf):
-  End a folha (modo pdf - finalização da página atual).
-  End a folha (modo pdf - finalização do conteúdo atual).
+Rotina para que se finalize uma folha (modo pdf):
+  Finalize a folha (modo pdf - finalização da página atual).
+  Finalize a folha (modo pdf - finalização do conteúdo atual).
 
 Rotina para que se acabe a impressão;
 Rotina para que se conclua a impressão;
@@ -19174,16 +19185,16 @@ Rotina para que se acabe de imprimir um pdf (deslocamento e inserção de objetos)
 Rotina para que se pinte uma string sob uma localização com uma cor e uma fonte (modo pdf):
   Se a string estiver em branco, retorne.
   Preserve a localização.
-  Include a fonte no current pdf.
-  Include a fonte na página atual deste pdf state.
+  Inclua a fonte no pdf atual.
+  Inclua a fonte na página atual deste pdf state.
   Encontre um objeto pdf denominado definition usando o nome desta fonte e a catálogo de fontes deste pdf state.
   Se o definition for inexistente, retorne. \ erro
   Crie uma definição da fonte usando a fonte e a string.
-  Transcreva o borda do pdf usando a cor.
+  Transcreva a borda do pdf usando a cor.
   Transcreva o preenchimento do pdf usando a cor.
   Transcreva "BT".
-  Transcreva "/" junto com o nome da fonte desta definition seguido de " " junto com a adjusted altura desta fonte seguido de " Tf".
-\ Adicione a adjusted altura desta fonte menos o valor de espaçamento desta definição da fonte para o a coordenada Y desta localização. \ Errado
+  Transcreva "/" junto com o nome da fonte desta definition seguido de " " junto com a altura ajustada desta fonte seguido de " Tf".
+\ Adicione a altura ajustada desta fonte menos o valor de espaçamento desta definição da fonte para o a coordenada Y desta localização. \ Errado
   Adicione o valor da ascensão desta definição da fonte para a coordenada Y desta localização. \ Certo. Necessário para a linha ficar em cima
   Transcreva a localização sem passar pra próxima linha.
   Transcreva "Td".
@@ -19225,7 +19236,7 @@ Rotina para que se pinte uma string sob uma localização com uma cor e uma fonte:
   Destrua o número da fonte desse contexto do dispositivo atual.
 
 Rotina para que se pinte uma caixa arredondada com uma cor da borda e uma cor de preenchimento (modo pdf):
-  Se a cor da borda e a cor de preenchimento são clear, retorne.
+  Se a cor da borda e a cor de preenchimento forem transparentes, retorne.
   Se o raio desta caixa arredondada for 0,
     Pinte a caixa arredondada tal como uma caixa com a cor da borda e a cor de preenchimento (modo pdf);
     Retorne.
@@ -19261,7 +19272,7 @@ Rotina para que se pinte uma caixa arredondada com uma cor da borda e uma cor de
   Preserve a caixa arredondada.
   Crie o hPen desse contexto do dispositivo atual usando a cor da borda.
   Crie o hBrush desse contexto do dispositivo atual usando a cor de preenchimento.
-  Se a cor da borda estiver clear, 
+  Se a cor da borda for transparente, 
     Adicione a quantidade de twips/pixel para o canto superior esquerdo desta caixa arredondada.
   Atribua o raio desta caixa arredondada vezes 2 para um diâmetro.
   Chame a função "RoundRect" da biblioteca "gdi32.dll" com
@@ -19287,7 +19298,7 @@ Rotina para que se pinte um polígono com uma cor denominada cor da borda e uma c
 
 Rotina para que se pinte um polígono com uma cor denominada cor da borda e uma cor denominada cor de preenchimento (modo pdf):
   Se o polígono for inexistente, retorne.
-  Se a cor da borda e a cor de preenchimento são clear, retorne.
+  Se a cor da borda e a cor de preenchimento forem transparentes, retorne.
   Transcreva setcolor usando a cor da borda e a cor de preenchimento.
   Obtenha um vértice desde os vértices deste polígono.
   Se o vértice for inexistente, retorne.
@@ -19402,7 +19413,7 @@ Rotina para que se pinte uma imagem:
   Restaure o contexto do dispositivo atual.
 
 Rotina para que se pinte uma linha reta com uma cor (modo pdf):
-  Se a cor estiver clear, retorne.
+  Se a cor for transparente, retorne.
   Transcreva setcolor usando a cor e a cor preta.
   Transcreva moveto usando a localização inicial desta linha reta.
   Transcreva lineto usando a localização final desta linha reta.
@@ -19474,7 +19485,7 @@ Rotina para que se pinte um gpBitmap sob uma localização (modo pdf):
   Transcreva "Q".
 
 Rotina para que se pinte uma elipse com uma cor denominada cor da borda e uma cor denominada cor de preenchimento (modo pdf):
-  Se a cor da borda e a cor de preenchimento são clear, retorne.
+  Se a cor da borda e a cor de preenchimento forem transparentes, retorne.
   Transcreva setcolor usando a cor da borda e a cor de preenchimento.
   Atribua a coordenada X1 desta elipse e a coordenada Y1 desta elipse para uma localização.
   Adicione o y-extent desta elipse dividido por 2 para a coordenada Y desta localização.
@@ -19492,7 +19503,7 @@ Rotina para que se pinte uma elipse com uma cor denominada cor da borda e uma co
   Preserve a elipse.
   Crie o hPen desse contexto do dispositivo atual usando a cor da borda.
   Crie o hBrush desse contexto do dispositivo atual usando a cor de preenchimento.
-  Se a cor da borda estiver clear, 
+  Se a cor da borda for transparente, 
     Adicione a quantidade de twips/pixel para o canto superior esquerdo desta elipse.
   Chame a função "Ellipse" da biblioteca "gdi32.dll" com
   \ Desenha uma elipse
@@ -19506,7 +19517,7 @@ Rotina para que se pinte uma elipse com uma cor denominada cor da borda e uma co
   Destrua o hPen desse contexto do dispositivo atual.
 
 Rotina para que se pinte uma caixa com uma cor denominada cor da borda e uma cor denominada cor de preenchimento (modo pdf):
-  Se a cor da borda e a cor de preenchimento são clear, retorne.
+  Se a cor da borda e a cor de preenchimento forem transparentes, retorne.
   Transcreva setcolor usando a cor da borda e a cor de preenchimento.
   Transcreva o canto inferior esquerdo desta caixa sem passar pra próxima linha.
   Transcreva o x-extent desta caixa sem passar pra próxima linha.
@@ -19521,7 +19532,7 @@ Rotina para que se pinte uma caixa com uma cor denominada cor da borda e uma cor
   Preserve a caixa.
   Crie o hPen desse contexto do dispositivo atual usando a cor da borda.
   Crie o hBrush desse contexto do dispositivo atual usando a cor de preenchimento.
-  Se a cor da borda estiver clear, 
+  Se a cor da borda for transparente, 
     Adicione a quantidade de twips/pixel para o canto superior esquerdo desta caixa.
   Chame a função "Rectangle" da biblioteca "gdi32.dll" com
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/wingdi/nf-wingdi-rectangle
@@ -19565,32 +19576,32 @@ Rotina para que se converta uma string para uma string formatada: \ para produçã
   Reitere.
   Acrescente ")" para a string formatada.
 
-Rotina para que se converta uma string e um actual definição da fonte e um original definição da fonte Para um trecho por pdf output:
+Rotina para que se converta uma string e um actual definição da fonte e um original definição da fonte para um trecho por pdf output:
   Limpe o trecho.
-  Atribua 0 para um current byte#.
+  Atribua 0 para um byte# denominado byte# atual.
   Lance um subtexto sobre o primeiro caractere dessa string.
   Itere.
     Se o caractere inicial deste subtexto for maior do que o caractere final desta string, pare.
     Se o caractere final deste subtexto é o caractere final desta string, pare.
-    Obtenha um current largura usando o current byte# e as larguras de fonte desta actual definição da fonte.
+    Obtenha um current largura usando o byte# atual e as larguras de fonte desta actual definição da fonte.
     Obtenha um original largura usando o conteúdo deste caractere final deste subtexto e a larguras de fonte desta original definição da fonte.
     Atribua o original largura menos o current largura para um offset.
     Se o offset for 0,
       Adicione 1 para o caractere final deste subtexto;
-      Adicione 1 para o current byte#; 
+      Adicione 1 para o byte# atual; 
       Reitere.
     Converta o subtexto para uma string formatada.
     Acrescente a string formatada seguido de " " junto com o offset seguido de " " para o trecho.
     Atribua o caractere final deste subtexto mais 1 ao caractere final deste subtexto.
     Atribua o caractere final deste subtexto ao caractere inicial deste subtexto.
-    Adicione 1 para o current byte#.
+    Adicione 1 para o byte# atual.
   Reitere.
   Se o caractere inicial deste subtexto for maior do que o caractere final desta string, retorne.
   Converta o subtexto para uma segunda string formatada.
   Acrescente a segunda string formatada para o trecho.
 
 Rotina para que se converta um número para pdf em units usando um número denominado tamanho UPM e uma fonte:
-  Multiplique o número pelo tamanho UPM / a adjusted altura desta fonte.
+  Multiplique o número pelo tamanho UPM / a altura ajustada desta fonte.
   Multiplique o número por 1000 / o tamanho UPM.
 
 Rotina para que se converta um gpBitmap para um trecho (modo pdf):
@@ -19826,9 +19837,9 @@ Rotina para que se adicione um objeto pdf usando um categoria:
 
 Rotina para que se finalize a gravação dos dados de uma folha;
 Rotina para que se salve as alterações pendentes em uma folha;
-Rotina para que se end uma folha:
+Rotina para que se finalize uma folha:
   Se o sinalizador de documentos deste pdf state estiver ativo,
-    End a folha (modo pdf);
+    Finalize a folha (modo pdf);
     Retorne.
   Chame a função "EndPage" da biblioteca "gdi32.dll" com
   \ Notifica o dispositivo que o aplicativo terminou a gravação em uma página.
@@ -20651,7 +20662,7 @@ Rotina para que se escureça uma cor um percentual:
   Atribua a luminosidade desta cor menos o percentual à luminosidade desta cor.
   Delimite a luminosidade desta cor para 0 e 1000.
 
-Rotina para que se escureça a current cor aproximadamente uns percentual:
+Rotina para que se escureça a cor atual aproximadamente uns percentual:
   Escureça a cor deste contexto pelo percentual.
 
 Rotina para que se escolha aleatoriamente uma cor vibrante:
