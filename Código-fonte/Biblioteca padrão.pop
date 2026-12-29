@@ -8461,6 +8461,7 @@ Rotina para que se obtenha um item desde um endereço completo:
 Rotina para que se obtenha um item desde um endereço completo (pela primeira vez):
   Limpe o erro do fluxo de entrada/saída.
   Preserve o endereço completo.
+  Atribua o endereço completo ao endereço da pasta deste item. \ NOVO. VERIFICAR POSSÍVEIS IMPACTOS
   Acrescente "*.*" para o endereço completo.
   Anexe o caractere NULL após o endereço completo.
   Limpe a categoria deste item.
