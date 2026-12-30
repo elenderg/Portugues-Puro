@@ -1,6 +1,10 @@
+A string de exemplo é uma string igual a "The quick brown fox jumps over the lazy dog.".
+
 Rotina para que se execute o programa:
   Defina "console" como o tipo da aplicação.
   Teste as propriedades dos subtextos.
+  Percorra o subtexto de exemplo.
+  Mostre o endereço da string.
   Feche o programa.
 
 Rotina para que se teste as propriedades dos subtextos:
@@ -12,3 +16,26 @@ Rotina para que se teste as propriedades dos subtextos:
   Escreva o subtexto junto com o texto CRLF para StdOut.
   Escreva a cópia da string original deste percorredor junto com o texto CRLF para StdOut.
   Escreva o segmento final deste percorredor junto com o texto CRLF para StdOut.
+
+Rotina para que percorra o subtexto de exemplo:
+  Lance um subtexto sobre a string de exemplo.
+  Lance um percorredor sobre o subtexto.
+  Adicione 1 para um contador.
+  Itere.
+    Se o segmento final deste percorredor estiver em branco, 
+      Escreva "Fim do laço." junto com o texto CRLF para StdOut;
+      Pare.
+    Escreva "Iteração nº " junto com o contador junto com ":" junto com o texto CRLF para StdOut.
+    Incremente o contador.
+    Escreva "Segmento inicial: " junto com o segmento inicial deste percorredor junto com o texto CRLF para StdOut.
+    Escreva "Segmento final: " junto com o segmento final deste percorredor junto com o texto CRLF para StdOut.
+    Avance o percorredor até encontrar o próximo espaço.
+  Reitere.
+
+Rotina para que se mostre o endereço da string:
+  \Limpe uma string.
+  Atribua "João" para uma string.
+  Atribua a string para uma segunda string.
+  Escreva "Caractere inicial: " junto com o endereçamento deste caractere inicial desta string junto com o texto CRLF para StdOut.
+  Escreva "Caractere final: " junto com o endereçamento deste caractere final desta string junto com o texto CRLF para StdOut.Escreva "Caractere inicial: " junto com o endereçamento deste caractere inicial desta segunda string junto com o texto CRLF para StdOut.
+  Escreva "Caractere final: " junto com o endereçamento deste caractere final desta segunda string junto com o texto CRLF para StdOut.
