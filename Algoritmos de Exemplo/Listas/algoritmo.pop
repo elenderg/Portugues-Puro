@@ -1,0 +1,16 @@
+Rotina para que se execute o programa:
+  Defina "console" como o tipo da aplicação.
+  Aloque memória para a lista de nomes.
+  Aloque memória para a lista de strings desta lista de nomes.
+  Atribua "João" para o nome desta lista de strings desta lista de nomes.
+  Escreva "Nome: " junto com o nome desta lista de strings desta lista de nomes para Stdout.
+  Destrua a lista de nomes.
+  Destrua a lista de nomes.
+  Feche o programa.
+
+Uma lista aninhada é uma lista com
+  Uma lista de strings.
+
+Uma lista de strings é uma lista com uma string denominada nome.
+
+A lista de nomes é uma lista aninhada.
