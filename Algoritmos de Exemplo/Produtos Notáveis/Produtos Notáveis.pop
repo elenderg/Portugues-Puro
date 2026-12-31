@@ -1,21 +1,8 @@
-Um termo é um número.
-Um resultado final é um número.
-
-O primeiro termo é um termo.
-O segundo termo é um termo.
-O resultado final é um resultado final.
-O quadrado do primeiro é um número.
-O dobro do primeiro é um número.
-O dobro dos dois termos é um número.
-O quadrado do segundo é um número.
-A soma dos primeiros termos é um número.
-
-
 Rotina para que se execute o programa:
-  Atribua 9 para o primeiro termo.
-  Atribua 5 para o segundo termo.
-  Atribua 0 para o resultado final.
-  Efetue o cálculo de produtos notáveis (soma de dois termos) usando o primeiro termo e o segundo termo retornando o resultado final.
+  Defina "console" como o tipo da aplicação.
+  Atribua 9 para um número denominado primeiro termo.
+  Atribua 5 para um número denominado segundo termo.
+  Efetue o cálculo de produtos notáveis (soma de dois termos) usando o primeiro termo e o segundo termo retornando um número denominado resultado final.Apresente o resultado final.
   Feche o programa.
 
 Rotina para que se efetue o cálculo de produtos notáveis (soma de dois termos) 
@@ -24,13 +11,15 @@ Rotina para que se efetue o cálculo de produtos notáveis (soma de dois termos)
     um número denominado segundo termo
   retornando
     um número denominado resultado final:
+  Escreva "(" junto com o primeiro termo junto com " + " junto com o segundo termo junto com ")² = " junto com a quebra de linha para StdOut.
+  Escreva o primeiro termo junto com "² + 2×(" junto com o primeiro termo junto com "×" junto com o segundo termo junto com ") + " junto com o segundo termo junto com "² = " junto com a quebra de linha para StdOut.
   Calcule o quadrado desse primeiro termo e armazene o resultado em um número denominado quadrado do primeiro.
   Calcule o dobro desse primeiro termo e armazene o resultado em um número denominado dobro do primeiro.
   Multiplique o dobro do primeiro pelo segundo termo e armazene o resultado em um número denominado dobro dos dois termos.
   Calcule o quadrado desse segundo termo e armazene o resultado em um número denominado quadrado do segundo.
   Some o quadrado do primeiro com o dobro dos dois termos e armazene o resultado em um número denominado soma dos primeiros termos.
   Some a soma dos primeiros termos com o quadrado do segundo e armazene o resultado no resultado final.
-  Apresente o resultado final.
+  Escreva o quadrado do primeiro junto com " + " junto com o dobro dos dois termos junto com " + " junto com o quadrado do segundo junto com " = " junto com a quebra de linha para StdOut.
 
 Rotina para que se calcule o quadrado de um número e armazene o resultado em um segundo número:
   Preserve o número.
@@ -54,5 +43,5 @@ Rotina para que se some um número com um segundo número e armazene o resultado e
   Adicione o número para o segundo número.
   Atribua o segundo número ao terceiro número.
 
-Rotina para que se apresente o resultado final:
-  Escreva o resultado final junto com o texto CRLF para STDOUT.
+Rotina para que se apresente um número denominado resultado final:
+  Escreva o resultado final para STDOUT.
