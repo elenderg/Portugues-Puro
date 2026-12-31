@@ -14,3 +14,11 @@ Uma lista aninhada é uma lista com
 Uma lista de strings é uma lista com uma string denominada nome.
 
 A lista de nomes é uma lista aninhada.
+
+Uma pessoa é uma lista com
+  Um nome,
+  Um endereço,
+  Um byte denominado gênero e 
+  Um cônjuge (referência).
+
+Um cônjuge é uma pessoa.
