@@ -10374,7 +10374,7 @@ Rotina para que se localize uma localização usando um par de números:
   Inverta o sinal desse par de números.
   Mova a localização usando o par de números.
 
-Rotina para que se lock um gpBitmap usando um BitmapData (espaço de cor RGB de 24 bits):
+Rotina para que se bloqueie um gpBitmap usando um BitmapData (espaço de cor RGB de 24 bits):
   Atribua o GpRect deste gpBitmap para um GpRect.
   Chame a função "GdipBitmapLockBits" da biblioteca "gdiplus.dll" com
   \ Bloqueia uma parte retangular dum bitmap e fornece um buffer temporário que você pode usar para ler ou gravar dados de pixel em um formato especificado.
@@ -19617,7 +19617,7 @@ Rotina para que se converta um número para pdf em units usando um número denomin
 Rotina para que se converta um gpBitmap para um trecho (modo pdf):
   Limpe o trecho.
   Se o gpBitmap for inexistente, retorne.
-  Lock o gpBitmap usando um BitmapData (espaço de cor RGB de 24 bits).
+  Bloqueie o gpBitmap usando um BitmapData (espaço de cor RGB de 24 bits).
   Atribua 1 para um número da linha.
   Atribua 1 para um número de coluna.
   Itere.
