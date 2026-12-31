@@ -5410,12 +5410,12 @@ Função para que se determine se um byte está entre um número e um segundo número
 
 Função para que se determine se um byte está em uma string:
   Preserve o byte.
-  Lowercase o byte.
+  Torne minúsculo o byte.
   Lance um subtexto sobre a string.
   Itere.
     Se o subtexto estiver em branco, diga não.
     Atribua o conteúdo deste caractere inicial deste subtexto para um segundo byte.
-    Lowercase o segundo byte.
+    Torne minúsculo o segundo byte.
     Se o segundo byte for o byte, diga sim.
     Adicione 1 para o caractere inicial deste subtexto.
   Reitere.
@@ -5463,9 +5463,9 @@ Função para que se determine se um byte é imprimível:
 Função para que se determine se um byte é uma string:
   Se a quantidade de caracteres desta string não for 1, diga não.
   Preserve o byte.
-  Lowercase o byte.
+  Torne minúsculo o byte.
   Atribua o conteúdo deste caractere inicial desta string para um segundo byte.
-  Lowercase o segundo byte.
+  Torne minúsculo o segundo byte.
   Se o byte for o segundo byte, diga sim.
   Diga não.
 
@@ -8230,7 +8230,7 @@ Rotina para que se obtenha um recipiente# usando uma string e um catálogo:
   Lance um subtexto sobre a string.
   Itere.
     Atribua o conteúdo deste caractere inicial deste subtexto para um byte.
-    Lowercase o byte.
+    Torne minúsculo o byte.
     Atribua o recipiente# para um número.
     Desloque o recipiente# 5 bits para a esquerda.
     Adicione o número para o recipiente#.
@@ -8308,7 +8308,7 @@ Rotina para que se obtenha uma descrição de dispositivo por um endereço completo
   Obtenha um nome da unidade de disco pelo endereço completo.
   Se o nome da unidade de disco não estiver em branco, 
     Atribua o nome da unidade de disco para a descrição de dispositivo.
-  \Lowercase a descrição de dispositivo. -> aqui põe em minúsculas o path
+  \Torne minúsculo a descrição de dispositivo. -> aqui põe em minúsculas o path
 
 Rotina para que se calcule um valor da diferença entre um par de números e um segundo par de números:
   Atribua o par de números à valor da diferença.
@@ -9461,11 +9461,12 @@ Rotina para que se ajuste o recuo interno usando uma caixa de texto:
   Enquadre a seleção atual na caixa de texto.
   Selecione o texto na caixa de texto.
 
+Rotina para que se execute torne minúsculo usando uma caixa de texto;
 Rotina para que se execute lowercase usando uma caixa de texto:
   Se a caixa de texto for inexistente, retorne.
   Se nada estiver selecionado na caixa de texto, retorne.
   Relembre a caixa de texto com "case".
-  Lowercase qualquer trecho selecionado na caixa de texto.
+  Torne minúsculo qualquer trecho selecionado na caixa de texto.
   Selecione o texto na caixa de texto.
 
 Rotina para que se ajuste o recuo externo usando uma caixa de texto:
@@ -9617,7 +9618,7 @@ Rotina para que se crie uma figura geométrica usando uma string e uma localizaçã
   Crie a figura geométrica.
   Acrescente a figura geométrica para as figuras geométricas.
   Preserve a string.
-  Lowercase a string.
+  Torne minúscula a string.
   Lance um subtexto sobre a string.
   Itere.
     Ignore os caracteres ignoráveis no início no subtexto.
@@ -9960,7 +9961,7 @@ Rotina para que se inicialize o módulo:
   Solicitando a quantidade de caracteres.
   Atribua o caractere inicial deste endereço completo deste módulo mais a quantidade de caracteres menos 1 ao caractere final deste endereço completo deste módulo.
   Se o endereço completo deste módulo começa com "\\?\", remova os caracteres iniciais desde o endereço completo deste módulo usando 4.
-  Lowercase o endereço completo deste módulo.
+  Torne minúsculo o endereço completo deste módulo.
   Anexe o caractere NULL após o endereço completo deste módulo.
   Extraia o nome deste módulo desde o endereço completo deste módulo.
   Anexe o caractere NULL após o nome deste módulo.
@@ -10385,6 +10386,7 @@ Rotina para que se lock um gpBitmap usando um BitmapData (espaço de cor RGB de 2
    e 137224 [format = PixelFormat24bppRGB]
    e o endereçamento deste BitmapData. [lockedBitmapData]
 
+Rotina para que se torne minúsculo qualquer trecho selecionado em uma caixa de texto;
 Rotina para que se lowercase qualquer trecho selecionado em uma caixa de texto:
   Se a caixa de texto for inexistente, retorne.
   Itere.
@@ -10392,20 +10394,23 @@ Rotina para que se lowercase qualquer trecho selecionado em uma caixa de texto:
     Se a linha de texto for inexistente, retorne.
     Se a linha de texto na caixa de texto não estiver selecionado, reitere.
     Lance um subtexto sobre qualquer trecho selecionado na linha de texto em a caixa de texto.
-    Lowercase o subtexto.
+    Torne minúsculo o subtexto.
   Reitere.
 
 Rotina para que se altere a grafia de um byte para letras minúsculas;
 Rotina para que se mude a grafia de um byte para letras minúsculas;
+Rotina para que se torne minúscula um byte;
+Rotina para que se torne minúsculo um byte;
 Rotina para que se lowercase um byte:
   \Para letras não acentuadas basta que se
   \adicione 32 para cada letra entre "A" and "Z" da string.
   Substitua o byte usando o tabela de caracteres minúsculos ASCII .
 
+Rotina para que se torne minúsculo o caractere depois de um índice e atribua ele para uma string;
 Rotina para que se lowercase o caractere depois de um índice e atribua it para uma string:
   Se o índice for inexistente, retorne.
   Atribua o conteúdo deste índice à string.
-  Lowercase a string.
+  Torne minúscula a string.
 
 Rotina para que se altere a grafia de uma string para letras minúsculas;
 Rotina para que se mude a grafia de uma string para letras minúsculas;
@@ -10413,20 +10418,24 @@ Rotina para que se coloque a grafia de uma string em letras minúsculas;
 Rotina para que se diminua a grafia de uma string;
 Rotina para que se reduza a grafia de uma string;
 Rotina para que se rebaixe a grafia de uma string;
+Rotina para que se torne minúscula uma string;
+Rotina para que se torne minúsculo uma string;
 Rotina para que se lowercase uma string:
   Lance um subtexto sobre a string.
   Itere.
     Se o subtexto estiver em branco, retorne.
-    Lowercase o conteúdo deste caractere inicial deste subtexto.
+    Torne minúsculo o conteúdo deste caractere inicial deste subtexto.
     Adicione 1 para o caractere inicial deste subtexto.
   Reitere.
 
+Rotina para que se torne minúsculo uma caixa de texto;
+Rotina para que se torne minúscula uma caixa de texto;
 Rotina para que se lowercase uma caixa de texto:
   Se a caixa de texto for inexistente, retorne.
   Itere.
     Obtenha uma linha de texto desde as linhas de texto desta caixa de texto.
     Se a linha de texto for inexistente, pare.
-    Lowercase a string desta linha de texto.
+    Torne minúscula a string desta linha de texto.
   Reitere.
   Selecione o texto na caixa de texto.
 
