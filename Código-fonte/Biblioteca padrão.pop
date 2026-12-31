@@ -285,7 +285,7 @@ Um atributo de arquivo é um número.
 Um alinhamento é uma string [centro, esquerda ou direita].
 Uma quantia é um número.
 Uma âncora é um posicionamento.
-Uma máscara de conjunção lógica é uma mask.
+Uma máscara de conjunção lógica é uma máscara.
 Um ângulo é [composto de] uns graus. [cujos valores variam ente 0 e 3599]
 Um status de erro é um número.
 Um bipe é um número.
@@ -484,7 +484,7 @@ Uma linha reta vertical é uma linha reta.
 Uma linha reta horizontal é uma linha reta.
 
 Uma margem é um número.
-Um mask é um texto hexadecimal.
+Uma máscara é um texto hexadecimal.
 Um offset é um número.
 Um deslocamento de coordenadas é um par de números.
 Uma operação é uma string.
@@ -1485,7 +1485,7 @@ Uma cifra binária é um byte. \ somente são válidos os 4 bits de ordem inferior. 
 Uma cifra hexadecimal é uma string. \ Exemplo: $0010A0… O cifrão serve para indicar ao compilador que se trata de um valor hexadecimal.
  \Em outras linguagens costuma-se usar um # (como no css #a1b2e3; ou um 0x, por exemplo 0xA1B2FF…
 Uma response string é um trecho.
-Uma máscara de disjunção exclusiva é uma mask.
+Uma máscara de disjunção exclusiva é uma máscara.
 
 [VARIÁVEIS GLOBAIS]
 O gpToken é um gpToken.
@@ -7913,7 +7913,7 @@ Rotina para que se encontre próximo usando uma caixa de texto e um sinalizador (
   Converta a âncora posicionamento absoluto para a âncora desta seleção desta caixa de texto usando a caixa de texto.
   Converta o cursor de texto posicionamento absoluto para o cursor de texto desta seleção desta caixa de texto usando a caixa de texto.
 
-Rotina para que se encontre o próximo misspelling usando uma linha de texto e uma caixa de texto e um sinalizador:
+Rotina para que se encontre o próximo erro ortográfico usando uma linha de texto e uma caixa de texto e um sinalizador:
   Desative o sinalizador.
   Se a caixa de texto for inexistente, retorne.
   Se a linha de texto for inexistente, retorne.
@@ -7932,7 +7932,7 @@ Rotina para que se encontre o próximo misspelling usando uma linha de texto e um
   Atribua o caractere final deste segmento inicial deste percorredor menos o caractere inicial desta string desta linha de texto mais 2 ao cursor da coluna desta seleção desta caixa de texto.
   Atribua o número da linha desta linha de texto ao número de linhas do cursor desta seleção desta caixa de texto.
 
-Rotina para que se encontre o próximo misspelling em uma caixa de texto usando um sinalizador:
+Rotina para que se encontre o próximo erro ortográfico em uma caixa de texto usando um sinalizador:
   Desative o sinalizador.
   Se a caixa de texto for inexistente, retorne.
   Itere.
@@ -7940,7 +7940,7 @@ Rotina para que se encontre o próximo misspelling em uma caixa de texto usando u
     Se a linha de texto for inexistente, retorne.
     Se o número da linha desta linha de texto for menor do que o número da linha deste âncora de localização, 
       Reitere.
-    Encontre o próximo misspelling usando a linha de texto e a caixa de texto e o sinalizador.
+    Encontre o próximo erro ortográfico usando a linha de texto e a caixa de texto e o sinalizador.
     Se o sinalizador estiver ativo, retorne.
   Reitere.
 
@@ -10536,7 +10536,7 @@ Rotina para que se cubra externamente uma caixa arredondada:
   Cubra externamente o hRgn.
   Destrua o hRgn.
 
-Rotina para que se minimize um janela do programa:
+Rotina para que se minimize uma janela do programa:
   Chame a função "ShowWindow" da biblioteca "user32.dll" com
   \Define o estado de exibição da janela especificada.
   \ Documentação: -> https://learn.microsoft.com/pt-br/windows/win32/api/winuser/nf-winuser-showwindow
@@ -18281,7 +18281,7 @@ Função para que se atribua o topo duma linha reta para uma coordenada:
   Se a coordenada Y desta localização final desta linha reta for menor do que a coordenada Y desta localização inicial desta linha reta, 
     Atribua a coordenada Y desta localização final desta linha reta à coordenada.
 
-Rotina para que se atribua masking tape debaixo de uma figura geométrica:
+Rotina para que se atribua fita crepe debaixo de uma figura geométrica:
   Se a figura geométrica for inexistente, retorne.
   Se a contagem destes vértices desta figura geométrica for menor do que 2, retorne.
   Copie a figura geométrica para uma segunda figura geométrica.
