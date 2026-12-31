@@ -1,0 +1,95 @@
+Rotina para que se execute o programa:
+  Defina "console" como o tipo da aplicação.
+  Atribua 2 para um número denominado primeiro termo.
+  Atribua 3 para um número denominado razão.
+  Atribua 5 para um número denominado quantidade de termos.
+  Efetue o cálculo da soma dos termos de alguma progressão aritmética usando o primeiro termo e a razão e a quantidade de termos retornando um número denominado soma.
+  Escreva "Na Progressão Aritmética em que:" junto com a quebra de linha junto com "O 1º termo é " junto com o primeiro termo  junto com a quebra de linha junto com "A razão é " junto com a razão junto com a quebra de linha junto com "A quantidade de termos é " junto com a quantidade de termos junto com a quebra de linha junto com "A soma dos termos é igual a " para StdOut.
+  Apresente a soma.
+  Escreva a quebra de linha para StdOut.
+  Atribua 14 para um número denominado último termo.
+  Efetue o cálculo da soma dos termos de alguma progressão aritmética (usando a fórmula) usando o primeiro termo e o último termo e a quantidade de termos retornando um número denominado soma dos termos.
+  Escreva a quebra de linha junto com "Na Progressão Aritmética em que:" junto com a quebra de linha junto com "O 1º termo é " junto com o primeiro termo  junto com a quebra de linha junto com "O último termo é " junto com o último termo junto com a quebra de linha junto com "A quantidade de termos é " junto com a quantidade de termos junto com a quebra de linha junto com "A soma dos termos é igual a " para StdOut.
+  Apresente a soma dos termos.
+  Escreva a quebra de linha para StdOut.
+  Atribua 2 para um número denominado termo inicial.
+  Atribua 5 para um número denominado número de elementos.
+  Calcule o valor do 4º elemento dessa progressão aritmética usando a razão e o termo inicial retornando um número denominado valor.
+  Apresente o valor.
+  Escreva a quebra de linha para StdOut.
+  Atribua 0 para a razão.
+  Atribua 14 para um número denominado termo final.
+  Calcule a razão de alguma progressão aritmética usando o valor e o termo final retornando a razão.
+  Apresente a razão.
+  Escreva a quebra de linha para StdOut.
+  Atribua 0 para a quantidade de termos.
+  Calcule a quantidade de termos de alguma progressão aritmética usando o primeiro termo e o último termo e a razão retornando a quantidade de termos.
+  Apresente a quantidade de termos.
+  Feche o programa.
+
+Rotina para que se efetue o cálculo da soma dos termos de alguma progressão aritmética
+  usando 
+    um número denominado primeiro termo e
+    um número denominado razão e
+    um número denominado quantidade de termos
+  retornando
+    um número denominado soma:
+  Atribua 0 para a soma.
+  Atribua o primeiro termo para um número denominado termo atual.
+  Atribua 1 para um número denominado número do termo atual.
+  Itere.
+    Some a soma com o termo atual e armazene o resultado na soma.
+    Some o número do termo atual com 1 e armazene o resultado no número do termo atual.
+    Some o termo atual com a razão e armazene o resultado no termo atual.
+    Se o número do termo atual for maior do que a quantidade de termos, pare.
+  Reitere.
+
+
+Rotina para que se some um número com um segundo número e armazene o resultado em um terceiro número:
+  Preserve o número.
+  Preserve o segundo número.
+  Adicione o número para o segundo número.
+  Atribua o segundo número ao terceiro número.
+
+Rotina para que se apresente um número:
+  Escreva o número para StdOut.
+
+Rotina para que se efetue o cálculo da soma dos termos de alguma progressão aritmética (usando a fórmula) usando um número denominado primeiro termo e um número denominado último termo e um número denominado quantidade de termos retornando um número denominado soma dos termos:
+  Atribua o primeiro termo mais o último termo multiplicado pela quantidade de termos dividido por 2 para a soma dos termos.
+
+\Um elemento é um número.
+
+Rotina para que se calcule o valor do um elemento dessa progressão aritmética
+  usando
+    um número denominado razão e
+    um número denominado termo inicial
+    retornando um número denominado valor:
+  \ Subtraia 1 do número de elementos e armazene o resultado em um número denominado posição relativa.
+  Atribua o elemento menos 1 para um número denominado posição.
+  \ Multiplique a posição relativa pela razão e armazene o resultado em um número denominado diferença acumulada.
+  Atribua a posição vezes a razão para um número denominado diferença acumulada.
+  \ Some o termo inicial com a diferença acumulada e armazene o resultado no valor. 
+  Atribua o termo inicial mais a diferença acumulada para o valor.
+
+Rotina para que se calcule a razão de alguma progressão aritmética
+  usando
+    um número denominado termo e
+    um número denominado próximo termo
+  retornando
+    um número denominado razão:
+  \ Subtraia o termo do próximo termo e armazene o resultado na razão.
+  Atribua o próximo termo menos o termo para a razão.
+
+Rotina para que se calcule a quantidade de termos de alguma progressão aritmética
+  usando
+    um número denominado primeiro termo e
+    um número denominado último termo e
+    um número denominado razão
+  retornando
+    um número denominado quantidade de termos:
+  \ Subtraia o primeiro termo do último termo e armazene o resultado em um número denominado diferença entre os termos.
+  Atribua o último termo menos o primeiro termo para um número denominado diferença.
+  \ Divida a diferença entre os termos pela razão e armazene o resultado em um número denominado quantidade de intervalos.
+  Atribua a diferença dividido pela razão para um número denominado quantidade de intervalos.
+  \ Some a quantidade de intervalos com 1 e armazene o resultado na quantidade de termos.
+  Atribua a quantidade de intervalos mais 1 para a quantidade de termos.
